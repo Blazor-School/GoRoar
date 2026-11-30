@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ShowcaseWebApp",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "ShowcaseWebApp", "--launch-profile", "No Debug"],
+      "port": 7145,
+      "url": "https://localhost:7145"
+    }
+  ]
+}

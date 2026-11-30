@@ -2,8 +2,8 @@
 
 internal static class InternalPaths
 {
-    public const string BaseWebAwesomePath = "/_content/RoarUI/webawesome-3.15.0";
-    public const string BaseRoarPath = "/_content/RoarUI/components";
+    public const string BaseWebAwesomePath = "_content/RoarUI/webawesome-3.15.0";
+    public const string BaseRoarPath = "_content/RoarUI/components";
 
     public static string ComposeComponentJsPath(string componentName)
     {

@@ -1,0 +1,170 @@
+@namespace RoarUI
+
+<RoarDependency ComponentName="code-highlighter" />
+
+<wa-code-highlighter code="@Code" label="@Label" language="@Language" without-copy="@WithoutCopy" without-dedent="@WithoutDedent" wrap="@Wrap" @onroarload="OnLoad" @onroarerror="OnError" @attributes="InternalAttributes">@ChildContent</wa-code-highlighter>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The code to display. It takes precedence over slotted content and renders verbatim, without dedenting.
+    /// Use it when the code is dynamic or contains markup. Clearing it shows the slotted code again.
+    /// </summary>
+    [Parameter]
+    public string? Code { get; set; }
+
+    /// <summary>
+    /// The language of the code, e.g. <c>html</c>, <c>css</c>, <c>js</c>, or <c>python</c>. Common languages are bundled and the rest load on demand.
+    /// Aliases (such as <c>js</c>, <c>ts</c>, <c>sh</c>, or <c>py</c>) and custom grammar names can be passed as strings. Leave it empty to display plain text.
+    /// </summary>
+    [Parameter]
+    public CodeHighlighterLanguage Language { get; set; }
+
+    /// <summary>
+    /// An accessible label for the code region. When omitted, a localized "Code" label is used.
+    /// </summary>
+    [Parameter]
+    public string Label { get; set; } = "";
+
+    /// <summary>
+    /// Removes the copy button.
+    /// </summary>
+    [Parameter]
+    public bool WithoutCopy { get; set; }
+
+    /// <summary>
+    /// Preserves slotted code exactly as written instead of dedenting it, like a <c>&lt;pre&gt;</c> element. A single newline right after the opening tag is ignored.
+    /// Has no effect on <see cref="Code"/>, which always renders verbatim.
+    /// </summary>
+    [Parameter]
+    public bool WithoutDedent { get; set; }
+
+    /// <summary>
+    /// Wraps long lines instead of scrolling horizontally.
+    /// </summary>
+    [Parameter]
+    public bool Wrap { get; set; }
+
+    /// <summary>
+    /// The name of a microlighter syntax theme to apply, e.g. <c>dracula</c>. Sets the <c>data-syntax-theme</c> attribute; the theme's stylesheet must be loaded separately.
+    /// </summary>
+    [Parameter]
+    public string? SyntaxTheme { get; set; }
+
+    /// <summary>
+    /// The color of comments and quotes.
+    /// </summary>
+    [Parameter]
+    public string? CommentColor { get; set; }
+
+    /// <summary>
+    /// The color of keywords, storage modifiers, at-rules, doctypes, <c>!important</c>, and sections.
+    /// </summary>
+    [Parameter]
+    public string? KeywordColor { get; set; }
+
+    /// <summary>
+    /// The color of operators and punctuation.
+    /// </summary>
+    [Parameter]
+    public string? OperatorColor { get; set; }
+
+    /// <summary>
+    /// The color of strings, regular expressions, attribute values, links, and raw text.
+    /// </summary>
+    [Parameter]
+    public string? StringColor { get; set; }
+
+    /// <summary>
+    /// The color of numbers, booleans, constants, symbols, entities, and anchors.
+    /// </summary>
+    [Parameter]
+    public string? ConstantColor { get; set; }
+
+    /// <summary>
+    /// The color of functions, decorators, and animation names.
+    /// </summary>
+    [Parameter]
+    public string? FunctionColor { get; set; }
+
+    /// <summary>
+    /// The color of types and built-ins.
+    /// </summary>
+    [Parameter]
+    public string? TypeColor { get; set; }
+
+    /// <summary>
+    /// The color of variables and interpolations.
+    /// </summary>
+    [Parameter]
+    public string? VariableColor { get; set; }
+
+    /// <summary>
+    /// The color of properties, keys, and attribute names.
+    /// </summary>
+    [Parameter]
+    public string? PropertyColor { get; set; }
+
+    /// <summary>
+    /// The color of tags.
+    /// </summary>
+    [Parameter]
+    public string? TagColor { get; set; }
+
+    /// <summary>
+    /// The color of CSS selectors.
+    /// </summary>
+    [Parameter]
+    public string? SelectorColor { get; set; }
+
+    /// <summary>
+    /// The color of inserted lines in diffs.
+    /// </summary>
+    [Parameter]
+    public string? InsertedColor { get; set; }
+
+    /// <summary>
+    /// The color of deleted lines in diffs.
+    /// </summary>
+    [Parameter]
+    public string? DeletedColor { get; set; }
+
+    /// <summary>
+    /// Emitted after the grammar loads and the code is highlighted.
+    /// </summary>
+    [Parameter]
+    public EventCallback<RoarLoadEventArgs> OnLoad { get; set; }
+
+    /// <summary>
+    /// Emitted when no grammar matches the language. The code is displayed as plain text.
+    /// </summary>
+    [Parameter]
+    public EventCallback<RoarErrorEventArgs> OnError { get; set; }
+
+    private Dictionary<string, object> InternalAttributes = [];
+
+    protected override void OnParametersSet()
+    {
+        InternalAttributes = new AttributeBuilder(AdditionalAttributes)
+            .AddConditionalAttribute(!string.IsNullOrWhiteSpace(SyntaxTheme), "data-syntax-theme", SyntaxTheme ?? "")
+            .AddStyle("--comment-color", CommentColor)
+            .AddStyle("--keyword-color", KeywordColor)
+            .AddStyle("--operator-color", OperatorColor)
+            .AddStyle("--string-color", StringColor)
+            .AddStyle("--constant-color", ConstantColor)
+            .AddStyle("--function-color", FunctionColor)
+            .AddStyle("--type-color", TypeColor)
+            .AddStyle("--variable-color", VariableColor)
+            .AddStyle("--property-color", PropertyColor)
+            .AddStyle("--tag-color", TagColor)
+            .AddStyle("--selector-color", SelectorColor)
+            .AddStyle("--inserted-color", InsertedColor)
+            .AddStyle("--deleted-color", DeletedColor)
+            .Build();
+    }
+}

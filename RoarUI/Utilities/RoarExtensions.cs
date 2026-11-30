@@ -6,7 +6,6 @@ using RoarUI.Components;
 using RoarUI.Components.Dropdown;
 using RoarUI.Services;
 using RoarUI.Theme;
-using RoarUI.Utilities.JavaScriptIntegrators;
 
 namespace RoarUI;
 
@@ -16,7 +15,6 @@ public static class RoarExtensions
     {
         services.AddScoped<RoarDependencyService>();
         services.AddScoped<ThemeService>();
-        services.AddScoped<RoarBasicJsIntegrator>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, SharedVariantCssRenderer>());
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, DropdownItemCssRenderer>());
 

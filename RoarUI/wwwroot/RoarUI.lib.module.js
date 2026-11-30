@@ -288,6 +288,10 @@ function registerRoarEvents(blazor) {
         roarerror: {
             browserEventName: "wa-error",
             createEventArgs: () => ({})
+        },
+        roarload: {
+            browserEventName: "wa-load",
+            createEventArgs: () => ({})
         }
     };
 

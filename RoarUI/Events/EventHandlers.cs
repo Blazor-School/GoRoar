@@ -35,6 +35,7 @@ namespace RoarUI.Events;
 [EventHandler("onroarremove", typeof(global::RoarUI.Events.RoarRemoveEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarcopy", typeof(RoarCopyEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarerror", typeof(global::RoarUI.Events.RoarErrorEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
+[EventHandler("onroarload", typeof(global::RoarUI.Events.RoarLoadEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarbeforepagechange", typeof(RoarBeforePageChangeEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarpagechange", typeof(RoarPageChangeEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarbeforestepchange", typeof(RoarBeforeStepChangeEventArgs), enableStopPropagation: true, enablePreventDefault: true)]

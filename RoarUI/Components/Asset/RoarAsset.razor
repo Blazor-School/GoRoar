@@ -9,6 +9,8 @@
 
 <link rel="stylesheet" href="@($"{InternalPaths.BaseWebAwesomePath}/styles/webawesome.css")" />
 
+<script type="module">@SetBasePathScript</script>
+
 @foreach (var component in RoarDependencyService.Components)
 {
     <script type="module" src="@InternalPaths.ComposeComponentJsPath(component)"></script>
@@ -44,6 +46,7 @@
     private const string DarkSelectors = ".wa-dark, .wa-invert, .wa-dark .wa-theme-default, .wa-light .wa-theme-default.wa-invert, .wa-light .wa-theme-default .wa-invert";
     private const string InitialModeSelector = ":root:where(:not(.wa-light):not(.wa-dark))";
     private static readonly ThemeTokens DefaultTokens = new();
+    private static readonly MarkupString SetBasePathScript = new($"import {{ setBasePath }} from \"./{InternalPaths.BaseWebAwesomePath}/utilities/base-path.js\"; setBasePath(new URL(\"{InternalPaths.BaseWebAwesomePath}\", document.baseURI).pathname);");
     private string ActiveSchemeName => ThemeService.Mode == ThemeMode.Dark ? "dark" : "light";
 
     private string GetModeSelectors(string name)

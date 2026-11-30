@@ -1,0 +1,131 @@
+@page "/code-highlighter-sample"
+
+<PageTitle>Code Highlighter Sample</PageTitle>
+
+<h1>Code Highlighter</h1>
+
+<h3>Basic</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.CSharp" Code="@CSharpCode" />
+
+<h3>Slotted Code</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.TypeScript">
+    @("function first<T>(items: T[]): T | undefined {")
+    @("  return items.length > 0 ? items[0] : undefined;")
+    @("}")
+</RoarCodeHighlighter>
+
+<h3>HTML Markup</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.Html" Code="@HtmlCode" />
+
+<h3>Language Loaded On Demand</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.Rust" Code="@RustCode" />
+
+<h3>Language Alias</h3>
+<RoarCodeHighlighter Language="@("sh")" Code="dotnet add package RoarUI" />
+
+<h3>Wrapping</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.JavaScript" Wrap Code="@LongLineCode" />
+
+<h3>Label</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.Bash" Label="Install command" Code="npm install @@awesome.me/webawesome" />
+
+<h3>Without Copy Button</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.Css" WithoutCopy Code="@CssCode" />
+
+<h3>Git Diff</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.GitDiff" Code="@DiffCode" />
+
+<h3>Token Colors</h3>
+<RoarCodeHighlighter Language="CodeHighlighterLanguage.CSharp" Code="@CSharpCode" KeywordColor="var(--wa-color-red-50)" StringColor="var(--wa-color-cyan-50)" CommentColor="var(--wa-color-yellow-50)" />
+
+<h3>Dark</h3>
+<RoarCodeHighlighter class="wa-dark" Language="CodeHighlighterLanguage.Css" Code="@CssCode" />
+
+<h3>Styling Parts</h3>
+<RoarCodeHighlighter class="code-highlighter-container" Language="CodeHighlighterLanguage.Json" Code="@JsonCode" />
+
+<h3>Live Editing And Events</h3>
+<div class="wa-stack">
+    <RoarSelect TValue="string" @bind-Value="LiveLanguage" Label="Language">
+        <RoarOption Value='"csharp"'>C#</RoarOption>
+        <RoarOption Value='"javascript"'>JavaScript</RoarOption>
+        <RoarOption Value='"python"'>Python</RoarOption>
+        <RoarOption Value='"sql"'>SQL</RoarOption>
+        <RoarOption Value='"not-a-language"'>Unknown language (raises an error)</RoarOption>
+    </RoarSelect>
+    <RoarTextarea @bind-Value="LiveCode" Label="Code" Rows="5" />
+    <RoarCodeHighlighter Language="@LiveLanguage" Code="@LiveCode" OnLoad="HandleLoad" OnError="HandleError" />
+    <span role="status">@Status</span>
+</div>
+
+<style>
+    .code-highlighter-container::part(pre) {
+        background: var(--wa-color-brand-fill-quiet);
+        border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-brand-border-normal);
+        border-radius: var(--wa-border-radius-l);
+    }
+
+    .code-highlighter-container::part(copy-button__button) {
+        color: var(--wa-color-brand-on-quiet);
+    }
+</style>
+
+@code {
+    private const string CSharpCode = """
+        // Greets everyone in the list
+        public static void Greet(IEnumerable<string> names)
+        {
+            foreach (var name in names)
+            {
+                Console.WriteLine($"Hello, {name}!");
+            }
+        }
+        """;
+
+    private const string HtmlCode = """
+        <RoarButton Variant="ButtonVariant.Brand">
+          <wa-icon slot="start" name="gear"></wa-icon>
+          Settings
+        </RoarButton>
+        """;
+
+    private const string RustCode = """
+        fn main() {
+            let numbers = vec![1, 2, 3];
+            let total: i32 = numbers.iter().sum();
+            println!("Total: {}", total);
+        }
+        """;
+
+    private const string LongLineCode = "const message = 'This is a very long line of code that wraps instead of scrolling horizontally when the wrap option is turned on, which keeps everything visible without a scrollbar.';";
+
+    private const string CssCode = """
+        .card {
+          padding: 1rem;
+          border-radius: 8px;
+          color: #333 !important;
+        }
+        """;
+
+    private const string DiffCode = """
+        - var greeting = "Hello";
+        + var greeting = "Hello, world";
+          Console.WriteLine(greeting);
+        """;
+
+    private const string JsonCode = """
+        {
+          "name": "RoarUI",
+          "version": "10.3.0",
+          "interactive": true
+        }
+        """;
+
+    private string LiveLanguage { get; set; } = "csharp";
+    private string LiveCode { get; set; } = "var answer = 6 * 7;";
+    private string Status { get; set; } = "Waiting for highlighting…";
+
+    private void HandleLoad() => Status = $"Highlighted as {LiveLanguage}.";
+
+    private void HandleError() => Status = $"No grammar matches \"{LiveLanguage}\". Showing plain text.";
+}
