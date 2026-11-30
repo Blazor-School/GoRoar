@@ -4,9 +4,16 @@
     {
       "name": "ShowcaseWebApp",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "ShowcaseWebApp", "--launch-profile", "No Debug"],
-      "port": 7145,
-      "url": "https://localhost:7145"
+      "runtimeArgs": ["run", "--project", "ShowcaseWebApp", "--launch-profile", "No Debug", "--urls", "https://localhost:7150"],
+      "port": 7150,
+      "url": "https://localhost:7150"
+    },
+    {
+      "name": "ShowcaseWebAssembly",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "ShowcaseWebAssembly", "--launch-profile", "No Debug", "--urls", "https://localhost:7151"],
+      "port": 7151,
+      "url": "https://localhost:7151"
     }
   ]
 }
