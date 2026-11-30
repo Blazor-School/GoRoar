@@ -6,6 +6,7 @@ namespace RoarUI.Events;
 // Generated event args classes need to specify the full namespace with global:: prefix due to Razor generator run parallelly with our generator
 [EventHandler("onroarselect", typeof(RoarSelectEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarcomplete", typeof(global::RoarUI.Events.RoarCompleteEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
+[EventHandler("onroarfinish", typeof(global::RoarUI.Events.RoarFinishEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarafterhide", typeof(global::RoarUI.Events.RoarAfterHideEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroaraftershow", typeof(global::RoarUI.Events.RoarAfterShowEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarhide", typeof(RoarHideEventArgs), enableStopPropagation: true, enablePreventDefault: true)]

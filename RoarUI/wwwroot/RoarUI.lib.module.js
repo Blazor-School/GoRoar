@@ -1,12 +1,4 @@
-﻿async function configureWebAwesome() {
-    const baseUrl = new URL("./webawesome-3.15.0", import.meta.url);
-    const { setBasePath } = await import(`${baseUrl.href}/webawesome.js`);
-    setBasePath(baseUrl.pathname);
-}
-
-export { configureWebAwesome as beforeWebStart, configureWebAwesome as beforeStart };
-
-export function afterWebStarted(blazor) {
+﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
     registerRoarEvents(blazor);
 }
@@ -292,6 +284,10 @@ function registerRoarEvents(blazor) {
         roarload: {
             browserEventName: "wa-load",
             createEventArgs: () => ({})
+        },
+        roarfinish: {
+            browserEventName: "wa-finish",
+            createEventArgs: () => ({})
         }
     };
 
@@ -477,6 +473,26 @@ function roarGeneralFunction() {
             };
 
             return template.replace(/\{(value|min|max|minValue|maxValue)\}/g, (_, name) => String(values[name] ?? ""));
+        };
+
+        await window.setObjectProperty(element, "valueFormatter", formatter);
+    };
+
+    window.counterSetValueFormatter = async function (element, template, unitTemplates) {
+        const formatter = template == null && unitTemplates == null ? undefined : (value, unit) => {
+            const unitTemplate = unitTemplates?.[unit] ?? template;
+
+            if (unitTemplate == null) {
+                return String(value).padStart(2, "0");
+            }
+
+            const values = {
+                value: String(value),
+                paddedValue: String(value).padStart(2, "0"),
+                unit
+            };
+
+            return unitTemplate.replace(/\{(value|paddedValue|unit)\}/g, (_, name) => values[name]);
         };
 
         await window.setObjectProperty(element, "valueFormatter", formatter);
