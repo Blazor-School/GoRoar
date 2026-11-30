@@ -34,6 +34,11 @@ internal static class JavascriptFunctionNames
     public const string CounterSetValueFormatter = "counterSetValueFormatter";
 
     /// <summary>
+    /// Element, Intl.NumberFormat options
+    /// </summary>
+    public const string NumberTickerSetValueFormatter = "numberTickerSetValueFormatter";
+
+    /// <summary>
     /// Element, Symbols (unselected and selected HTML per value), or null for default stars
     /// </summary>
     public const string RatingSetSymbols = "ratingSetSymbols";

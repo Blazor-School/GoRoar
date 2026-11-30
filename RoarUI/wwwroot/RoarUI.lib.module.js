@@ -498,6 +498,17 @@ function roarGeneralFunction() {
         await window.setObjectProperty(element, "valueFormatter", formatter);
     };
 
+    window.numberTickerSetValueFormatter = async function (element, options) {
+        let formatter;
+
+        if (options != null) {
+            const numberFormat = new Intl.NumberFormat(element.closest("[lang]")?.lang || undefined, options);
+            formatter = value => numberFormat.format(value);
+        }
+
+        await window.setObjectProperty(element, "valueFormatter", formatter);
+    };
+
     window.setObjectPropertyWithJson = function (element, propertyName, jsonValue) {
         element[propertyName] = JSON.parse(jsonValue);
     }

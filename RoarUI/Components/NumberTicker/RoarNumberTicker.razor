@@ -1,0 +1,134 @@
+@namespace RoarUI
+@using System.Text.Json
+@inherits RoarJsComponentBase
+
+<RoarDependency ComponentName="number-ticker" />
+
+<wa-number-ticker value="@Value.ToString(CultureInfo.InvariantCulture)" start-value="@StartValue.ToString(CultureInfo.InvariantCulture)" duration="@((long)Duration.TotalMilliseconds)" delay="@((long)Delay.TotalMilliseconds)" easing="@Easing" eager="@Eager" type="@Type" currency="@Currency" currency-display="@CurrencyDisplay" without-grouping="@WithoutGrouping" minimum-integer-digits="@MinimumIntegerDigits" minimum-fraction-digits="@MinimumFractionDigits" maximum-fraction-digits="@MaximumFractionDigits" minimum-significant-digits="@MinimumSignificantDigits" maximum-significant-digits="@MaximumSignificantDigits" @onroarfinish="TriggerFinishAsync" @ref="Element" @attributes="AdditionalAttributes"></wa-number-ticker>
+
+@code {
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The number to count to. Changing it after the ticker has started counts from the displayed number to the new value.
+    /// </summary>
+    [Parameter]
+    public double Value { get; set; }
+
+    /// <summary>
+    /// The number to count from on the first run and on <see cref="RestartAsync"/>.
+    /// </summary>
+    [Parameter]
+    public double StartValue { get; set; }
+
+    /// <summary>
+    /// The longest a count can take. The count ends early once the displayed number stops changing. Zero skips the animation.
+    /// </summary>
+    [Parameter]
+    public TimeSpan Duration { get; set; } = TimeSpan.FromSeconds(2);
+
+    /// <summary>
+    /// How long to wait before counting from the start value. Later value changes are not delayed.
+    /// </summary>
+    [Parameter]
+    public TimeSpan Delay { get; set; } = TimeSpan.Zero;
+
+    /// <summary>
+    /// Any CSS easing function, such as "linear", "ease-in-out", "cubic-bezier(...)" or "steps(10)". Invalid values fall back to the default.
+    /// </summary>
+    [Parameter]
+    public string? Easing { get; set; }
+
+    /// <summary>
+    /// Starts counting immediately instead of waiting until the ticker is in view.
+    /// </summary>
+    [Parameter]
+    public bool Eager { get; set; }
+
+    /// <summary>
+    /// The formatting style to use.
+    /// </summary>
+    [Parameter]
+    public NumberTickerType Type { get; set; }
+
+    /// <summary>
+    /// The ISO 4217 currency code to use when formatting currency.
+    /// </summary>
+    [Parameter]
+    public string Currency { get; set; } = "USD";
+
+    /// <summary>
+    /// How to display the currency.
+    /// </summary>
+    [Parameter]
+    public NumberTickerCurrencyDisplay CurrencyDisplay { get; set; }
+
+    /// <summary>
+    /// Turns off grouping separators.
+    /// </summary>
+    [Parameter]
+    public bool WithoutGrouping { get; set; }
+
+    /// <summary>
+    /// The minimum number of integer digits to use, from 1 to 21.
+    /// </summary>
+    [Parameter]
+    public int? MinimumIntegerDigits { get; set; }
+
+    /// <summary>
+    /// The minimum number of fraction digits to use, from 0 to 100. When only one fraction option is set, it applies to both.
+    /// </summary>
+    [Parameter]
+    public int? MinimumFractionDigits { get; set; }
+
+    /// <summary>
+    /// The maximum number of fraction digits to use, from 0 to 100. When only one fraction option is set, it applies to both.
+    /// </summary>
+    [Parameter]
+    public int? MaximumFractionDigits { get; set; }
+
+    /// <summary>
+    /// The minimum number of significant digits to use, from 1 to 21.
+    /// </summary>
+    [Parameter]
+    public int? MinimumSignificantDigits { get; set; }
+
+    /// <summary>
+    /// The maximum number of significant digits to use, from 1 to 21.
+    /// </summary>
+    [Parameter]
+    public int? MaximumSignificantDigits { get; set; }
+
+    /// <summary>
+    /// Custom Intl.NumberFormat options, e.g. { "notation": "compact" }. When set, the other formatting parameters are ignored. Null restores native formatting.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyDictionary<string, object>? ValueFormatOptions { get; set; }
+
+    /// <summary>
+    /// Emitted each time the ticker finishes counting, including when reduced motion shows the final value immediately.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnFinish { get; set; }
+
+    private string? _lastValueFormatOptions;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var valueFormatOptions = ValueFormatOptions is null ? null : JsonSerializer.Serialize(ValueFormatOptions);
+
+        if (firstRender || _lastValueFormatOptions != valueFormatOptions)
+        {
+            await JSRuntime.InvokeVoidAsync(JavascriptFunctionNames.NumberTickerSetValueFormatter, Element, ValueFormatOptions);
+            _lastValueFormatOptions = valueFormatOptions;
+        }
+    }
+
+    /// <summary>
+    /// Replays the ticker from <see cref="StartValue"/> to <see cref="Value"/>.
+    /// </summary>
+    public ValueTask RestartAsync() => CallComponentVoidFunctionAsync("restart");
+
+    private Task TriggerFinishAsync() => OnFinish.InvokeAsync();
+}
