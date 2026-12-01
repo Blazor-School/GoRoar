@@ -14,7 +14,7 @@
 		<Copyright>Copyright (c) 2026 Blazor Innovations</Copyright>
 		<PackageProjectUrl>https://github.com/Blazor-School/GoRoar</PackageProjectUrl>
 		<PackageTags>blazor;razor;components;ui;webawesome;web-components;dotnet</PackageTags>
-		<PackageReleaseNotes>Includes toast, time input, tag input, stepper, and resize observer components, plus updated nullable annotations, installation documentation, and licensing information.</PackageReleaseNotes>
+		<PackageReleaseNotes>- Update WebAwesome to 3.15.0\n- Add lightbox, code highlighter, counter, and number ticker components.\n- Bug fixing.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
