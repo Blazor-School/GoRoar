@@ -1,26 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Title>RoarUI</Title>
 		<Authors>Blazor School</Authors>
 		<PackageId>RoarUI</PackageId>
-		<VersionPrefix>10.3.0</VersionPrefix>
+		<VersionPrefix>11.0.0</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 		<Company>Blazor Innovations</Company>
-		<Description>RoarUI is a Blazor component library for .NET 10 built on WebAwesome, with strongly typed C# APIs, flexible string values, custom theming, and Blazor form validation. Supports Interactive Server and standalone WebAssembly.</Description>
+		<Description>RoarUI is a Blazor component library for .NET 11 built on WebAwesome, with strongly typed C# APIs, flexible string values, custom theming, and Blazor form validation. Supports Interactive Server and standalone WebAssembly.</Description>
 		<Copyright>Copyright (c) 2026 Blazor Innovations</Copyright>
 		<PackageProjectUrl>https://github.com/Blazor-School/GoRoar</PackageProjectUrl>
 		<PackageTags>blazor;razor;components;ui;webawesome;web-components;dotnet</PackageTags>
-		<PackageReleaseNotes>- Update WebAwesome to 3.15.0.
-			- Add lightbox, code highlighter, counter, and number ticker components.
-			- Code highlighter supports registering custom icons and languages.
-			- Add backdrop color option.
-			- Icon variant and icon family are now nullable.
-			- Update popover.
-			- Bug fixes.</PackageReleaseNotes>
+		<PackageReleaseNotes>- Target .NET 11.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
@@ -35,7 +29,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -58,7 +52,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
 	</ItemGroup>
 
 	<ItemGroup>
