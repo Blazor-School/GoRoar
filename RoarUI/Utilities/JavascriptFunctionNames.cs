@@ -29,9 +29,34 @@ internal static class JavascriptFunctionNames
     public const string SliderSetValueFormatter = "sliderSetValueFormatter";
 
     /// <summary>
+    /// Element, Template, Templates per unit
+    /// </summary>
+    public const string CounterSetValueFormatter = "counterSetValueFormatter";
+
+    /// <summary>
+    /// Element, Intl.NumberFormat options
+    /// </summary>
+    public const string NumberTickerSetValueFormatter = "numberTickerSetValueFormatter";
+
+    /// <summary>
+    /// Grammars module path, Name, Grammar JSON
+    /// </summary>
+    public const string CodeHighlighterRegisterGrammar = "codeHighlighterRegisterGrammar";
+
+    /// <summary>
     /// Element, Symbols (unselected and selected HTML per value), or null for default stars
     /// </summary>
     public const string RatingSetSymbols = "ratingSetSymbols";
+
+    /// <summary>
+    /// Element, Viewport rectangle or null to clear the virtual anchor
+    /// </summary>
+    public const string PopoverSetVirtualAnchor = "popoverSetVirtualAnchor";
+
+    /// <summary>
+    /// Lightbox element, whether to return only the current item
+    /// </summary>
+    public const string LightboxGetItemDetails = "lightboxGetItemDetails";
 
     /// <summary>
     /// Element, PropertyName

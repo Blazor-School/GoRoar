@@ -3,11 +3,18 @@
 @inject RoarDependencyService RoarDependencyService
 @inject ThemeService ThemeService
 @inject IJSRuntime JSRuntime
+@inject NavigationManager NavigationManager
+@inject RoarOptions RoarOptions
 @inject IEnumerable<RoarUI.Theme.IVariantCssRenderer> VariantCssRenderers
 @implements IDisposable
 @attribute [StreamRendering(false)]
 
-<link rel="stylesheet" href="@($"{InternalPaths.BaseWebAwesomePath}/styles/webawesome.css")" />
+<link rel="stylesheet" href="@($"{InternalPaths.BaseWebAwesomePath}/styles/webawesome.css")" data-webawesome="@NavigationManager.ToAbsoluteUri(InternalPaths.BaseWebAwesomePath).AbsoluteUri" />
+
+@if (RoarOptions.DefaultIconFamily is not null || RoarOptions.DefaultIconVariant is not null)
+{
+    <meta name="roar-icon-defaults" data-fa-family="@(RoarOptions.DefaultIconFamily?.Value)" data-fa-variant="@(RoarOptions.DefaultIconVariant?.Value)" />
+}
 
 @foreach (var component in RoarDependencyService.Components)
 {
@@ -364,6 +371,7 @@
         AppendCssProperty(css, "--wa-color-text-quiet", scheme.TextQuiet ?? defaults.TextQuiet, null);
         AppendCssProperty(css, "--wa-color-text-link", scheme.TextLink ?? defaults.TextLink, null);
         AppendCssProperty(css, "--wa-color-overlay-modal", scheme.OverlayModal ?? defaults.OverlayModal, null);
+        AppendCssProperty(css, "--wa-color-overlay-media", scheme.OverlayMedia ?? defaults.OverlayMedia, null);
         AppendCssProperty(css, "--wa-color-overlay-inline", scheme.OverlayInline ?? defaults.OverlayInline, null);
         AppendCssProperty(css, "--wa-color-shadow", scheme.Shadow ?? defaults.Shadow, null);
         AppendCssProperty(css, "--wa-color-focus", scheme.Focus ?? defaults.Focus, null);

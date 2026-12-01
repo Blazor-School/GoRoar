@@ -1,14 +1,4 @@
-﻿import { setBasePath } from "./webawesome-3.14.0/webawesome.js";
-
-export function beforeWebStart(options) {
-    setBasePath(new URL("./webawesome-3.14.0", import.meta.url).pathname);
-}
-
-export function beforeStart(options, extensions) {
-    setBasePath(new URL("./webawesome-3.14.0", import.meta.url).pathname);
-}
-
-export function afterWebStarted(blazor) {
+﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
     registerRoarEvents(blazor);
 }
@@ -36,6 +26,15 @@ function registerRoarEvents(blazor) {
                         return { dialog: { selfClose: event.detail?.source === event.target.dialog } };
                     case "wa-drawer":
                         return { drawer: { selfClose: event.detail?.source === event.target.drawer } };
+                    case "wa-lightbox":
+                        return {
+                            lightbox: {
+                                selfClose: event.detail?.source === event.target.dialog,
+                                sourceTagName: event.detail?.source?.localName,
+                                sourceId: event.detail?.source?.id || null,
+                                sourcePart: event.detail?.source?.getAttribute("part") ?? null
+                            }
+                        };
                     default:
                         return {};
                 }
@@ -141,6 +140,24 @@ function registerRoarEvents(blazor) {
                 switch (event.target?.localName) {
                     case "wa-carousel":
                         return { carousel: { index: event.detail.index, slide: event.detail.slide ? { id: event.detail.slide.id } : null } };
+                    default:
+                        return {};
+                }
+            }
+        },
+        roaritemchange: {
+            browserEventName: "wa-item-change",
+            createEventArgs: event => {
+                switch (event.target?.localName) {
+                    case "wa-lightbox":
+                        return {
+                            lightbox: {
+                                index: event.detail.index,
+                                previousIndex: event.detail.previousIndex,
+                                item: getLightboxItemInfo(event.detail.item),
+                                previousItem: getLightboxItemInfo(event.detail.previousItem)
+                            }
+                        };
                     default:
                         return {};
                 }
@@ -263,6 +280,14 @@ function registerRoarEvents(blazor) {
         roarerror: {
             browserEventName: "wa-error",
             createEventArgs: () => ({})
+        },
+        roarload: {
+            browserEventName: "wa-load",
+            createEventArgs: () => ({})
+        },
+        roarfinish: {
+            browserEventName: "wa-finish",
+            createEventArgs: () => ({})
         }
     };
 
@@ -338,6 +363,37 @@ function createRoarValueEventArgs(event) {
 const propertyObservers = new WeakMap();
 const ratingDefaultSymbols = new WeakMap();
 
+function clearPopoverVirtualAnchorAfterHide(event) {
+    const popover = event.currentTarget;
+    if (event.target !== popover || popover.open) {
+        return;
+    }
+
+    if (!popover.for && !(popover.anchor instanceof Element)) {
+        popover.anchor = null;
+    }
+    popover.removeEventListener("wa-after-hide", clearPopoverVirtualAnchorAfterHide);
+}
+
+function getLightboxItemInfo(item) {
+    if (!item) {
+        return null;
+    }
+
+    return {
+        id: item.id,
+        src: item.src,
+        alt: item.resolvedAlt,
+        caption: item.caption,
+        type: item.type,
+        thumbnail: item.thumbnailSrc,
+        srcSet: item.srcset,
+        sizes: item.sizes,
+        width: item.width,
+        height: item.height
+    };
+}
+
 function roarGeneralFunction() {
     window.applyMode = function (mode) {
         document.documentElement.classList.toggle('wa-light', mode === 'light');
@@ -377,6 +433,35 @@ function roarGeneralFunction() {
         await element.updateComplete;
     };
 
+    window.popoverSetVirtualAnchor = async function (element, bounds) {
+        await customElements.whenDefined(element.localName);
+        await element.updateComplete;
+
+        if (element.for) {
+            if (bounds != null) {
+                throw new Error("Clear the popover's For parameter before setting a virtual anchor.");
+            }
+            return;
+        }
+
+        if (bounds == null) {
+            element.anchor = null;
+            element.removeEventListener("wa-after-hide", clearPopoverVirtualAnchorAfterHide);
+        } else {
+            element.anchor = {
+                getBoundingClientRect: () => new DOMRect(bounds.x, bounds.y, bounds.width, bounds.height)
+            };
+            element.addEventListener("wa-after-hide", clearPopoverVirtualAnchorAfterHide);
+        }
+        await element.updateComplete;
+    };
+
+    window.lightboxGetItemDetails = async function (element, currentOnly) {
+        await customElements.whenDefined("wa-lightbox");
+        await element.updateComplete;
+        return currentOnly ? getLightboxItemInfo(element.currentItem) : element.items.map(getLightboxItemInfo);
+    };
+
     window.sliderSetValueFormatter = async function (element, template) {
         const formatter = template == null ? undefined : value => {
             const values = {
@@ -391,6 +476,42 @@ function roarGeneralFunction() {
         };
 
         await window.setObjectProperty(element, "valueFormatter", formatter);
+    };
+
+    window.counterSetValueFormatter = async function (element, template, unitTemplates) {
+        const formatter = template == null && unitTemplates == null ? undefined : (value, unit) => {
+            const unitTemplate = unitTemplates?.[unit] ?? template;
+
+            if (unitTemplate == null) {
+                return String(value).padStart(2, "0");
+            }
+
+            const values = {
+                value: String(value),
+                paddedValue: String(value).padStart(2, "0"),
+                unit
+            };
+
+            return unitTemplate.replace(/\{(value|paddedValue|unit)\}/g, (_, name) => values[name]);
+        };
+
+        await window.setObjectProperty(element, "valueFormatter", formatter);
+    };
+
+    window.numberTickerSetValueFormatter = async function (element, options) {
+        let formatter;
+
+        if (options != null) {
+            const numberFormat = new Intl.NumberFormat(element.closest("[lang]")?.lang || undefined, options);
+            formatter = value => numberFormat.format(value);
+        }
+
+        await window.setObjectProperty(element, "valueFormatter", formatter);
+    };
+
+    window.codeHighlighterRegisterGrammar = async function (grammarsModulePath, name, grammarJson) {
+        const { registerCodeGrammar } = await import(new URL(grammarsModulePath, document.baseURI).href);
+        registerCodeGrammar(name, JSON.parse(grammarJson));
     };
 
     window.setObjectPropertyWithJson = function (element, propertyName, jsonValue) {

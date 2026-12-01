@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ShowcaseWebApp",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "ShowcaseWebApp", "--launch-profile", "No Debug", "--urls", "https://localhost:7150"],
+      "port": 7150,
+      "url": "https://localhost:7150"
+    },
+    {
+      "name": "ShowcaseWebAssembly",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "ShowcaseWebAssembly", "--launch-profile", "No Debug", "--urls", "https://localhost:7151"],
+      "port": 7151,
+      "url": "https://localhost:7151"
+    }
+  ]
+}

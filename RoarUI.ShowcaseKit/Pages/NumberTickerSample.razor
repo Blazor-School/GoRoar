@@ -1,0 +1,162 @@
+@page "/number-ticker-sample"
+
+<PageTitle>Number Ticker Sample</PageTitle>
+
+<h3>Number Ticker</h3>
+<div class="wa-stack wa-align-items-start">
+    <RoarNumberTicker Value="1000000" class="wa-heading-3xl" @ref="OverviewTicker" />
+    <RoarButton @onclick="() => OverviewTicker.RestartAsync()">Restart</RoarButton>
+</div>
+
+<h3>Start &amp; End Values</h3>
+<div class="wa-stack wa-align-items-start">
+    <p>Counting up: <RoarNumberTicker Value="100" @ref="CountUpTicker" /></p>
+    <p>Counting down: <RoarNumberTicker StartValue="100" Value="0" @ref="CountDownTicker" /></p>
+    <RoarButton @onclick="() => RestartAllAsync(CountUpTicker, CountDownTicker)">Restart</RoarButton>
+</div>
+
+<h3>Duration &amp; Delay</h3>
+<div class="wa-stack wa-align-items-start">
+    <p>4 seconds: <RoarNumberTicker Value="500" Duration="TimeSpan.FromSeconds(4)" @ref="LongTicker" /></p>
+    <p>1 second after a 1 second delay: <RoarNumberTicker Value="500" Duration="TimeSpan.FromSeconds(1)" Delay="TimeSpan.FromSeconds(1)" @ref="DelayedTicker" /></p>
+    <RoarButton @onclick="() => RestartAllAsync(LongTicker, DelayedTicker)">Restart</RoarButton>
+</div>
+
+<h3>Easing</h3>
+<div class="wa-stack wa-align-items-start">
+    <p>Default: <RoarNumberTicker Value="1000" Duration="TimeSpan.FromSeconds(3)" @ref="DefaultEasingTicker" /></p>
+    <p>Linear: <RoarNumberTicker Value="1000" Duration="TimeSpan.FromSeconds(3)" Easing="linear" @ref="LinearTicker" /></p>
+    <p>Ease in out: <RoarNumberTicker Value="1000" Duration="TimeSpan.FromSeconds(3)" Easing="ease-in-out" @ref="EaseInOutTicker" /></p>
+    <p>Steps: <RoarNumberTicker Value="1000" Duration="TimeSpan.FromSeconds(3)" Easing="steps(10)" @ref="StepsTicker" /></p>
+    <RoarButton @onclick="() => RestartAllAsync(DefaultEasingTicker, LinearTicker, EaseInOutTicker, StepsTicker)">Restart</RoarButton>
+</div>
+
+<h3>Decimal Places</h3>
+<div class="wa-stack wa-align-items-start">
+    <p>Tenths: <RoarNumberTicker Value="99.5" @ref="TenthsTicker" /></p>
+    <p>Two places: <RoarNumberTicker Value="99.5" MaximumFractionDigits="2" @ref="TwoPlacesTicker" /></p>
+    <RoarButton @onclick="() => RestartAllAsync(TenthsTicker, TwoPlacesTicker)">Restart</RoarButton>
+</div>
+
+<h3>Currency &amp; Percent</h3>
+<div class="wa-stack wa-align-items-start">
+    <p>Revenue: <RoarNumberTicker Type="NumberTickerType.Currency" Currency="EUR" Value="18452.75" @ref="CurrencyTicker" /></p>
+    <p>Satisfaction: <RoarNumberTicker Type="NumberTickerType.Percent" Value="0.87" @ref="PercentTicker" /></p>
+    <RoarButton @onclick="() => RestartAllAsync(CurrencyTicker, PercentTicker)">Restart</RoarButton>
+</div>
+
+<h3>Localization</h3>
+<div class="wa-stack">
+    <p>English (US): <RoarNumberTicker Value="1234567.89" lang="en-US" /></p>
+    <p>German: <RoarNumberTicker Value="1234567.89" lang="de" /></p>
+    <p>English (India): <RoarNumberTicker Value="1234567.89" lang="en-IN" /></p>
+    <p>Arabic (Egypt): <RoarNumberTicker Value="1234567.89" lang="ar-EG" /></p>
+</div>
+
+<h3>Starting When in View</h3>
+<div class="wa-stack">
+    <RoarDetails Summary="Counts when opened">
+        <RoarNumberTicker Value="4096" class="wa-heading-2xl" />
+    </RoarDetails>
+    <RoarDetails Summary="Eager, already finished">
+        <RoarNumberTicker Value="4096" Eager class="wa-heading-2xl" />
+    </RoarDetails>
+</div>
+
+<h3>Customizing</h3>
+<div id="number-ticker-stats" class="wa-cluster wa-gap-2xl">
+    <div class="wa-stack wa-gap-2xs">
+        <RoarNumberTicker Value="48210" class="stat" @ref="VisitorsTicker" />
+        <span class="wa-caption-s">Visitors</span>
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <RoarNumberTicker Value="1337" class="stat" @ref="SignUpsTicker" />
+        <span class="wa-caption-s">Sign-ups</span>
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <RoarNumberTicker StartValue="128" Value="0" class="stat" @ref="BugsTicker" />
+        <span class="wa-caption-s">Open bugs</span>
+    </div>
+</div>
+<RoarButton @onclick="() => RestartAllAsync(VisitorsTicker, SignUpsTicker, BugsTicker)">Restart</RoarButton>
+
+<h3>Inline</h3>
+<p>RoarUI runs on coffee. Cups brewed so far: <strong><RoarNumberTicker Value="1204" /></strong>.</p>
+
+<h3>Formatting the Value</h3>
+<div class="wa-stack wa-align-items-start">
+    <p class="wa-heading-2xl"><RoarNumberTicker Value="2500000" ValueFormatOptions="CompactFormatOptions" @ref="CompactTicker" /> downloads</p>
+    <RoarButton @onclick="() => CompactTicker.RestartAsync()">Restart</RoarButton>
+</div>
+
+<h3>Updating the Value</h3>
+<div class="wa-cluster">
+    <RoarNumberTicker Value="UpdatingValue" Duration="TimeSpan.FromSeconds(1)" class="wa-heading-2xl" />
+    <RoarButton @onclick="() => UpdatingValue += 50">Add 50</RoarButton>
+</div>
+
+<h3>Reacting to Completion</h3>
+<div class="wa-cluster">
+    <RoarNumberTicker Type="NumberTickerType.Currency" Value="50000" MaximumFractionDigits="0" Duration="TimeSpan.FromSeconds(3)" class="wa-heading-2xl" OnFinish="() => GoalReached = true" @ref="GoalTicker" />
+    @if (GoalReached)
+    {
+        <RoarBadge Variant="BadgeVariant.Success">Goal Reached</RoarBadge>
+    }
+    <RoarButton @onclick="RestartGoalAsync">Restart</RoarButton>
+</div>
+
+<style>
+    #number-ticker-stats .stat {
+        font-size: var(--wa-font-size-3xl);
+        font-weight: var(--wa-font-weight-bold);
+        color: var(--wa-color-brand-on-quiet);
+        transition: opacity var(--wa-transition-normal);
+
+        &:state(counting) {
+            opacity: 0.7;
+        }
+    }
+</style>
+
+@code {
+    private RoarNumberTicker OverviewTicker { get; set; } = default!;
+    private RoarNumberTicker CountUpTicker { get; set; } = default!;
+    private RoarNumberTicker CountDownTicker { get; set; } = default!;
+    private RoarNumberTicker LongTicker { get; set; } = default!;
+    private RoarNumberTicker DelayedTicker { get; set; } = default!;
+    private RoarNumberTicker DefaultEasingTicker { get; set; } = default!;
+    private RoarNumberTicker LinearTicker { get; set; } = default!;
+    private RoarNumberTicker EaseInOutTicker { get; set; } = default!;
+    private RoarNumberTicker StepsTicker { get; set; } = default!;
+    private RoarNumberTicker TenthsTicker { get; set; } = default!;
+    private RoarNumberTicker TwoPlacesTicker { get; set; } = default!;
+    private RoarNumberTicker CurrencyTicker { get; set; } = default!;
+    private RoarNumberTicker PercentTicker { get; set; } = default!;
+    private RoarNumberTicker VisitorsTicker { get; set; } = default!;
+    private RoarNumberTicker SignUpsTicker { get; set; } = default!;
+    private RoarNumberTicker BugsTicker { get; set; } = default!;
+    private RoarNumberTicker CompactTicker { get; set; } = default!;
+    private RoarNumberTicker GoalTicker { get; set; } = default!;
+    private double UpdatingValue { get; set; } = 100;
+    private bool GoalReached { get; set; }
+
+    private IReadOnlyDictionary<string, object> CompactFormatOptions { get; } = new Dictionary<string, object>
+    {
+        ["notation"] = "compact",
+        ["maximumFractionDigits"] = 1
+    };
+
+    private static async Task RestartAllAsync(params RoarNumberTicker[] tickers)
+    {
+        foreach (var ticker in tickers)
+        {
+            await ticker.RestartAsync();
+        }
+    }
+
+    private async Task RestartGoalAsync()
+    {
+        GoalReached = false;
+        await GoalTicker.RestartAsync();
+    }
+}

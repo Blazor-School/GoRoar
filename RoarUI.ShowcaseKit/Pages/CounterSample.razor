@@ -1,0 +1,174 @@
+@page "/counter-sample"
+
+<PageTitle>Counter Sample</PageTitle>
+
+<h3>Counter</h3>
+<RoarCounter Duration="TimeSpan.FromHours(53)" Label="Time until launch" style="font-size: var(--wa-font-size-2xl);" />
+
+<h3>Date</h3>
+<RoarCounter Date="new DateTime(2040, 1, 1, 0, 0, 0, DateTimeKind.Utc)" LargestUnit="CounterUnit.Years" Label="Time until 2040" />
+
+<h3>Duration</h3>
+<RoarCounter Duration="TimeSpan.FromMinutes(25)" LargestUnit="CounterUnit.Minutes" Label="Time left in this quiz" />
+
+<h3>Units</h3>
+<div class="wa-stack">
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Largest unit is hours</span>
+        <RoarCounter Duration="TimeSpan.FromHours(53)" LargestUnit="CounterUnit.Hours" Label="Time until the conference" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Smallest unit is hours</span>
+        <RoarCounter Duration="TimeSpan.FromHours(53)" SmallestUnit="CounterUnit.Hours" Label="Time until the conference" />
+    </div>
+</div>
+
+<h3>Counting Up</h3>
+<div class="wa-stack">
+    <RoarCounter Direction="CounterDirection.Up" Date="new DateTime(2025, 12, 2, 5, 0, 0, DateTimeKind.Utc)" Label="Time since RoarUI launched" />
+    <RoarCounter Direction="CounterDirection.Up" LargestUnit="CounterUnit.Hours" Label="Time on this page" />
+</div>
+
+<h3>Format</h3>
+<div class="wa-stack">
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Long</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Format="CounterFormat.Long" Label="Time until the deadline" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Short</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Format="CounterFormat.Short" Label="Time until the deadline" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Narrow</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Format="CounterFormat.Narrow" Label="Time until the deadline" />
+    </div>
+</div>
+
+<h3>Unit Labels</h3>
+<RoarCounter Duration="TimeSpan.FromMinutes(95)" LargestUnit="CounterUnit.Hours" Label="Time until the pizza arrives">
+    <span slot="@CounterSlot.Hours">Hrs</span>
+    <span slot="@CounterSlot.Minutes">Mins</span>
+    <span slot="@CounterSlot.Seconds">Secs</span>
+</RoarCounter>
+
+<h3>Clock Style</h3>
+<RoarCounter Duration="TimeSpan.FromMinutes(135)" Delimiter=":" WithoutLabels LargestUnit="CounterUnit.Hours" Label="Time until the next train" style="font-size: var(--wa-font-size-2xl);" />
+
+<h3>Size</h3>
+<RoarCounter Duration="TimeSpan.FromHours(20)" Label="Time until the show starts" style="font-size: min(8vw, var(--wa-font-size-4xl));" />
+
+<h3>Localization</h3>
+<div class="wa-stack">
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">English</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Label="Time until the event" lang="en" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">German</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Label="Zeit bis zum Ereignis" lang="de" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Japanese</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Label="イベントまでの時間" lang="ja" />
+    </div>
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-caption-s">Chinese</span>
+        <RoarCounter Duration="TimeSpan.FromHours(29)" Label="距离活动的时间" lang="zh-CN" />
+    </div>
+</div>
+
+<h3>Value Template</h3>
+<RoarCounter id="counter-value-template" Duration="TimeSpan.FromHours(53)" ValueTemplate="{paddedValue}" UnitValueTemplates="UnpaddedDays" Label="Time until the release" />
+
+<h3>Pausing</h3>
+<div class="wa-stack">
+    <RoarCounter Duration="TimeSpan.FromMinutes(25)" Paused="IsPaused" LargestUnit="CounterUnit.Minutes" Label="Time left in this session" />
+    <RoarSwitch @bind-Value="IsPaused">Pause</RoarSwitch>
+</div>
+
+<h3>Finished Content</h3>
+<div class="wa-stack">
+    <RoarCounter id="counter-finished" Date="SaleEndDate" Label="Time until the sale ends">
+        <strong slot="@CounterSlot.Finished">The sale has ended.</strong>
+    </RoarCounter>
+    <div>
+        <RoarButton @onclick="() => SaleEndDate = DateTime.UtcNow.AddSeconds(10)">Run Again</RoarButton>
+    </div>
+</div>
+
+<h3>Reacting to Completion</h3>
+<div id="counter-finish" class="wa-stack">
+    <RoarCounter Date="LaunchDate" OnFinish="() => FinishMessage = LiftoffMessage" Label="Time until liftoff" />
+    <div role="status">@FinishMessage</div>
+    <div>
+        <RoarButton @onclick="RunLaunchAgain">Run Again</RoarButton>
+    </div>
+</div>
+
+<h3>Customizing</h3>
+<RoarCounter id="counter-tiles" Duration="TimeSpan.FromHours(53)" Format="CounterFormat.Short" Label="Time until the sale ends" />
+
+<h3>Changing Parameters</h3>
+<div class="wa-stack">
+    <RoarCounter Duration="TimeSpan.FromHours(53)" Format="SelectedFormat" Delimiter="@SelectedDelimiter" WithoutLabels="HideLabels" LargestUnit="SelectedLargestUnit" Label="Time until the conference" />
+    <RoarSelect Label="Format" @bind-Value="SelectedFormat">
+        <RoarOption Value="CounterFormat.Long">Long</RoarOption>
+        <RoarOption Value="CounterFormat.Short">Short</RoarOption>
+        <RoarOption Value="CounterFormat.Narrow">Narrow</RoarOption>
+    </RoarSelect>
+    <RoarSelect Label="Largest unit" @bind-Value="SelectedLargestUnit">
+        <RoarOption Value="CounterUnit.Days">Days</RoarOption>
+        <RoarOption Value="CounterUnit.Hours">Hours</RoarOption>
+        <RoarOption Value="CounterUnit.Minutes">Minutes</RoarOption>
+    </RoarSelect>
+    <RoarInputText Label="Delimiter" @bind-Value="SelectedDelimiter" />
+    <RoarSwitch @bind-Value="HideLabels">Without labels</RoarSwitch>
+</div>
+
+<style>
+    #counter-tiles::part(unit) {
+        min-inline-size: 4em;
+        padding: var(--wa-space-s);
+        border-radius: var(--wa-border-radius-m);
+        background: var(--wa-color-neutral-fill-quiet);
+    }
+
+    #counter-tiles::part(value) {
+        font-size: var(--wa-font-size-2xl);
+        font-weight: var(--wa-font-weight-bold);
+    }
+
+    #counter-tiles::part(label) {
+        color: var(--wa-color-text-quiet);
+        text-transform: uppercase;
+    }
+
+    #counter-finish wa-counter:state(finished) {
+        color: var(--wa-color-success-on-quiet);
+        font-weight: var(--wa-font-weight-bold);
+    }
+</style>
+
+@code {
+    private const string LiftoffMessage = "We have liftoff.";
+    private bool IsPaused { get; set; }
+    private DateTime SaleEndDate { get; set; } = DateTime.UtcNow.AddSeconds(10);
+    private DateTime LaunchDate { get; set; } = DateTime.UtcNow.AddSeconds(10);
+    private string FinishMessage { get; set; } = "";
+    private CounterFormat SelectedFormat { get; set; }
+    private CounterUnit SelectedLargestUnit { get; set; } = CounterUnit.Days;
+    private string SelectedDelimiter { get; set; } = "";
+    private bool HideLabels { get; set; }
+
+    private IReadOnlyDictionary<CounterUnit, string> UnpaddedDays { get; } = new Dictionary<CounterUnit, string>
+    {
+        [CounterUnit.Days] = "{value}"
+    };
+
+    private void RunLaunchAgain()
+    {
+        FinishMessage = "";
+        LaunchDate = DateTime.UtcNow.AddSeconds(10);
+    }
+}

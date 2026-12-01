@@ -1,0 +1,122 @@
+@namespace RoarUI
+@inherits RoarJsComponentBase
+
+<RoarDependency ComponentName="counter" />
+
+<wa-counter date="@Date?.ToString("O", CultureInfo.InvariantCulture)" duration="@((long?)Duration?.TotalMilliseconds)" direction="@Direction" format="@Format" delimiter="@Delimiter" label="@Label" largest-unit="@LargestUnit" smallest-unit="@SmallestUnit" paused="@Paused" without-labels="@WithoutLabels" @onroarfinish="TriggerFinishAsync" @ref="Element" @attributes="AdditionalAttributes">
+    @ChildContent
+</wa-counter>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The date to count down to or up from. When not set, the counter uses <see cref="Duration"/>, or counts up from when it was added to the page when <see cref="Direction"/> is up.
+    /// </summary>
+    [Parameter]
+    public DateTime? Date { get; set; }
+
+    /// <summary>
+    /// The time to count down from, starting when the counter is added to the page. Changing it restarts the countdown. Ignored when <see cref="Date"/> is set or <see cref="Direction"/> is up.
+    /// </summary>
+    [Parameter]
+    public TimeSpan? Duration { get; set; }
+
+    /// <summary>
+    /// Whether to count down to the date or up from it.
+    /// </summary>
+    [Parameter]
+    public CounterDirection Direction { get; set; }
+
+    /// <summary>
+    /// The style of the unit labels.
+    /// </summary>
+    [Parameter]
+    public CounterFormat Format { get; set; }
+
+    /// <summary>
+    /// The text shown between units, such as ":".
+    /// </summary>
+    [Parameter]
+    public string Delimiter { get; set; } = "";
+
+    /// <summary>
+    /// A label that describes the counter to assistive devices, e.g. "Time until launch".
+    /// </summary>
+    [Parameter]
+    public string Label { get; set; } = "";
+
+    /// <summary>
+    /// The largest unit shown. Time beyond it rolls up into it. Defaults to days.
+    /// </summary>
+    [Parameter]
+    public CounterUnit LargestUnit { get; set; } = CounterUnit.Days;
+
+    /// <summary>
+    /// The smallest unit shown. Smaller time is dropped. Defaults to seconds.
+    /// </summary>
+    [Parameter]
+    public CounterUnit SmallestUnit { get; set; } = CounterUnit.Seconds;
+
+    /// <summary>
+    /// Pauses the counter. Clearing it resumes from the displayed time.
+    /// </summary>
+    [Parameter]
+    public bool Paused { get; set; }
+
+    /// <summary>
+    /// Hides the unit labels.
+    /// </summary>
+    [Parameter]
+    public bool WithoutLabels { get; set; }
+
+    /// <summary>
+    /// Text template for each unit's value. Supports {value}, {paddedValue} (at least two digits), and {unit}.
+    /// Screen readers still announce the unformatted value. Null restores native formatting.
+    /// </summary>
+    [Parameter]
+    public string? ValueTemplate { get; set; }
+
+    /// <summary>
+    /// Per-unit value templates that take precedence over <see cref="ValueTemplate"/>. Supports the same placeholders.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyDictionary<CounterUnit, string>? UnitValueTemplates { get; set; }
+
+    /// <summary>
+    /// Emitted when a running countdown reaches zero. Not emitted when the date had already passed.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnFinish { get; set; }
+
+    private string? _lastValueTemplate;
+    private Dictionary<string, string>? _lastUnitValueTemplates;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        var unitValueTemplates = UnitValueTemplates?.ToDictionary(x => x.Key.Value, x => x.Value);
+
+        if (firstRender || _lastValueTemplate != ValueTemplate || !AreSameTemplates(_lastUnitValueTemplates, unitValueTemplates))
+        {
+            await JSRuntime.InvokeVoidAsync(JavascriptFunctionNames.CounterSetValueFormatter, Element, ValueTemplate, unitValueTemplates);
+            _lastValueTemplate = ValueTemplate;
+            _lastUnitValueTemplates = unitValueTemplates;
+        }
+    }
+
+    private static bool AreSameTemplates(Dictionary<string, string>? previous, Dictionary<string, string>? current)
+    {
+        if (previous is null || current is null)
+        {
+            return previous is null && current is null;
+        }
+
+        return previous.Count == current.Count && previous.All(x => current.TryGetValue(x.Key, out var value) && value == x.Value);
+    }
+
+    private Task TriggerFinishAsync() => OnFinish.InvokeAsync();
+}
