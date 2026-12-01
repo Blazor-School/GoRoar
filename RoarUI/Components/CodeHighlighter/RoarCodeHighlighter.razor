@@ -1,8 +1,9 @@
 @namespace RoarUI
+@inject CodeGrammarService CodeGrammarService
 
 <RoarDependency ComponentName="code-highlighter" />
 
-<wa-code-highlighter code="@Code" label="@Label" language="@Language" without-copy="@WithoutCopy" without-dedent="@WithoutDedent" wrap="@Wrap" @onroarload="OnLoad" @onroarerror="OnError" @attributes="InternalAttributes">@ChildContent</wa-code-highlighter>
+<wa-code-highlighter code="@Code" label="@Label" language="@RenderedLanguage"without-copy="@WithoutCopy" without-dedent="@WithoutDedent" wrap="@Wrap" @onroarload="OnLoad" @onroarerror="OnError" @attributes="InternalAttributes">@ChildContent</wa-code-highlighter>
 
 @code {
     [Parameter]
@@ -21,6 +22,7 @@
     /// <summary>
     /// The language of the code, e.g. <c>html</c>, <c>css</c>, <c>js</c>, or <c>python</c>. Common languages are bundled and the rest load on demand.
     /// Aliases (such as <c>js</c>, <c>ts</c>, <c>sh</c>, or <c>py</c>) and custom grammar names can be passed as strings. Leave it empty to display plain text.
+    /// Custom grammars registered with <see cref="CodeGrammarService.Register(string, CodeGrammar)" /> are applied once the component is interactive.
     /// </summary>
     [Parameter]
     public CodeHighlighterLanguage Language { get; set; }
@@ -147,6 +149,22 @@
     public EventCallback<RoarErrorEventArgs> OnError { get; set; }
 
     private Dictionary<string, object> InternalAttributes = [];
+    private string? _readyCustomLanguage;
+
+    private bool IsCustomLanguagePending => CodeGrammarService.IsRegistered(Language.Value) && !string.Equals(_readyCustomLanguage, Language.Value, StringComparison.OrdinalIgnoreCase);
+
+    private string? RenderedLanguage => IsCustomLanguagePending ? null : Language.Value;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (IsCustomLanguagePending)
+        {
+            var language = Language.Value;
+            await CodeGrammarService.EnsureRegisteredAsync(language);
+            _readyCustomLanguage = language;
+            StateHasChanged();
+        }
+    }
 
     protected override void OnParametersSet()
     {

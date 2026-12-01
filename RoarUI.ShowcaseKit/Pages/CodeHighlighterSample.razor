@@ -1,4 +1,5 @@
 @page "/code-highlighter-sample"
+@inject CodeGrammarService CodeGrammarService
 
 <PageTitle>Code Highlighter Sample</PageTitle>
 
@@ -29,6 +30,9 @@
 <h3>Label</h3>
 <RoarCodeHighlighter Language="CodeHighlighterLanguage.Bash" Label="Install command" Code="npm install @@awesome.me/webawesome" />
 
+<h3>Custom Grammar</h3>
+<RoarCodeHighlighter Language="@("todo")" Code="@TodoCode" />
+
 <h3>Without Copy Button</h3>
 <RoarCodeHighlighter Language="CodeHighlighterLanguage.Css" WithoutCopy Code="@CssCode" />
 
@@ -51,6 +55,7 @@
         <RoarOption Value='"javascript"'>JavaScript</RoarOption>
         <RoarOption Value='"python"'>Python</RoarOption>
         <RoarOption Value='"sql"'>SQL</RoarOption>
+        <RoarOption Value='"todo"'>Todo (custom grammar)</RoarOption>
         <RoarOption Value='"not-a-language"'>Unknown language (raises an error)</RoarOption>
     </RoarSelect>
     <RoarTextarea @bind-Value="LiveCode" Label="Code" Rows="5" />
@@ -71,6 +76,34 @@
 </style>
 
 @code {
+    private static readonly CodeGrammar TodoGrammar = new()
+    {
+        ScopeName = "source.todo",
+        Patterns =
+        [
+            new() { Match = "^#.*$", Name = "comment.line.todo" },
+            new()
+            {
+                Match = @"(\[)(x| )(\])",
+                Captures = new()
+                {
+                    [1] = "punctuation.definition.todo",
+                    [2] = "keyword.control.todo",
+                    [3] = "punctuation.definition.todo"
+                }
+            },
+            new() { Match = @"\b\d{4}-\d{2}-\d{2}\b", Name = "constant.numeric.todo" }
+        ]
+    };
+
+    private const string TodoCode = """
+        # Release checklist
+        [x] Upgrade WebAwesome 2026-11-17
+        [ ] Publish package 2026-12-01
+        """;
+
+    protected override void OnInitialized() => CodeGrammarService.Register("todo", TodoGrammar);
+
     private const string CSharpCode = """
         // Greets everyone in the list
         public static void Greet(IEnumerable<string> names)

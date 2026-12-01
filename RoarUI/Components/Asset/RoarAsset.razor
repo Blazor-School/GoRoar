@@ -4,11 +4,17 @@
 @inject ThemeService ThemeService
 @inject IJSRuntime JSRuntime
 @inject NavigationManager NavigationManager
+@inject RoarOptions RoarOptions
 @inject IEnumerable<RoarUI.Theme.IVariantCssRenderer> VariantCssRenderers
 @implements IDisposable
 @attribute [StreamRendering(false)]
 
 <link rel="stylesheet" href="@($"{InternalPaths.BaseWebAwesomePath}/styles/webawesome.css")" data-webawesome="@NavigationManager.ToAbsoluteUri(InternalPaths.BaseWebAwesomePath).AbsoluteUri" />
+
+@if (RoarOptions.DefaultIconFamily is not null || RoarOptions.DefaultIconVariant is not null)
+{
+    <meta name="roar-icon-defaults" data-fa-family="@(RoarOptions.DefaultIconFamily?.Value)" data-fa-variant="@(RoarOptions.DefaultIconVariant?.Value)" />
+}
 
 @foreach (var component in RoarDependencyService.Components)
 {

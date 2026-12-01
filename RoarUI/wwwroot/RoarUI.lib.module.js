@@ -509,6 +509,11 @@ function roarGeneralFunction() {
         await window.setObjectProperty(element, "valueFormatter", formatter);
     };
 
+    window.codeHighlighterRegisterGrammar = async function (grammarsModulePath, name, grammarJson) {
+        const { registerCodeGrammar } = await import(new URL(grammarsModulePath, document.baseURI).href);
+        registerCodeGrammar(name, JSON.parse(grammarJson));
+    };
+
     window.setObjectPropertyWithJson = function (element, propertyName, jsonValue) {
         element[propertyName] = JSON.parse(jsonValue);
     }

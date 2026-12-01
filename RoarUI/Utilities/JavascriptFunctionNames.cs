@@ -39,6 +39,11 @@ internal static class JavascriptFunctionNames
     public const string NumberTickerSetValueFormatter = "numberTickerSetValueFormatter";
 
     /// <summary>
+    /// Grammars module path, Name, Grammar JSON
+    /// </summary>
+    public const string CodeHighlighterRegisterGrammar = "codeHighlighterRegisterGrammar";
+
+    /// <summary>
     /// Element, Symbols (unselected and selected HTML per value), or null for default stars
     /// </summary>
     public const string RatingSetSymbols = "ratingSetSymbols";

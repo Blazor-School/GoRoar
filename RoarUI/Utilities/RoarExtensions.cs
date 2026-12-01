@@ -11,10 +11,20 @@ namespace RoarUI;
 
 public static class RoarExtensions
 {
-    public static IServiceCollection GoRoar(this IServiceCollection services)
+    /// <summary>
+    /// Registers the RoarUI services.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configure">Configures the global <see cref="RoarOptions" />, such as the default icon family and variant.</param>
+    /// <returns>The same service collection for chaining.</returns>
+    public static IServiceCollection GoRoar(this IServiceCollection services, Action<RoarOptions>? configure = null)
     {
+        var options = new RoarOptions();
+        configure?.Invoke(options);
+        services.AddSingleton(options);
         services.AddScoped<RoarDependencyService>();
         services.AddScoped<ThemeService>();
+        services.AddScoped<CodeGrammarService>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, SharedVariantCssRenderer>());
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, DropdownItemCssRenderer>());
 
