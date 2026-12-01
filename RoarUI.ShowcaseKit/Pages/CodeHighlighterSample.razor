@@ -102,7 +102,13 @@
         [ ] Publish package 2026-12-01
         """;
 
-    protected override void OnInitialized() => CodeGrammarService.Register("todo", TodoGrammar);
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await CodeGrammarService.RegisterAsync("todo", TodoGrammar);
+        }
+    }
 
     private const string CSharpCode = """
         // Greets everyone in the list

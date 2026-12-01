@@ -1,7 +1,7 @@
 namespace RoarUI;
 
 /// <summary>
-/// A TextMate grammar for <see cref="RoarCodeHighlighter" />. Register it with <see cref="CodeGrammarService.Register(string, CodeGrammar)" />.
+/// A TextMate grammar for <see cref="RoarCodeHighlighter" />. Register it with <see cref="CodeGrammarService.RegisterAsync(string, CodeGrammar)" />.
 /// </summary>
 public class CodeGrammar
 {
