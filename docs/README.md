@@ -18,7 +18,7 @@ native Blazor and HTML.
 
 ## Requirements
 
-- A Blazor application targeting .NET 10.
+- A Blazor application targeting .NET 11.
 - Interactive rendering for C# event handlers and two-way binding.
 
 ## Install RoarUI
