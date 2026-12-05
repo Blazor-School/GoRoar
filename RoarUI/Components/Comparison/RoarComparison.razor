@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="comparison" />
 
-<wa-comparison position="@Position" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-comparison position="@_initialPosition" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-comparison>
 
@@ -35,6 +35,7 @@
     public async Task TriggerChangeAsync(RoarChangeEventArgs args)
     {
         double position = args.Comparison!.Position;
+        _lastElementPosition = position;
 
         if (!Position.Equals(position))
         {
@@ -45,11 +46,34 @@
 
     internal Dictionary<string, object> InternalAttributes = [];
 
-    protected override void OnParametersSet()
+    private string? _initialPosition;
+    private double _lastElementPosition;
+    private bool _hasRendered;
+
+    protected override async Task OnParametersSetAsync()
     {
         InternalAttributes = new AttributeBuilder(AdditionalAttributes)
             .AddStyle("--divider-width", DividerWidth)
             .AddStyle("--handle-size", HandleSize)
             .Build();
+
+        if (_initialPosition is null)
+        {
+            _initialPosition = Position.ToString(CultureInfo.InvariantCulture);
+            _lastElementPosition = Position;
+        }
+        else if (_hasRendered && !Position.Equals(_lastElementPosition))
+        {
+            _lastElementPosition = Position;
+            await SetComponentPropertyAsync("position", Position);
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _hasRendered = true;
+        }
     }
 }
