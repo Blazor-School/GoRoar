@@ -8,9 +8,15 @@
 </wa-page>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the page.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the page element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -80,6 +86,9 @@
     [Parameter]
     public bool NavOpen { get; set; } = false;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound nav open.
+    /// </summary>
     [Parameter]
     public EventCallback<bool> NavOpenChanged { get; set; }
 

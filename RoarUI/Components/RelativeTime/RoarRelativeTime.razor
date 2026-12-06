@@ -5,6 +5,9 @@
 <wa-relative-time date="@Date.ToString("O")" format="@Format" numeric="@Numeric" sync="@Sync" @attributes="AdditionalAttributes"></wa-relative-time>
 
 @code {
+    /// <summary>
+    /// Additional attributes applied to the relative time element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

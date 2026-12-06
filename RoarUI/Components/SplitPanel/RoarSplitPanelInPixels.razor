@@ -32,9 +32,15 @@
     [Parameter]
     public string? Max { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the split panel.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the split panel element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -56,6 +62,9 @@
     [Parameter]
     public double Position { get; set; } = 50;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound position.
+    /// </summary>
     [Parameter]
     public EventCallback<double> PositionChanged { get; set; }
 

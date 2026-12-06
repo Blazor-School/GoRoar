@@ -20,15 +20,27 @@
     [Parameter]
     public string? HandleSize { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the comparison.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the comparison element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>
+    /// The position of the divider as a percentage, 0 to 100.
+    /// </summary>
     [Parameter]
     public double Position { get; set; } = 50;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound position.
+    /// </summary>
     [Parameter]
     public EventCallback<double> PositionChanged { get; set; }
 

@@ -8,9 +8,15 @@
 </wa-popup>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the popup.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the popup element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -56,6 +62,9 @@
     [Parameter]
     public bool Arrow { get; set; } = false;
 
+    /// <summary>
+    /// The placement of the arrow. Anchor aligns the arrow as close to the center of the anchor as possible; start, end, and center align it to the popup instead.
+    /// </summary>
     [Parameter]
     public PopupArrowPlacement ArrowPlacement { get; set; }
 
@@ -77,9 +86,15 @@
     [Parameter]
     public List<PopupPlacement> FlipFallbackPlacements { get; set; } = [];
 
+    /// <summary>
+    /// Determines how the popup is positioned when neither the preferred placement nor the fallback placements fit.
+    /// </summary>
     [Parameter]
     public PopupFlipFallbackStrategy FlipFallbackStrategy { get; set; }
 
+    /// <summary>
+    /// The amount of padding, in pixels, to exceed before the flip behavior will occur.
+    /// </summary>
     [Parameter]
     public double FlipPadding { get; set; } = 0;
 
@@ -89,6 +104,9 @@
     [Parameter]
     public bool Shift { get; set; } = false;
 
+    /// <summary>
+    /// The amount of padding, in pixels, to exceed before the shift behavior will occur.
+    /// </summary>
     [Parameter]
     public double ShiftPadding { get; set; } = 0;
 
@@ -98,6 +116,9 @@
     [Parameter]
     public PopupAutoSize AutoSize { get; set; }
 
+    /// <summary>
+    /// The amount of padding, in pixels, to exceed before the auto-size behavior will occur.
+    /// </summary>
     [Parameter]
     public double AutoSizePadding { get; set; } = 0;
 
@@ -113,18 +134,33 @@
     [Parameter]
     public bool HoverBridge { get; set; } = false;
 
+    /// <summary>
+    /// The size of the arrow. Accepts CSS values, including var().
+    /// </summary>
     [Parameter]
     public string ArrowSize { get; set; } = "";
 
+    /// <summary>
+    /// The color of the arrow. Accepts CSS values, including var().
+    /// </summary>
     [Parameter]
     public string ArrowColor { get; set; } = "";
 
+    /// <summary>
+    /// The width of the popup's border. Accepts CSS values, including var().
+    /// </summary>
     [Parameter]
     public string PopupBorderWidth { get; set; } = "";
 
+    /// <summary>
+    /// The duration of the show animation. Accepts CSS values, including var().
+    /// </summary>
     [Parameter]
     public string ShowDuration { get; set; } = "";
 
+    /// <summary>
+    /// The duration of the hide animation. Accepts CSS values, including var().
+    /// </summary>
     [Parameter]
     public string HideDuration { get; set; } = "";
 

@@ -6,6 +6,9 @@
 <wa-format-date date="@Date.ToString("O", CultureInfo.InvariantCulture)" weekday="@Weekday" era="@Era" year="@Year" month="@Month" day="@Day" hour="@Hour" minute="@Minute" second="@Second" time-zone-name="@TimeZoneName" time-zone="@TimeZone" hour-format="@HourFormat" @attributes="AdditionalAttributes"></wa-format-date>
 
 @code {
+    /// <summary>
+    /// Additional attributes applied to the format date element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

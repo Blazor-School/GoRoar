@@ -6,6 +6,9 @@
 <wa-format-bytes value="@Value.ToString(CultureInfo.InvariantCulture)" unit="@Unit" display="@Display" @attributes="AdditionalAttributes"></wa-format-bytes>
 
 @code {
+    /// <summary>
+    /// Additional attributes applied to the format bytes element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

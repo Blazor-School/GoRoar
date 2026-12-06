@@ -6,6 +6,9 @@
 <wa-format-number value="@Value.ToString(CultureInfo.InvariantCulture)" type="@Type" without-grouping="@WithoutGrouping" currency="@Currency" currency-display="@CurrencyDisplay" minimum-integer-digits="@MinimumIntegerDigits" minimum-fraction-digits="@MinimumFractionDigits" maximum-fraction-digits="@MaximumFractionDigits" minimum-significant-digits="@MinimumSignificantDigits" maximum-significant-digits="@MaximumSignificantDigits" @attributes="AdditionalAttributes"></wa-format-number>
 
 @code {
+    /// <summary>
+    /// Additional attributes applied to the format number element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

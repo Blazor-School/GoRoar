@@ -44,9 +44,15 @@
     [Parameter]
     public string? HideDuration { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the dialog.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the dialog element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -80,6 +86,9 @@
     [Parameter]
     public bool Open { get; set; } = false;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound open.
+    /// </summary>
     [Parameter]
     public EventCallback<bool> OpenChanged { get; set; }
 

@@ -4,6 +4,7 @@ namespace RoarUI.Theme.Providers;
 
 public class JsonUrlThemeProvider(HttpClient HttpClient, string Url) : IThemeProvider
 {
+    /// <inheritdoc />
     public async Task<RoarTheme> GetThemeAsync()
     {
         var theme = await HttpClient.GetFromJsonAsync(Url, ThemeJsonContext.Default.RoarTheme);

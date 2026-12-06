@@ -9,9 +9,15 @@
 </wa-slider>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the range slider.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the range slider element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -72,9 +78,15 @@
     [Parameter]
     public double MinValue { get; set; }
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound min value.
+    /// </summary>
     [Parameter]
     public EventCallback<double> MinValueChanged { get; set; }
 
+    /// <summary>
+    /// Gets or sets an expression that identifies the bound min value.
+    /// </summary>
     [Parameter]
     public Expression<Func<double>>? MinValueExpression { get; set; }
 
@@ -84,9 +96,15 @@
     [Parameter]
     public double MaxValue { get; set; } = 50;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound max value.
+    /// </summary>
     [Parameter]
     public EventCallback<double> MaxValueChanged { get; set; }
 
+    /// <summary>
+    /// Gets or sets an expression that identifies the bound max value.
+    /// </summary>
     [Parameter]
     public Expression<Func<double>>? MaxValueExpression { get; set; }
 

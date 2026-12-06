@@ -5,9 +5,15 @@
 <wa-code-highlighter code="@Code" label="@Label" language="@Language.Value" without-copy="@WithoutCopy" without-dedent="@WithoutDedent" wrap="@Wrap" @onroarload="OnLoad" @onroarerror="OnError" @attributes="InternalAttributes">@ChildContent</wa-code-highlighter>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the code highlighter.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the code highlighter element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

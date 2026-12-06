@@ -13,9 +13,15 @@
     [Parameter]
     public string? Spacing { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the card.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the card element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

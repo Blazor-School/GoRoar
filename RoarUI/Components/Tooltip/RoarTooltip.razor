@@ -8,9 +8,15 @@
 </wa-tooltip>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the tooltip.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the tooltip element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -114,10 +120,20 @@
     private string JoinTriggers { get => string.Join(" ", Triggers); }
     internal Dictionary<string, object> InternalAttributes = [];
 
+    /// <summary>
+    /// Shows or hides the tooltip.
+    /// </summary>
+    /// <param name="open">True to show the tooltip; false to hide it.</param>
     public ValueTask SetStateAsync(bool open) => SetComponentPropertyAsync("open", open);
 
+    /// <summary>
+    /// Toggles the tooltip between shown and hidden.
+    /// </summary>
     public ValueTask ToggleStateAsync() => ToggleComponentPropertyAsync("open");
 
+    /// <summary>
+    /// Returns whether the tooltip is currently shown.
+    /// </summary>
     public ValueTask<bool> GetStateAsync() => GetComponentPropertyAsync<bool>("open");
 
     protected override void OnParametersSet()

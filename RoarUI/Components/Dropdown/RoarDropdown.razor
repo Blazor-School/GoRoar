@@ -119,9 +119,15 @@
     [Parameter]
     public EventCallback<KeyValuePair<string?, bool>> CheckboxItemSelected { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the dropdown.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the dropdown element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

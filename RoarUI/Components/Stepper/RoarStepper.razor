@@ -44,9 +44,15 @@
     [Parameter]
     public string? ConnectorGap { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the stepper.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the stepper element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -56,6 +62,9 @@
     [Parameter]
     public string Active { get; set; } = "";
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound active.
+    /// </summary>
     [Parameter]
     public EventCallback<string> ActiveChanged { get; set; }
 

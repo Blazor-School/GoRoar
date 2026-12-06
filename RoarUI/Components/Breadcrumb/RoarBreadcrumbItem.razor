@@ -25,9 +25,15 @@
     [Parameter]
     public string? Rel { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the breadcrumb item.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the breadcrumb item element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 }

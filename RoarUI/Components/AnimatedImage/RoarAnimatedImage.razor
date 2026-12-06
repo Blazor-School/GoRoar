@@ -38,9 +38,15 @@
     [Parameter]
     public bool Play { get; set; } = false;
 
+    /// <summary>
+    /// The content rendered inside the animated image.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the animated image element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

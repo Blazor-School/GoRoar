@@ -22,9 +22,15 @@ public abstract class RoarInputBase<TValue> : RoarJsComponentBase, IDisposable
     private Type? _nullableUnderlyingType;
     internal Dictionary<string, object> InternalAttributes = [];
 
+    /// <summary>
+    /// The content rendered inside the input.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the input element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
