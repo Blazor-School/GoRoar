@@ -15,7 +15,9 @@
 		<PackageProjectUrl>https://github.com/Blazor-School/GoRoar</PackageProjectUrl>
 		<PackageTags>blazor;razor;components;ui;webawesome;web-components;dotnet</PackageTags>
 		<PackageReleaseNotes>- Fix divider flickering while dragging RoarSplitPanel, RoarSplitPanelInPixels and RoarComparison under Interactive Server.
-			- Fix stale values being written back while interacting with RoarSlider, RoarRangeSlider, RoarRating, RoarInputText, RoarInputPassword, RoarInputOtp, RoarCheckbox, RoarIndeterminateCheckbox and RoarSwitch under Interactive Server.</PackageReleaseNotes>
+			- Fix stale values being written back while interacting with RoarSlider, RoarRangeSlider, RoarRating, RoarInputText, RoarInputPassword, RoarInputOtp, RoarCheckbox, RoarIndeterminateCheckbox and RoarSwitch under Interactive Server.
+			- Fix decimal parameters being rendered with the current culture's decimal separator (e.g. "0,5" instead of "0.5"), which Web Awesome could not parse. Affects RoarSlider, RoarRangeSlider, RoarRating, RoarAnimation, RoarDropdown, RoarPopover, RoarPopup, RoarQRCode, RoarSplitPanel, RoarSplitPanelInPixels, RoarTimeInput, RoarZoomableFrame and RoarZoomableFrameContent.
+			- Fix RoarRangeSlider always rendering an invalid indicator-offset attribute.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
