@@ -1,108 +1,24 @@
-﻿RoarUI LICENSE
+MIT License
 
 Copyright (c) 2026 Blazor Innovations
 
-RoarUI is source-available under a dual-license model: the Community License
-below or a separately obtained Commercial License. Public access to the source
-code does not grant unrestricted use or make RoarUI open source.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-This license applies to the original RoarUI code. Third-party software retains
-its own licenses; see NOTICE.txt and the notices accompanying that software.
-Nothing in this license limits rights granted by those third-party licenses.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-DEFINITIONS
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
-"Project" means an application, website, SaaS offering, or other software
-product that incorporates RoarUI.
-
-"Individual" means a natural person acting in their personal capacity.
-
-"Organization" includes companies, corporations, partnerships, non-profit
-organizations, government bodies, educational institutions, and other
-organizations, including one-person companies and single-member entities.
-
-SOURCE ACCESS
-
-Anyone may view the source code and make copies or repository forks for
-inspection. Using, modifying, or integrating RoarUI in a Project requires
-eligibility under the Community License or a valid Commercial License.
-
-COMMUNITY LICENSE (FREE)
-
-You qualify for the Community License only while ALL of these conditions hold:
-
-1. You are an Individual and solely own the Project in your personal capacity.
-2. You alone develop and maintain the Project's application code. Automated
-   tools, AI assistants, and build or CI systems are not additional developers.
-3. The Project is not owned or commissioned by, or developed on behalf of,
-   any Organization.
-
-For a qualifying Project, Blazor Innovations grants you a non-exclusive right
-to use, copy, and modify RoarUI to develop, maintain, run, and host the Project,
-and to distribute RoarUI as an integrated part of the Project, subject to the
-conditions below. You may keep your modifications private.
-
-A qualifying Project may be personal, educational, research-related, or
-commercial. You may earn revenue, sell copies or licenses of your application,
-or provide it as a paid SaaS, hosted service, or subscription. Revenue and
-paid distribution alone do not require a Commercial License.
-
-An Organization merely buying or subscribing to your generally offered
-application as an end user does not, by that fact alone, own or commission the
-Project. This does not exempt development commissioned by that Organization.
-
-COMMERCIAL LICENSE (PAID)
-
-A valid Commercial License is required for every Project that does not meet
-ALL Community License conditions. This includes:
-
-- Projects owned or commissioned by, or developed on behalf of, an Organization.
-- Internal applications and non-profit, educational, or government projects
-  owned or commissioned by an Organization.
-- Projects owned by one-person companies or single-member entities.
-- Projects an employee, freelancer, contractor, or agency develops for an
-  Organization, even when only one person develops the Project.
-- Projects developed or maintained by more than one person, even if one
-  Individual owns the Project.
-
-An Organization's headcount, revenue, funding, and non-profit status do not
-provide an exemption. Being a freelancer does not make organizational client
-work eligible for the Community License. A freelancer's own personally owned
-Project may qualify if it meets ALL Community License conditions.
-
-A Commercial License must be obtained from Blazor Innovations. Its scope,
-permitted developers and Projects, distribution rights, and any support
-commitments are governed by the separately agreed commercial terms.
-This document does not itself grant a Commercial License.
-
-CHANGES TO PROJECT ELIGIBILITY
-
-Obtain a Commercial License before continuing development, maintenance,
-hosting, or distribution when a Project no longer meets ALL Community License
-conditions. This includes before transferring ownership to an Organization,
-accepting development commissioned by an Organization, or adding another
-person to the Project's development or maintenance.
-
-APPLICATION USERS AND REDISTRIBUTION
-
-End users do not need their own RoarUI license merely to run an application
-lawfully built and distributed under a Community or Commercial License, or
-to subscribe to that application as SaaS. This includes organizational users.
-
-Receiving an application does not grant rights to extract or reuse RoarUI in
-another Project. Anyone developing or maintaining the application must be
-covered by a license appropriate to the Project's ownership and development.
-
-Retain all RoarUI copyright and license notices and all required third-party
-notices in copies and distributions containing RoarUI.
-
-Except for the inspection copies and forks permitted above, you may not
-redistribute RoarUI itself as a standalone library or product, including a
-modified or repackaged version, or sublicense it independently of an
-application, unless Blazor Innovations expressly authorizes this in writing.
-
-All rights not expressly granted are reserved by their respective owners.
-
-CONTACT
-
-For Commercial Licenses or licensing questions: info@blazorschool.com
+Third-party software distributed with RoarUI retains its own licenses; see
+NOTICE.txt and the notices accompanying that software.

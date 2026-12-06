@@ -1,7 +1,6 @@
 # Contributing to RoarUI
 
-By submitting any contribution, you agree that your contribution becomes the exclusive property of the RoarUI author and may be relicensed under commercial terms.
+By submitting a contribution, you agree that it is licensed under the
+[MIT License](LICENSE.txt), the same license that covers RoarUI.
 
-You confirm that you have the legal right to submit the contribution.
-
-All contributions are provided without any compensation.
+You confirm that you have the legal right to submit the contribution under that license.

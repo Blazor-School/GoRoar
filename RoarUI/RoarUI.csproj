@@ -19,7 +19,7 @@
 			- Fix decimal parameters being rendered with the current culture's decimal separator (e.g. "0,5" instead of "0.5"), which Web Awesome could not parse. Affects RoarSlider, RoarRangeSlider, RoarRating, RoarAnimation, RoarDropdown, RoarPopover, RoarPopup, RoarQRCode, RoarSplitPanel, RoarSplitPanelInPixels, RoarTimeInput, RoarZoomableFrame and RoarZoomableFrameContent.
 			- Fix RoarRangeSlider always rendering an invalid indicator-offset attribute.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<RepositoryUrl>https://github.com/Blazor-School/GoRoar</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
