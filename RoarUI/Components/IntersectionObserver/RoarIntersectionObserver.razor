@@ -1,0 +1,63 @@
+@namespace RoarUI
+
+<RoarDependency ComponentName="intersection-observer" />
+
+<wa-intersection-observer root="@Root" root-margin="@RootMargin" threshold="@Threshold" intersect-class="@IntersectClass" once="@Once" disabled="@Disabled" @onroarintersect="OnIntersect" @attributes="AdditionalAttributes">
+    @ChildContent
+</wa-intersection-observer>
+
+@code {
+    /// <summary>
+    /// Elements to track. Only immediate children are monitored.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Additional attributes applied to the intersection observer element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The ID of the element that defines the viewport boundaries for tracked elements. Uses the browser viewport when not set.
+    /// </summary>
+    [Parameter]
+    public string? Root { get; set; }
+
+    /// <summary>
+    /// Offset space around the root boundary, using CSS margin syntax such as "50px 0px". Defaults to "0px".
+    /// </summary>
+    [Parameter]
+    public string? RootMargin { get; set; }
+
+    /// <summary>
+    /// One or more space-separated visibility ratios between 0 and 1 that trigger the observer, such as "0 0.5 1". Defaults to "0".
+    /// </summary>
+    [Parameter]
+    public string? Threshold { get; set; }
+
+    /// <summary>
+    /// A CSS class added to tracked elements while they intersect and removed when they leave.
+    /// </summary>
+    [Parameter]
+    public string? IntersectClass { get; set; }
+
+    /// <summary>
+    /// Stops observing an element after it first intersects.
+    /// </summary>
+    [Parameter]
+    public bool Once { get; set; }
+
+    /// <summary>
+    /// Disables the observer.
+    /// </summary>
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    /// <summary>
+    /// Emitted when a tracked element begins or stops intersecting.
+    /// </summary>
+    [Parameter]
+    public EventCallback<RoarIntersectEventArgs> OnIntersect { get; set; }
+}

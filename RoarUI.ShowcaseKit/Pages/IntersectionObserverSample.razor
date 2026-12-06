@@ -1,0 +1,159 @@
+@page "/intersection-observer-sample"
+
+<h3>Intersection Observer</h3>
+<div class="intersection-scroller">
+    <RoarIntersectionObserver Threshold="1" IntersectClass="visible" OnIntersect="args => OverviewEntry = args.Entry">
+        <div id="intersection-overview-box" class="intersection-box"><RoarIcon Name="lightbulb" /></div>
+    </RoarIntersectionObserver>
+</div>
+<small>Scroll to see the element intersect at 100% visibility.</small>
+<p>Fully visible: @(OverviewEntry?.IsIntersecting ?? false)</p>
+
+<h3>Root and Root Margin</h3>
+<div id="intersection-root" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-root" RootMargin="-50px 0px" IntersectClass="visible" OnIntersect="args => RootEntry = args.Entry">
+        <div id="intersection-root-box" class="intersection-box">Root</div>
+    </RoarIntersectionObserver>
+</div>
+<small>The observation area is shrunk by 50px at the top and bottom of the container.</small>
+<p>Intersecting: @(RootEntry?.IsIntersecting ?? false), root height: @Math.Round(RootEntry?.RootBounds?.Height ?? 0)</p>
+
+<h3>Thresholds</h3>
+<div id="intersection-thresholds" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-thresholds" Threshold="0 0.25 0.5 0.75 1" OnIntersect="args => ThresholdEntry = args.Entry">
+        <div id="intersection-threshold-box" class="intersection-box" style="opacity: @((0.2 + (ThresholdEntry?.IntersectionRatio ?? 0) * 0.8).ToString(System.Globalization.CultureInfo.InvariantCulture))">Ratio</div>
+    </RoarIntersectionObserver>
+</div>
+<p>Intersection ratio: @((ThresholdEntry?.IntersectionRatio ?? 0).ToString("P0"))</p>
+
+<h3>Intersect Class</h3>
+<div id="intersection-classes" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-classes" Threshold="0.5" IntersectClass="visible">
+        <div class="intersection-box fade">Fade In</div>
+        <div class="intersection-box slide">Slide In</div>
+        <div class="intersection-box scale">Scale &amp; Rotate</div>
+    </RoarIntersectionObserver>
+</div>
+<small>Scroll to see elements transition at 50% visibility.</small>
+
+<h3>Multiple Elements</h3>
+<div id="intersection-multiple" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-multiple" OnIntersect="HandleMultipleIntersect">
+        <div id="intersection-first-box" class="intersection-box">First</div>
+        <div id="intersection-second-box" class="intersection-box">Second</div>
+        <div id="intersection-third-box" class="intersection-box">Third</div>
+    </RoarIntersectionObserver>
+</div>
+<p>Visible elements: @(VisibleIds.Count == 0 ? "none" : string.Join(", ", VisibleIds.Order()))</p>
+
+<h3>Once</h3>
+<div id="intersection-once" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-once" Once IntersectClass="visible" OnIntersect="() => OnceCount++">
+        <div id="intersection-once-box" class="intersection-box">Once</div>
+    </RoarIntersectionObserver>
+</div>
+<p>Events received: @OnceCount</p>
+
+<h3>Disabled</h3>
+<div id="intersection-disabled" class="intersection-scroller">
+    <RoarIntersectionObserver Root="intersection-disabled" Disabled="ObserverDisabled" OnIntersect="() => DisabledCount++">
+        <div id="intersection-disabled-box" class="intersection-box">Disabled</div>
+    </RoarIntersectionObserver>
+</div>
+<RoarSwitch @bind-Value="ObserverDisabled">Disable observer</RoarSwitch>
+<p>Events received: @DisabledCount</p>
+
+<style>
+    .intersection-scroller {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        height: 300px;
+        border: solid 2px var(--wa-color-surface-border);
+        padding: 1rem;
+        overflow-y: auto;
+    }
+
+    .intersection-scroller::before,
+    .intersection-scroller::after {
+        content: '';
+        height: 260px;
+        flex-shrink: 0;
+    }
+
+    .intersection-scroller + small {
+        display: block;
+        margin-block-start: var(--wa-space-s);
+    }
+
+    .intersection-box {
+        flex-shrink: 0;
+        width: 120px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin-inline: auto;
+        background-color: var(--wa-color-neutral-fill-normal);
+        color: var(--wa-color-neutral-10);
+        transition: all 0.3s ease;
+    }
+
+    .intersection-box wa-icon {
+        font-size: 3rem;
+    }
+
+    .intersection-box.visible {
+        background-color: var(--wa-color-brand-fill-loud);
+        color: var(--wa-color-brand-on-loud);
+    }
+
+    .intersection-box.fade,
+    .intersection-box.slide,
+    .intersection-box.scale {
+        opacity: 0;
+        transition: all 0.6s ease;
+    }
+
+    .intersection-box.fade {
+        transform: translateY(30px);
+    }
+
+    .intersection-box.slide {
+        transform: translateX(-50px);
+    }
+
+    .intersection-box.scale {
+        transform: scale(0.6) rotate(-15deg);
+    }
+
+    .intersection-box.fade.visible,
+    .intersection-box.slide.visible,
+    .intersection-box.scale.visible {
+        opacity: 1;
+        transform: none;
+    }
+</style>
+
+@code {
+    private IntersectionObserverEntry? OverviewEntry { get; set; }
+    private IntersectionObserverEntry? RootEntry { get; set; }
+    private IntersectionObserverEntry? ThresholdEntry { get; set; }
+    private HashSet<string> VisibleIds { get; } = [];
+    private int OnceCount { get; set; }
+    private bool ObserverDisabled { get; set; }
+    private int DisabledCount { get; set; }
+
+    private void HandleMultipleIntersect(RoarIntersectEventArgs args)
+    {
+        if (args.Entry.IsIntersecting)
+        {
+            VisibleIds.Add(args.Entry.TargetId);
+        }
+        else
+        {
+            VisibleIds.Remove(args.Entry.TargetId);
+        }
+    }
+}

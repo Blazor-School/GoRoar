@@ -1,13 +1,29 @@
 ﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
+    bubbleNonBubblingEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
 }
 
 export function afterStarted(blazor) {
     roarGeneralFunction();
+    bubbleNonBubblingEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
+}
+
+let nonBubblingEventsPatched = false;
+
+function bubbleNonBubblingEvents() {
+    if (nonBubblingEventsPatched) {
+        return;
+    }
+
+    nonBubblingEventsPatched = true;
+
+    document.addEventListener("wa-intersect", event => {
+        event.target.dispatchEvent(new CustomEvent("roar-intersect", { bubbles: true, detail: event.detail }));
+    }, true);
 }
 
 let toastItemsPatched = false;
@@ -143,6 +159,24 @@ function registerRoarEvents(blazor) {
                     devicePixelContentBoxSize: Array.from(entry.devicePixelContentBoxSize ?? [], size => ({ inlineSize: size.inlineSize, blockSize: size.blockSize }))
                 }))
             })
+        },
+        roarintersect: {
+            browserEventName: "roar-intersect",
+            createEventArgs: event => {
+                const entry = event.detail.entry;
+
+                return {
+                    entry: {
+                        targetId: entry.target.id,
+                        isIntersecting: entry.isIntersecting,
+                        intersectionRatio: entry.intersectionRatio,
+                        time: entry.time,
+                        boundingClientRect: createRoarRect(entry.boundingClientRect),
+                        intersectionRect: createRoarRect(entry.intersectionRect),
+                        rootBounds: entry.rootBounds ? createRoarRect(entry.rootBounds) : null
+                    }
+                };
+            }
         },
         roartabshow: {
             browserEventName: "wa-tab-show",
@@ -326,6 +360,19 @@ function registerRoarEvents(blazor) {
     for (const [eventName, options] of Object.entries(events)) {
         blazor.registerCustomEventType(eventName, options);
     }
+}
+
+function createRoarRect(rect) {
+    return {
+        x: rect.x,
+        y: rect.y,
+        width: rect.width,
+        height: rect.height,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        left: rect.left
+    };
 }
 
 function createRoarStepperEventArgs(event) {
