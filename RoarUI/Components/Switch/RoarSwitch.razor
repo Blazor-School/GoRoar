@@ -62,19 +62,30 @@
     [Parameter]
     public EventCallback OnInput { get; set; }
 
+    private bool _lastElementChecked;
+
     public async Task TriggerChangeAsync(RoarChangeEventArgs args)
     {
+        _lastElementChecked = args.Switch!.Checked;
         await SetCurrentValueAsync(args.Switch!.Checked);
         await OnChange.InvokeAsync();
     }
 
     public async Task TriggerInputAsync(RoarInputEventArgs args)
     {
+        _lastElementChecked = args.Switch!.Checked;
         await SetCurrentValueAsync(args.Switch!.Checked);
         await OnInput.InvokeAsync();
     }
 
-    protected override Task OnAfterRenderAsync(bool firstRender) => SetComponentPropertyAsync("checked", CurrentValue).AsTask();
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender || CurrentValue != _lastElementChecked)
+        {
+            _lastElementChecked = CurrentValue;
+            await SetComponentPropertyAsync("checked", CurrentValue);
+        }
+    }
 
     /// <summary>
     /// Removes focus from the switch.

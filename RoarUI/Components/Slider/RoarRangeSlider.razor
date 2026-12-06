@@ -4,7 +4,7 @@
 
 <RoarDependency ComponentName="slider" />
 
-<wa-slider autofocus="@Autofocus" range min-value="@MinValue" max-value="@MaxValue" min="@Min" max="@Max" step="@Step" label="@Label" hint="@Hint" disabled="@Disabled" readonly="@ReadOnly" orientation="@Orientation" size="@Size" indicator-offset="@IndicatorOffset?" tooltip-distance="@TooltipDistance" tooltip-placement="@TooltipPlacement" with-markers="@WithMarkers" with-tooltip="@WithTooltip" with-label="@WithLabel" with-hint="@WithHint" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-slider autofocus="@Autofocus" range min-value="@_initialMinValue" max-value="@_initialMaxValue" min="@Min" max="@Max" step="@Step" label="@Label" hint="@Hint" disabled="@Disabled" readonly="@ReadOnly" orientation="@Orientation" size="@Size" indicator-offset="@IndicatorOffset?" tooltip-distance="@TooltipDistance" tooltip-placement="@TooltipPlacement" with-markers="@WithMarkers" with-tooltip="@WithTooltip" with-label="@WithLabel" with-hint="@WithHint" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-slider>
 
@@ -198,6 +198,11 @@
     private string? _lastTooltipTemplate;
     private bool _hasInitializedParameters;
     private bool _disposed;
+    private string? _initialMinValue;
+    private string? _initialMaxValue;
+    private double _lastElementMinValue;
+    private double _lastElementMaxValue;
+    private bool _hasRendered;
 
     private IReadOnlyDictionary<string, object> InternalAttributes => new AttributeBuilder(AdditionalAttributes)
         .AddStyle("--track-size", TrackSize)
@@ -234,6 +239,44 @@
         return base.SetParametersAsync(ParameterView.Empty);
     }
 
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_initialMinValue is null || _initialMaxValue is null)
+        {
+            _initialMinValue = MinValue.ToString(CultureInfo.InvariantCulture);
+            _initialMaxValue = MaxValue.ToString(CultureInfo.InvariantCulture);
+            _lastElementMinValue = MinValue;
+            _lastElementMaxValue = MaxValue;
+            return;
+        }
+
+        if (!_hasRendered)
+        {
+            return;
+        }
+
+        bool minChanged = MinValue != _lastElementMinValue;
+        bool maxChanged = MaxValue != _lastElementMaxValue;
+        bool maxFirst = MinValue > _lastElementMaxValue;
+        _lastElementMinValue = MinValue;
+        _lastElementMaxValue = MaxValue;
+
+        if (maxFirst && maxChanged)
+        {
+            await SetComponentPropertyAsync("maxValue", MaxValue);
+        }
+
+        if (minChanged)
+        {
+            await SetComponentPropertyAsync("minValue", MinValue);
+        }
+
+        if (!maxFirst && maxChanged)
+        {
+            await SetComponentPropertyAsync("maxValue", MaxValue);
+        }
+    }
+
     private void OnValidationStateChanged(object? sender, ValidationStateChangedEventArgs args) => _ = InvokeAsync(StateHasChanged);
 
     private bool HasValidationErrors(Expression<Func<double>>? expression) => expression is not null && _editContext is not null && _editContext.GetValidationMessages(FieldIdentifier.Create(expression)).Any();
@@ -252,6 +295,8 @@
 
     private async Task UpdateValuesAsync(RangeSliderChangeEventArgs args)
     {
+        _lastElementMinValue = args.MinValue;
+        _lastElementMaxValue = args.MaxValue;
         bool minChanged = MinValue != args.MinValue;
         bool maxChanged = MaxValue != args.MaxValue;
         MinValue = args.MinValue;
@@ -278,6 +323,11 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (firstRender)
+        {
+            _hasRendered = true;
+        }
+
         if (firstRender || _lastTooltipTemplate != ValueTooltipTemplate)
         {
             await JSRuntime.InvokeVoidAsync(JavascriptFunctionNames.SliderSetValueFormatter, Element, ValueTooltipTemplate);

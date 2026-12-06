@@ -35,23 +35,30 @@
     [Parameter]
     public EventCallback OnInput { get; set; }
 
+    private bool? _lastElementState;
+
     public async Task TriggerChangeAsync(RoarChangeEventArgs args)
     {
-        await SetCurrentValueAsync(ConvertStateFromEvent(args.Checkbox!));
+        _lastElementState = ConvertStateFromEvent(args.Checkbox!);
+        await SetCurrentValueAsync(_lastElementState);
         await OnChange.InvokeAsync();
     }
 
     public async Task TriggerInputAsync(RoarInputEventArgs args)
     {
-        await SetCurrentValueAsync(ConvertStateFromEvent(args.Checkbox!));
+        _lastElementState = ConvertStateFromEvent(args.Checkbox!);
+        await SetCurrentValueAsync(_lastElementState);
         await OnInput.InvokeAsync();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-
-        await SetComponentPropertyAsync("checked", CurrentValue == true);
-        await SetComponentPropertyAsync("indeterminate", CurrentValue is null);
+        if (firstRender || CurrentValue != _lastElementState)
+        {
+            _lastElementState = CurrentValue;
+            await SetComponentPropertyAsync("checked", CurrentValue == true);
+            await SetComponentPropertyAsync("indeterminate", CurrentValue is null);
+        }
     }
 
     public ValueTask BlurAsync() => CallComponentVoidFunctionAsync("blur");

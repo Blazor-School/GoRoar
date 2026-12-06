@@ -182,7 +182,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await SetComponentPropertyAsync("value", CurrentValue);
+        await base.OnAfterRenderAsync(firstRender);
 
         if (firstRender || _lastTooltipTemplate != ValueTooltipTemplate)
         {

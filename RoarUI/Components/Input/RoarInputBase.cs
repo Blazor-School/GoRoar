@@ -65,9 +65,17 @@ public abstract class RoarInputBase<TValue> : RoarJsComponentBase, IDisposable
 
     internal virtual bool FieldBound => ValueExpression is not null || ValueChanged.HasDelegate;
 
-    protected Task SetCurrentValueAsync(TValue? value) => SetCurrentValueAsync(value, updateValue: true);
+    protected Task SetCurrentValueAsync(TValue? value)
+    {
+        _lastComponentValue = FormatValueAsString(value) ?? "";
+        return SetCurrentValueAsync(value, true);
+    }
 
-    private protected Task SetCurrentValueFromBrowserAsync(TValue? value) => SetCurrentValueAsync(value, updateValue: !_hasValueParameter || !ValueChanged.HasDelegate);
+    private protected Task SetCurrentValueFromBrowserAsync(TValue? value)
+    {
+        _lastComponentValue = FormatValueAsString(value) ?? "";
+        return SetCurrentValueAsync(value, !_hasValueParameter || !ValueChanged.HasDelegate);
+    }
 
     private async Task SetCurrentValueAsync(TValue? value, bool updateValue)
     {
@@ -169,7 +177,7 @@ public abstract class RoarInputBase<TValue> : RoarJsComponentBase, IDisposable
         else if (TryParseValueFromString(value, out var parsedValue, out string? validationErrorMessage))
         {
             _parsingFailed = false;
-            await SetCurrentValueAsync(parsedValue);
+            await SetCurrentValueAsync(parsedValue, true);
         }
         else
         {
