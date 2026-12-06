@@ -1,11 +1,43 @@
 ﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
     registerRoarEvents(blazor);
+    keepBlazorToastItemsAttached();
 }
 
 export function afterStarted(blazor) {
     roarGeneralFunction();
     registerRoarEvents(blazor);
+    keepBlazorToastItemsAttached();
+}
+
+let toastItemsPatched = false;
+
+function keepBlazorToastItemsAttached() {
+    if (toastItemsPatched) {
+        return;
+    }
+
+    toastItemsPatched = true;
+
+    customElements.whenDefined("wa-toast-item").then(toastItem => {
+        const remove = toastItem.prototype.remove;
+        toastItem.prototype.remove = function () {
+            if (!this.hasAttribute("data-roar-toast-item")) {
+                remove.call(this);
+                return;
+            }
+
+            this.roarDismissed = true;
+            this.style.display = "none";
+        };
+    });
+
+    customElements.whenDefined("wa-toast").then(toast => {
+        const getToastItems = toast.prototype.getToastItems;
+        toast.prototype.getToastItems = function () {
+            return getToastItems.call(this).filter(item => !item.roarDismissed);
+        };
+    });
 }
 
 function registerRoarEvents(blazor) {

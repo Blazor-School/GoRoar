@@ -1,0 +1,111 @@
+@namespace RoarUI
+@inherits RoarJsComponentBase
+
+<RoarDependency ComponentName="toast-item" />
+
+<wa-toast-item data-roar-toast-item variant="@Variant" size="@Size" duration="@Duration" with-icon="@WithIcon" @onroarshow="OnShow" @onroaraftershow="OnAfterShow" @onroarhide="OnHide" @onroarafterhide="OnAfterHide" @ref="Element" @attributes="InternalAttributes">
+    @ChildContent
+</wa-toast-item>
+
+@code {
+    /// <summary>
+    /// The toast item's message content. Use the icon slot for an optional icon at the start.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Additional attributes applied to the toast item element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>
+    /// The toast item's variant.
+    /// </summary>
+    [Parameter]
+    public ToastVariant Variant { get; set; }
+
+    /// <summary>
+    /// The toast item's size.
+    /// </summary>
+    [Parameter]
+    public ToastSize Size { get; set; }
+
+    /// <summary>
+    /// The length of time in milliseconds before the toast item is automatically dismissed. Set to 0 to keep it open until dismissed.
+    /// </summary>
+    [Parameter]
+    public int Duration { get; set; } = 5000;
+
+    /// <summary>
+    /// Only required for SSR. Set to true when slotting an icon so the server-rendered markup includes it before hydration.
+    /// </summary>
+    [Parameter]
+    public bool WithIcon { get; set; } = false;
+
+    /// <summary>
+    /// The width of the accent line. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? AccentWidth { get; set; }
+
+    /// <summary>
+    /// The internal spacing of the toast item. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? Padding { get; set; }
+
+    /// <summary>
+    /// The animation duration when showing. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? ShowDuration { get; set; }
+
+    /// <summary>
+    /// The animation duration when hiding. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? HideDuration { get; set; }
+
+    /// <summary>
+    /// Emitted when the toast item begins to show.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnShow { get; set; }
+
+    /// <summary>
+    /// Emitted after the toast item has finished showing.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnAfterShow { get; set; }
+
+    /// <summary>
+    /// Emitted when the toast item begins to hide.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnHide { get; set; }
+
+    /// <summary>
+    /// Emitted after the toast item has finished hiding. Remove the item from your render tree here.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnAfterHide { get; set; }
+
+    /// <summary>
+    /// Hides the toast item with animation. The element stays hidden until it is removed from the render tree.
+    /// </summary>
+    public ValueTask HideAsync() => CallComponentVoidFunctionAsync("hide");
+
+    internal Dictionary<string, object> InternalAttributes = [];
+
+    protected override void OnParametersSet()
+    {
+        InternalAttributes = new AttributeBuilder(AdditionalAttributes)
+            .AddStyle("--accent-width", AccentWidth)
+            .AddStyle("--padding", Padding)
+            .AddStyle("--show-duration", ShowDuration)
+            .AddStyle("--hide-duration", HideDuration)
+            .Build();
+    }
+}

@@ -64,10 +64,41 @@
     <RoarButton @onclick="HidePersistentAsync">HideAsync</RoarButton>
 </div>
 
+<h3>Declarative Toast Items</h3>
+<div class="wa-cluster">
+    <RoarButton @onclick='() => AddDeclarative(ToastVariant.Success, "check", 5000)'>Add success item</RoarButton>
+    <RoarButton @onclick='() => AddDeclarative(ToastVariant.Warning, "circle-exclamation", 0)'>Add persistent warning item</RoarButton>
+    <RoarButton @onclick="HideAllDeclarativeAsync">HideAsync on all items</RoarButton>
+</div>
+<p id="toast-declarative-count">Declarative items: @DeclarativeItems.Count</p>
+
+<h3>Responding to Custom Buttons</h3>
+<RoarButton @onclick="ShowReward">Show notification with button</RoarButton>
+<p id="toast-claimed">Claimed: @ClaimedCount</p>
+
 <h3>Stack Styling</h3>
 <RoarSwitch @bind-Value="CustomStyle">Custom width and gap</RoarSwitch>
 
-<RoarToast @ref="Toast" Placement="Placement" Gap="@Gap" Width="@Width" id="sample-toast" OnShow="() => ShowCount++" OnAfterShow="() => AfterShowCount++" OnHide="() => HideCount++" OnAfterHide="() => AfterHideCount++" @onclick="() => ClickCount++" />
+<RoarToast @ref="Toast" Placement="Placement" Gap="@Gap" Width="@Width" id="sample-toast" OnShow="() => ShowCount++" OnAfterShow="() => AfterShowCount++" OnHide="() => HideCount++" OnAfterHide="() => AfterHideCount++" @onclick="() => ClickCount++">
+    @foreach (var item in DeclarativeItems)
+    {
+        <RoarToastItem @key="item" @ref="item.Item" Variant="item.Variant" Duration="item.Duration" OnAfterHide="() => DeclarativeItems.Remove(item)">
+            <RoarIcon slot="@ToastItemSlot.Icon" Name="@item.Icon" />
+            This is a declarative @item.Variant toast item.
+        </RoarToastItem>
+    }
+    @foreach (var reward in Rewards)
+    {
+        <RoarToastItem @key="reward" @ref="reward.Item" Variant="ToastVariant.Brand" Duration="0" OnAfterHide="() => Rewards.Remove(reward)">
+            <RoarIcon slot="@ToastItemSlot.Icon" Name="gift" />
+            You have a new reward!
+            <div class="wa-cluster wa-gap-xs">
+                <RoarButton Variant="ButtonVariant.Brand" Size="ButtonSize.S" @onclick="() => ClaimAsync(reward)">Claim</RoarButton>
+                <RoarButton Appearance="ButtonAppearance.Filled" Size="ButtonSize.S" @onclick="() => reward.Item!.HideAsync()">No Thanks</RoarButton>
+            </div>
+        </RoarToastItem>
+    }
+</RoarToast>
 
 @code {
     private RoarToast Toast { get; set; } = default!;
@@ -81,6 +112,43 @@
     private int HideCount { get; set; }
     private int AfterHideCount { get; set; }
     private int ClickCount { get; set; }
+    private int ClaimedCount { get; set; }
+    private List<DeclarativeItem> DeclarativeItems { get; } = [];
+    private List<Reward> Rewards { get; } = [];
+
+    private void AddDeclarative(ToastVariant variant, string icon, int duration) => DeclarativeItems.Add(new() { Variant = variant, Icon = icon, Duration = duration });
+
+    private async Task HideAllDeclarativeAsync()
+    {
+        foreach (var item in DeclarativeItems.ToList())
+        {
+            if (item.Item is not null)
+            {
+                await item.Item.HideAsync();
+            }
+        }
+    }
+
+    private void ShowReward() => Rewards.Add(new());
+
+    private async Task ClaimAsync(Reward reward)
+    {
+        ClaimedCount++;
+        await reward.Item!.HideAsync();
+    }
+
+    private class DeclarativeItem
+    {
+        public RoarToastItem? Item { get; set; }
+        public ToastVariant Variant { get; set; }
+        public string Icon { get; set; } = "";
+        public int Duration { get; set; }
+    }
+
+    private class Reward
+    {
+        public RoarToastItem? Item { get; set; }
+    }
 
     private async Task ShowAsync(string message, ToastCreateOptions? options = null)
     {
