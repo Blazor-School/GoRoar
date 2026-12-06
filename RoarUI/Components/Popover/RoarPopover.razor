@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="popover" />
 
-<wa-popover for="@For" open="@Open" placement="@Placement" distance="@Distance" skidding="@Skidding" without-arrow="@WithoutArrow" @onroarafterhide="TriggerAfterHideAsync" @onroaraftershow="TriggerAfterShowAsync" @onroarhide="TriggerHideAsync" @onroarhide:preventDefault="KeepOpen" @onroarshow="TriggerShowAsync" @onroarshow:preventDefault="KeepClosed" @ref="Element" @attributes="InternalAttributes">
+<wa-popover for="@For" open="@Open" placement="@Placement" distance="@Distance.ToString(CultureInfo.InvariantCulture)" skidding="@Skidding.ToString(CultureInfo.InvariantCulture)" without-arrow="@WithoutArrow" @onroarafterhide="TriggerAfterHideAsync" @onroaraftershow="TriggerAfterShowAsync" @onroarhide="TriggerHideAsync" @onroarhide:preventDefault="KeepOpen" @onroarshow="TriggerShowAsync" @onroarshow:preventDefault="KeepClosed" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-popover>
 

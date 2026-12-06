@@ -4,7 +4,7 @@
 
 <RoarDependency ComponentName="slider" />
 
-<wa-slider autofocus="@Autofocus" range min-value="@_initialMinValue" max-value="@_initialMaxValue" min="@Min" max="@Max" step="@Step" label="@Label" hint="@Hint" disabled="@Disabled" readonly="@ReadOnly" orientation="@Orientation" size="@Size" indicator-offset="@IndicatorOffset?" tooltip-distance="@TooltipDistance" tooltip-placement="@TooltipPlacement" with-markers="@WithMarkers" with-tooltip="@WithTooltip" with-label="@WithLabel" with-hint="@WithHint" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-slider autofocus="@Autofocus" range min-value="@_initialMinValue" max-value="@_initialMaxValue" min="@Min.ToString(CultureInfo.InvariantCulture)" max="@Max.ToString(CultureInfo.InvariantCulture)" step="@Step.ToString(CultureInfo.InvariantCulture)" label="@Label" hint="@Hint" disabled="@Disabled" readonly="@ReadOnly" orientation="@Orientation" size="@Size" indicator-offset="@(IndicatorOffset?.ToString(CultureInfo.InvariantCulture))" tooltip-distance="@TooltipDistance.ToString(CultureInfo.InvariantCulture)" tooltip-placement="@TooltipPlacement" with-markers="@WithMarkers" with-tooltip="@WithTooltip" with-label="@WithLabel" with-hint="@WithHint" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-slider>
 

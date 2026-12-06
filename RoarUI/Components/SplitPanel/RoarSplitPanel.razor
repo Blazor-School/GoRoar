@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="split-panel" />
 
-<wa-split-panel disabled="@Disabled" orientation="@Orientation" position="@_initialPosition" primary="@Primary" snap="@Snap" snap-threshold="@SnapThreshold" @onroarreposition="TriggerRepositionAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-split-panel disabled="@Disabled" orientation="@Orientation" position="@_initialPosition" primary="@Primary" snap="@Snap" snap-threshold="@SnapThreshold.ToString(CultureInfo.InvariantCulture)" @onroarreposition="TriggerRepositionAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-split-panel>
 

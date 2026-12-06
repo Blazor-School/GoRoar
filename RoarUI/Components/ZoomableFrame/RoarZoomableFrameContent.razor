@@ -4,7 +4,7 @@
 <RoarDependency ComponentName="zoomable-frame" />
 <RoarDependency ComponentName="icon" />
 
-<wa-zoomable-frame allowfullscreen="@AllowFullscreen" loading="@Loading" referrerpolicy="@ReferrerPolicy" sandbox="@Sandbox" srcdoc="@HtmlContent" without-controls="@WithoutControls" without-interaction="@WithoutInteraction" with-theme-sync="@WithThemeSync" zoom="@Zoom" zoom-levels="@ZoomLevelsAttribute" @onerror="TriggerError" @onload="TriggerLoad" @ref="Element" @attributes="AdditionalAttributes">
+<wa-zoomable-frame allowfullscreen="@AllowFullscreen" loading="@Loading" referrerpolicy="@ReferrerPolicy" sandbox="@Sandbox" srcdoc="@HtmlContent" without-controls="@WithoutControls" without-interaction="@WithoutInteraction" with-theme-sync="@WithThemeSync" zoom="@Zoom.ToString(CultureInfo.InvariantCulture)" zoom-levels="@ZoomLevelsAttribute" @onerror="TriggerError" @onload="TriggerLoad" @ref="Element" @attributes="AdditionalAttributes">
     @ChildContent
 </wa-zoomable-frame>
 

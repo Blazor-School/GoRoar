@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="popup" />
 
-<wa-popup anchor="@Anchor" active="@Active" placement="@Placement" boundary="@Boundary" distance="@Distance" skidding="@Skidding" arrow="@Arrow" arrow-placement="@ArrowPlacement" arrow-padding="@ArrowPadding" flip="@Flip" flip-fallback-placements="@(FlipFallbackPlacements.Count > 0 ? string.Join(" ", FlipFallbackPlacements) : null)" flip-fallback-strategy="@FlipFallbackStrategy" flip-padding="@FlipPadding" shift="@Shift" shift-padding="@ShiftPadding" auto-size="@AutoSize" auto-size-padding="@AutoSizePadding" sync="@Sync" hover-bridge="@HoverBridge" @onroarreposition="OnReposition" @ref="Element" @attributes="InternalAttributes">
+<wa-popup anchor="@Anchor" active="@Active" placement="@Placement" boundary="@Boundary" distance="@Distance.ToString(CultureInfo.InvariantCulture)" skidding="@Skidding.ToString(CultureInfo.InvariantCulture)" arrow="@Arrow" arrow-placement="@ArrowPlacement" arrow-padding="@ArrowPadding.ToString(CultureInfo.InvariantCulture)" flip="@Flip" flip-fallback-placements="@(FlipFallbackPlacements.Count > 0 ? string.Join(" ", FlipFallbackPlacements) : null)" flip-fallback-strategy="@FlipFallbackStrategy" flip-padding="@FlipPadding.ToString(CultureInfo.InvariantCulture)" shift="@Shift" shift-padding="@ShiftPadding.ToString(CultureInfo.InvariantCulture)" auto-size="@AutoSize" auto-size-padding="@AutoSizePadding.ToString(CultureInfo.InvariantCulture)" sync="@Sync" hover-bridge="@HoverBridge" @onroarreposition="OnReposition" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-popup>
 
