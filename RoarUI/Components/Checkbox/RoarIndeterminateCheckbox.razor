@@ -20,42 +20,77 @@
     [Parameter]
     public string? CheckedIconScale { get; set; }
 
+    /// <summary>
+    /// Disables the checkbox.
+    /// </summary>
     [Parameter]
     public bool Disabled { get; set; } = false;
 
+    /// <summary>
+    /// The checkbox's hint. If you need to display HTML, use the hint slot instead.
+    /// </summary>
     [Parameter]
     public string Hint { get; set; } = "";
 
+    /// <summary>
+    /// The checkbox's size.
+    /// </summary>
     [Parameter]
     public CheckboxSize Size { get; set; }
 
+    /// <summary>
+    /// Emitted when the checked state changes.
+    /// </summary>
     [Parameter]
     public EventCallback OnChange { get; set; }
 
+    /// <summary>
+    /// Emitted when the checkbox receives input.
+    /// </summary>
     [Parameter]
     public EventCallback OnInput { get; set; }
 
+    private bool? _lastElementState;
+
     public async Task TriggerChangeAsync(RoarChangeEventArgs args)
     {
-        await SetCurrentValueAsync(ConvertStateFromEvent(args.Checkbox!));
+        _lastElementState = ConvertStateFromEvent(args.Checkbox!);
+        await SetCurrentValueAsync(_lastElementState);
         await OnChange.InvokeAsync();
     }
 
     public async Task TriggerInputAsync(RoarInputEventArgs args)
     {
-        await SetCurrentValueAsync(ConvertStateFromEvent(args.Checkbox!));
+        _lastElementState = ConvertStateFromEvent(args.Checkbox!);
+        await SetCurrentValueAsync(_lastElementState);
         await OnInput.InvokeAsync();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-
-        await SetComponentPropertyAsync("checked", CurrentValue == true);
-        await SetComponentPropertyAsync("indeterminate", CurrentValue is null);
+        if (firstRender || CurrentValue != _lastElementState)
+        {
+            _lastElementState = CurrentValue;
+            await SetComponentPropertyAsync("checked", CurrentValue == true);
+            await SetComponentPropertyAsync("indeterminate", CurrentValue is null);
+        }
     }
 
+    /// <summary>
+    /// Removes focus from the checkbox.
+    /// </summary>
     public ValueTask BlurAsync() => CallComponentVoidFunctionAsync("blur");
+
+    /// <summary>
+    /// Simulates a click on the checkbox.
+    /// </summary>
     public ValueTask ClickAsync() => CallComponentVoidFunctionAsync("click");
+
+    /// <summary>
+    /// Sets focus on the checkbox.
+    /// </summary>
+    /// <param name="preventScroll">Prevents the browser from scrolling the checkbox into view.</param>
+    /// <param name="focusVisible">Forces the focus ring to be visible.</param>
     public ValueTask FocusAsync(bool preventScroll = false, bool focusVisible = true) => CallComponentVoidFunctionAsync("focus", new { preventScroll, focusVisible });
 
     internal bool? ConvertStateFromEvent(CheckboxChangeEventArgs args)

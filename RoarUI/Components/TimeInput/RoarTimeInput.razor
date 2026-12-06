@@ -4,7 +4,7 @@
 
 <RoarDependency ComponentName="time-input" />
 
-<wa-time-input appearance="@Appearance" autocomplete="@Autocomplete" disabled="@Disabled" distance="@Distance" hint="@Hint" hour-format="@HourFormat" label="@Label" min="@FormatTime(Min)" max="@FormatTime(Max)" open="@Open" pill="@Pill" placement="@Placement" readonly="@ReadOnly" size="@Size" step="@Step" value="@CurrentValueAsString" with-clear="@WithClear" with-hint="@WithHint" with-label="@WithLabel" with-now="@WithNow" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @onroarclear="TriggerClearAsync" @onroarshow="TriggerShowAsync" @onroarshow:preventDefault="KeepClosed" @onroaraftershow="TriggerAfterShowAsync" @onroarhide="TriggerHideAsync" @onroarhide:preventDefault="KeepOpen" @onroarafterhide="TriggerAfterHideAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-time-input appearance="@Appearance" autocomplete="@Autocomplete" disabled="@Disabled" distance="@Distance.ToString(CultureInfo.InvariantCulture)" hint="@Hint" hour-format="@HourFormat" label="@Label" min="@FormatTime(Min)" max="@FormatTime(Max)" open="@Open" pill="@Pill" placement="@Placement" readonly="@ReadOnly" size="@Size" step="@Step" value="@CurrentValueAsString" with-clear="@WithClear" with-hint="@WithHint" with-label="@WithLabel" with-now="@WithNow" @onroarinput="TriggerInputAsync" @onroarchange="TriggerChangeAsync" @onroarclear="TriggerClearAsync" @onroarshow="TriggerShowAsync" @onroarshow:preventDefault="KeepClosed" @onroaraftershow="TriggerAfterShowAsync" @onroarhide="TriggerHideAsync" @onroarhide:preventDefault="KeepOpen" @onroarafterhide="TriggerAfterHideAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-time-input>
 
@@ -69,6 +69,9 @@
     [Parameter]
     public bool Open { get; set; }
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound open.
+    /// </summary>
     [Parameter]
     public EventCallback<bool> OpenChanged { get; set; }
 

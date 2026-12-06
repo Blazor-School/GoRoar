@@ -14,6 +14,10 @@ public readonly struct ColorPickerSwatches
 
     internal ColorPickerSwatchesKind Kind { get; }
 
+    /// <summary>
+    /// Creates swatches from a list of colors.
+    /// </summary>
+    /// <param name="colors">The colors to show as swatches. Blank entries are ignored.</param>
     public static ColorPickerSwatches FromColors(params string[] colors)
     {
         ArgumentNullException.ThrowIfNull(colors);
@@ -22,6 +26,10 @@ public readonly struct ColorPickerSwatches
         return new(value, ColorPickerSwatchesKind.Colors);
     }
 
+    /// <summary>
+    /// Creates swatches from a list of colors with labels.
+    /// </summary>
+    /// <param name="swatches">The swatches to show.</param>
     public static ColorPickerSwatches FromSwatchList(params ColorPickerSwatch[] swatches)
     {
         ArgumentNullException.ThrowIfNull(swatches);

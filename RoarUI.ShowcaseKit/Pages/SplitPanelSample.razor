@@ -11,6 +11,7 @@
     </div>
 </RoarSplitPanel>
 <div>Position: @Position</div>
+<RoarButton @onclick="() => Position = 25">Set to 25</RoarButton>
 
 <h3>Initial Position in Pixels</h3>
 <RoarSplitPanelInPixels DividerWidth="4px" DividerHitArea="16px" Min="5rem" Max="calc(100% - 5rem)" @bind-Position="PositionInPixels">
@@ -23,6 +24,7 @@
     </div>
 </RoarSplitPanelInPixels>
 <div>Position: @PositionInPixels</div>
+<RoarButton @onclick="() => PositionInPixels = 150">Set to 150</RoarButton>
 
 <h3>Orientation</h3>
 <RoarSplitPanel Orientation="SplitPanelOrientation.Vertical" style="height: 400px;">

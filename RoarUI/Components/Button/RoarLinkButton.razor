@@ -53,9 +53,15 @@
     [Parameter]
     public LinkTarget Target { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the link button.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the link button element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

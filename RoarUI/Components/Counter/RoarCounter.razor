@@ -8,9 +8,15 @@
 </wa-counter>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the counter.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the counter element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

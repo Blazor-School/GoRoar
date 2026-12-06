@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="split-panel" />
 
-<wa-split-panel disabled="@Disabled" orientation="@Orientation" position="@Position.ToString(CultureInfo.InvariantCulture)" primary="@Primary" snap="@Snap" snap-threshold="@SnapThreshold" @onroarreposition="TriggerRepositionAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-split-panel disabled="@Disabled" orientation="@Orientation" position="@_initialPosition" primary="@Primary" snap="@Snap" snap-threshold="@SnapThreshold.ToString(CultureInfo.InvariantCulture)" @onroarreposition="TriggerRepositionAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-split-panel>
 
@@ -32,9 +32,15 @@
     [Parameter]
     public string? Max { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the split panel.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the split panel element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -56,6 +62,9 @@
     [Parameter]
     public double Position { get; set; } = 50;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound position.
+    /// </summary>
     [Parameter]
     public EventCallback<double> PositionChanged { get; set; }
 
@@ -86,6 +95,7 @@
     public async Task TriggerRepositionAsync(RoarRepositionEventArgs args)
     {
         double position = args.SplitPanel!.Position;
+        _lastElementPosition = position;
         // Converting between pixels and percentages can introduce rounding error.
         if (Math.Abs(Position - position) > 1e-9)
         {
@@ -98,7 +108,11 @@
 
     internal Dictionary<string, object> InternalAttributes = [];
 
-    protected override void OnParametersSet()
+    private string? _initialPosition;
+    private double _lastElementPosition;
+    private bool _hasRendered;
+
+    protected override async Task OnParametersSetAsync()
     {
         InternalAttributes = new AttributeBuilder(AdditionalAttributes)
             .AddStyle("--divider-width", DividerWidth)
@@ -106,5 +120,24 @@
             .AddStyle("--min", Min)
             .AddStyle("--max", Max)
             .Build();
+
+        if (_initialPosition is null)
+        {
+            _initialPosition = Position.ToString(CultureInfo.InvariantCulture);
+            _lastElementPosition = Position;
+        }
+        else if (_hasRendered && Math.Abs(Position - _lastElementPosition) > 1e-9)
+        {
+            _lastElementPosition = Position;
+            await SetComponentPropertyAsync("position", Position);
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _hasRendered = true;
+        }
     }
 }

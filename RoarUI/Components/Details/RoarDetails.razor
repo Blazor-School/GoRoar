@@ -26,9 +26,15 @@
     [Parameter]
     public string? HideDuration { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the details.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the details element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -74,6 +80,9 @@
     [Parameter]
     public bool Open { get; set; } = false;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound open.
+    /// </summary>
     [Parameter]
     public EventCallback<bool> OpenChanged { get; set; }
 
@@ -107,7 +116,14 @@
     [Parameter]
     public EventCallback OnShow { get; set; }
 
+    /// <summary>
+    /// Hides the details.
+    /// </summary>
     public ValueTask HideAsync() => CallComponentVoidFunctionAsync("hide");
+
+    /// <summary>
+    /// Shows the details.
+    /// </summary>
     public ValueTask ShowAsync() => CallComponentVoidFunctionAsync("show");
 
     public async Task TriggerAfterHideAsync()

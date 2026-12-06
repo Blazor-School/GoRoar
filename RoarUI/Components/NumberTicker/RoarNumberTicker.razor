@@ -7,6 +7,9 @@
 <wa-number-ticker value="@Value.ToString(CultureInfo.InvariantCulture)" start-value="@StartValue.ToString(CultureInfo.InvariantCulture)" duration="@((long)Duration.TotalMilliseconds)" delay="@((long)Delay.TotalMilliseconds)" easing="@Easing" eager="@Eager" type="@Type" currency="@Currency" currency-display="@CurrencyDisplay" without-grouping="@WithoutGrouping" minimum-integer-digits="@MinimumIntegerDigits" minimum-fraction-digits="@MinimumFractionDigits" maximum-fraction-digits="@MaximumFractionDigits" minimum-significant-digits="@MinimumSignificantDigits" maximum-significant-digits="@MaximumSignificantDigits" @onroarfinish="TriggerFinishAsync" @ref="Element" @attributes="AdditionalAttributes"></wa-number-ticker>
 
 @code {
+    /// <summary>
+    /// Additional attributes applied to the number ticker element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

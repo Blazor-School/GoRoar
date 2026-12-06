@@ -4,14 +4,20 @@
 <RoarDependency ComponentName="zoomable-frame" />
 <RoarDependency ComponentName="icon" />
 
-<wa-zoomable-frame allowfullscreen="@AllowFullscreen" loading="@Loading" referrerpolicy="@ReferrerPolicy" sandbox="@Sandbox" src="@Src" without-controls="@WithoutControls" without-interaction="@WithoutInteraction" with-theme-sync="@WithThemeSync" zoom="@Zoom" zoom-levels="@ZoomLevelsAttribute" @onerror="TriggerError" @onload="TriggerLoad" @ref="Element" @attributes="AdditionalAttributes">
+<wa-zoomable-frame allowfullscreen="@AllowFullscreen" loading="@Loading" referrerpolicy="@ReferrerPolicy" sandbox="@Sandbox" src="@Src" without-controls="@WithoutControls" without-interaction="@WithoutInteraction" with-theme-sync="@WithThemeSync" zoom="@Zoom.ToString(CultureInfo.InvariantCulture)" zoom-levels="@ZoomLevelsAttribute" @onerror="TriggerError" @onload="TriggerLoad" @ref="Element" @attributes="AdditionalAttributes">
     @ChildContent
 </wa-zoomable-frame>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the zoomable frame.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the zoomable frame element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -70,6 +76,9 @@
     [Parameter]
     public double Zoom { get; set; } = 1;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound zoom.
+    /// </summary>
     [Parameter]
     public EventCallback<double> ZoomChanged { get; set; }
 

@@ -7,9 +7,15 @@
 </wa-copy-button>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the copy button.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the copy button element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

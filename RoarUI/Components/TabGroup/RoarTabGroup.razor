@@ -25,9 +25,15 @@
     [Parameter]
     public string? TrackWidth { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the tab group.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the tab group element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -43,6 +49,9 @@
     [Parameter]
     public string ActiveTabName { get; set; } = "";
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound active tab name.
+    /// </summary>
     [Parameter]
     public EventCallback<string> ActiveTabNameChanged { get; set; }
 

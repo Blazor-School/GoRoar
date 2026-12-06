@@ -2,6 +2,9 @@
 @inject RoarDependencyService RoarDependencyService
 
 @code {
+    /// <summary>
+    /// The name of the component whose script is registered for loading. Use the Web Awesome component name (e.g. "button"), or prefix it with "roar-" (e.g. "roar-avatar-group") to load a GoRoar component script.
+    /// </summary>
     [Parameter]
     public string ComponentName { get; set; } = "";
 

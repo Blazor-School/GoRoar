@@ -18,21 +18,39 @@
             .Build();
     }
 
+    /// <summary>
+    /// An optional value for the dropdown item. Use it to determine which item was selected.
+    /// </summary>
     [Parameter]
     public string? Value { get; set; }
 
+    /// <summary>
+    /// Disables the dropdown item.
+    /// </summary>
     [Parameter]
     public bool Disabled { get; set; } = false;
 
+    /// <summary>
+    /// Whether the dropdown item's submenu is open.
+    /// </summary>
     [Parameter]
     public bool SubmenuOpen { get; set; } = false;
 
+    /// <summary>
+    /// The dropdown item's theme variant.
+    /// </summary>
     [Parameter]
     public DropdownItemVariant Variant { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the dropdown item.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the dropdown item element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

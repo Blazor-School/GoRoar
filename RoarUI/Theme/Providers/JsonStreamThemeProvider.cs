@@ -4,6 +4,7 @@ namespace RoarUI.Theme.Providers;
 
 public class JsonStreamThemeProvider(Stream stream) : IThemeProvider
 {
+    /// <inheritdoc />
     public async Task<RoarTheme> GetThemeAsync()
     {
         var theme = await JsonSerializer.DeserializeAsync(stream, ThemeJsonContext.Default.RoarTheme);

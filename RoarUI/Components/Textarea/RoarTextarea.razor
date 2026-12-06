@@ -8,69 +8,135 @@
 </wa-textarea>
 
 @code {
+    /// <summary>
+    /// The textarea's visual appearance.
+    /// </summary>
     [Parameter]
     public InputAppearance Appearance { get; set; }
 
+    /// <summary>
+    /// Controls whether and how text input is automatically capitalized as it is entered by the user.
+    /// </summary>
     [Parameter]
     public InputAutocapitalize? Autocapitalize { get; set; }
 
+    /// <summary>
+    /// Specifies what permission the browser has to provide assistance in filling out form field values. Refer to this page on MDN for available values.
+    /// </summary>
     [Parameter]
     public string Autocomplete { get; set; } = "off";
 
+    /// <summary>
+    /// Indicates whether the browser's autocorrect feature is on or off.
+    /// </summary>
     [Parameter]
     public bool Autocorrect { get; set; }
 
+    /// <summary>
+    /// Indicates that the textarea should receive focus on page load.
+    /// </summary>
     [Parameter]
     public bool Autofocus { get; set; }
 
+    /// <summary>
+    /// Disables the textarea.
+    /// </summary>
     [Parameter]
     public bool Disabled { get; set; }
 
+    /// <summary>
+    /// Used to customize the label or icon of the Enter key on virtual keyboards.
+    /// </summary>
     [Parameter]
     public InputEnterKeyHint? EnterKeyHint { get; set; }
 
+    /// <summary>
+    /// The textarea's hint. If you need to display HTML, use the hint slot instead.
+    /// </summary>
     [Parameter]
     public string Hint { get; set; } = "";
 
+    /// <summary>
+    /// Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual keyboard on supportive devices.
+    /// </summary>
     [Parameter]
     public TextareaInputMode InputMode { get; set; }
 
+    /// <summary>
+    /// The textarea's label. If you need to display HTML, use the label slot instead.
+    /// </summary>
     [Parameter]
     public string Label { get; set; } = "";
 
+    /// <summary>
+    /// The maximum length of input that will be considered valid.
+    /// </summary>
     [Parameter]
     public int? MaxLength { get; set; }
 
+    /// <summary>
+    /// The minimum length of input that will be considered valid.
+    /// </summary>
     [Parameter]
     public int? MinLength { get; set; }
 
+    /// <summary>
+    /// Placeholder text to show as a hint when the textarea is empty.
+    /// </summary>
     [Parameter]
     public string Placeholder { get; set; } = "";
 
+    /// <summary>
+    /// Makes the textarea readonly.
+    /// </summary>
     [Parameter]
     public bool ReadOnly { get; set; }
 
+    /// <summary>
+    /// Makes the textarea a required field.
+    /// </summary>
     [Parameter]
     public bool Required { get; set; }
 
+    /// <summary>
+    /// Controls how the textarea can be resized.
+    /// </summary>
     [Parameter]
     public TextareaResize Resize { get; set; }
 
+    /// <summary>
+    /// The number of rows to display by default.
+    /// </summary>
     [Parameter]
     public int Rows { get; set; } = 4;
 
+    /// <summary>
+    /// The textarea's size.
+    /// </summary>
     [Parameter]
     public InputSize Size { get; set; }
 
+    /// <summary>
+    /// Enables spell checking on the textarea.
+    /// </summary>
     [Parameter]
     public bool Spellcheck { get; set; } = true;
 
+    /// <summary>
+    /// Shows a character count below the textarea.
+    /// </summary>
     [Parameter]
     public bool WithCount { get; set; }
 
+    /// <summary>
+    /// Only required for SSR. Set to true if you're slotting in a hint element so the server-rendered markup includes the hint before the component hydrates on the client.
+    /// </summary>
     [Parameter]
     public bool WithHint { get; set; }
 
+    /// <summary>
+    /// Only required for SSR. Set to true if you're slotting in a label element so the server-rendered markup includes the label before the component hydrates on the client.
+    /// </summary>
     [Parameter]
     public bool WithLabel { get; set; }
 

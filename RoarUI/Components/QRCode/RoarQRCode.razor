@@ -2,14 +2,20 @@
 
 <RoarDependency ComponentName="qr-code" />
 
-<wa-qr-code error-correction="@ErrorCorrection" image="@Image" image-coverage="@ImageCoverage.ToString(CultureInfo.InvariantCulture)" label="@Label" radius="@Radius" size="@Size" value="@Value" @attributes="InternalAttributes">
+<wa-qr-code error-correction="@ErrorCorrection" image="@Image" image-coverage="@ImageCoverage.ToString(CultureInfo.InvariantCulture)" label="@Label" radius="@Radius.ToString(CultureInfo.InvariantCulture)" size="@Size" value="@Value" @attributes="InternalAttributes">
     @ChildContent
 </wa-qr-code>
 
 @code {
+    /// <summary>
+    /// The content rendered inside the QR code.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the QR code element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

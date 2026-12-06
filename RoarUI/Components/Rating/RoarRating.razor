@@ -6,7 +6,7 @@
 
 <RoarDependency ComponentName="rating" />
 
-<wa-rating value="@CurrentValueAsString" label="@Label" max="@Max" precision="@Precision" readonly="@ReadOnly" disabled="@Disabled" size="@Size" @onroarchange="TriggerChangeAsync" @onroarhover="TriggerHoverAsync" @ref="Element" @attributes="InternalAttributes" />
+<wa-rating value="@CurrentValueAsString" label="@Label" max="@Max" precision="@Precision.ToString(CultureInfo.InvariantCulture)" readonly="@ReadOnly" disabled="@Disabled" size="@Size" @onroarchange="TriggerChangeAsync" @onroarhover="TriggerHoverAsync" @ref="Element" @attributes="InternalAttributes" />
 
 @code {
     /// <summary>

@@ -32,9 +32,15 @@
     [Parameter]
     public string? Easing { get; set; }
 
+    /// <summary>
+    /// The content rendered inside the accordion item.
+    /// </summary>
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the accordion item element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -50,6 +56,9 @@
     [Parameter]
     public bool Expanded { get; set; } = false;
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound expanded.
+    /// </summary>
     [Parameter]
     public EventCallback<bool> ExpandedChanged { get; set; }
 

@@ -105,30 +105,29 @@ root components, before `builder.Build()`:
 builder.RootComponents.Add<RoarAsset>("head::after");
 ```
 
+## Versioning
+
+RoarUI versions follow the `Major.Minor.Patch` format, but the parts do not carry
+their Semantic Versioning meanings:
+
+| Part | Meaning | Example |
+|------|---------|---------|
+| Major | The .NET version RoarUI targets | `11.x.x` targets .NET 11 |
+| Minor | Increases when a release contains breaking changes | `11.0.x` → `11.1.0` |
+| Patch | Increases for releases without breaking changes, including bug fixes and new features | `11.0.1` → `11.0.2` |
+
+A minor version update such as `11.0.x` → `11.1.0` may require changes to your code.
+Check the release notes before upgrading. Patch updates within the same minor version
+are safe to apply.
+
+To receive only non-breaking updates with a floating version, pin the minor version
+(for example `11.0.*`) instead of the major version (`11.*`).
+
 ## License
 
-RoarUI is **source-available** under a **dual-license model**.
-Public source access does not grant unrestricted use or make RoarUI open source.
-
-| Project | License |
-|---------|---------|
-| A project owned by one individual in a personal capacity, developed and maintained by that individual alone, and not commissioned by or developed on behalf of an organization | **Community License (Free)** |
-| Owned or commissioned by, or developed on behalf of, any organization, including a one-person company or an organization hiring one freelancer | **Commercial License (Paid)** |
-| Developed or maintained by more than one person | **Commercial License (Paid)** |
-| End users running a lawfully licensed application or subscribing to it as SaaS | **No separate RoarUI license required** |
-
-Developer counts refer to people developing or maintaining the application's code.
-Automated tools, AI assistants, and build or CI systems do not count as additional
-developers.
-
-Qualifying personal projects may earn revenue, sell application copies or licenses,
-or operate as paid SaaS. An organization merely buying or subscribing to a generally
-offered application as an end user does not, by that fact alone, own or commission it.
-Development commissioned by an organization still requires a Commercial License.
-
-This is a summary. The [full license](LICENSE.txt) governs eligibility, source access,
-modification, redistribution, and changes in project ownership or development.
+RoarUI is licensed under the [MIT License](LICENSE.txt). Third-party software
+distributed with RoarUI retains its own licenses; see [NOTICE.txt](NOTICE.txt).
 
 ## Contact
 
-For Commercial Licenses, contact: info@blazorschool.com
+Contact: info@blazorschool.com

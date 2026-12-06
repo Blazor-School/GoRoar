@@ -152,8 +152,19 @@
     [Parameter]
     public EventCallback OnClear { get; set; }
 
+    /// <summary>
+    /// Removes focus from the OTP input.
+    /// </summary>
     public ValueTask Blur() => CallComponentVoidFunctionAsync("blur");
+
+    /// <summary>
+    /// Sets focus on the OTP input.
+    /// </summary>
     public ValueTask Focus() => CallComponentVoidFunctionAsync("focus");
+
+    /// <summary>
+    /// Clears every character in the OTP input.
+    /// </summary>
     public ValueTask Clear() => CallComponentVoidFunctionAsync("clear");
 
     protected override bool TryParseValueFromString(string? value, out string? result, [NotNullWhen(false)] out string? validationErrorMessage)

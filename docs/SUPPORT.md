@@ -1,13 +1,10 @@
-# Support Policy – RoarUI
+# RoarUI Support
 
-RoarUI is source-available under a dual-license model.
-
-Support availability depends on your license type.
-See [LICENSE.txt](LICENSE.txt) for Community eligibility and Commercial License requirements.
+RoarUI is open source under the [MIT License](LICENSE.txt).
 
 ---
 
-## Community License (Free)
+## Community Support (Free)
 
 Free support includes:
 
@@ -24,9 +21,9 @@ Free support does NOT include:
 
 ---
 
-## Commercial License (Paid)
+## Paid Support
 
-Commercial support is governed by the separately agreed commercial or support terms.
+Paid support is available under separately agreed support terms.
 Those terms specify which services and commitments are included, such as:
 
 - Priority email support
@@ -35,7 +32,6 @@ Those terms specify which services and commitments are included, such as:
 - Bug fix prioritization
 - Access to long-term support versions
 
-Guaranteed response times, SLAs, and long-term support are included only when
-expressly agreed in those terms; they are not granted automatically by this document.
+Guaranteed response times, SLAs, and long-term support are included only when expressly agreed in those terms.
 
-For Commercial Licenses and support terms, contact: info@blazorschool.com
+For paid support, contact: info@blazorschool.com

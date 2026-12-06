@@ -35,9 +35,15 @@
     [Parameter]
     public string? Spacing { get; set; }
 
+    /// <summary>
+    /// Sets the divider's orientation.
+    /// </summary>
     [Parameter]
     public DividerOrientation Orientation { get; set; }
 
+    /// <summary>
+    /// Additional attributes applied to the divider element.
+    /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 

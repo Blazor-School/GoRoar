@@ -81,6 +81,9 @@
     [Parameter]
     public string InputValue { get; set; } = "";
 
+    /// <summary>
+    /// Gets or sets a callback that updates the bound input value.
+    /// </summary>
     [Parameter]
     public EventCallback<string> InputValueChanged { get; set; }
 

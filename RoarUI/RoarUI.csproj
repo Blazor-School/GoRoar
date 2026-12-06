@@ -7,16 +7,19 @@
 		<Title>RoarUI</Title>
 		<Authors>Blazor School</Authors>
 		<PackageId>RoarUI</PackageId>
-		<VersionPrefix>11.0.0</VersionPrefix>
+		<VersionPrefix>11.0.1</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 		<Company>Blazor Innovations</Company>
 		<Description>RoarUI is a Blazor component library for .NET 11 built on WebAwesome, with strongly typed C# APIs, flexible string values, custom theming, and Blazor form validation. Supports Interactive Server and standalone WebAssembly.</Description>
 		<Copyright>Copyright (c) 2026 Blazor Innovations</Copyright>
 		<PackageProjectUrl>https://github.com/Blazor-School/GoRoar</PackageProjectUrl>
 		<PackageTags>blazor;razor;components;ui;webawesome;web-components;dotnet</PackageTags>
-		<PackageReleaseNotes>- Target .NET 11.</PackageReleaseNotes>
+		<PackageReleaseNotes>- Fix divider flickering while dragging RoarSplitPanel, RoarSplitPanelInPixels and RoarComparison under Interactive Server.
+			- Fix stale values being written back while interacting with RoarSlider, RoarRangeSlider, RoarRating, RoarInputText, RoarInputPassword, RoarInputOtp, RoarCheckbox, RoarIndeterminateCheckbox and RoarSwitch under Interactive Server.
+			- Fix decimal parameters being rendered with the current culture's decimal separator (e.g. "0,5" instead of "0.5"), which Web Awesome could not parse. Affects RoarSlider, RoarRangeSlider, RoarRating, RoarAnimation, RoarDropdown, RoarPopover, RoarPopup, RoarQRCode, RoarSplitPanel, RoarSplitPanelInPixels, RoarTimeInput, RoarZoomableFrame and RoarZoomableFrameContent.
+			- Fix RoarRangeSlider always rendering an invalid indicator-offset attribute.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
 		<RepositoryUrl>https://github.com/Blazor-School/GoRoar</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
