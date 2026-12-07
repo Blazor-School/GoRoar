@@ -3,6 +3,7 @@
     bubbleNonBubblingEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
+    keepCarouselActiveSlideOnChildChange();
 }
 
 export function afterStarted(blazor) {
@@ -10,6 +11,7 @@ export function afterStarted(blazor) {
     bubbleNonBubblingEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
+    keepCarouselActiveSlideOnChildChange();
 }
 
 let nonBubblingEventsPatched = false;
@@ -52,6 +54,64 @@ function keepBlazorToastItemsAttached() {
         const getToastItems = toast.prototype.getToastItems;
         toast.prototype.getToastItems = function () {
             return getToastItems.call(this).filter(item => !item.roarDismissed);
+        };
+    });
+}
+
+let carouselActiveSlidePatched = false;
+
+function keepCarouselActiveSlideOnChildChange() {
+    if (carouselActiveSlidePatched) {
+        return;
+    }
+
+    carouselActiveSlidePatched = true;
+
+    customElements.whenDefined("wa-carousel").then(carousel => {
+        const rememberActiveSlide = element => {
+            element.roarSlides = element.getSlides();
+            element.roarActiveSlide = element.roarSlides[element.activeSlide] ?? null;
+        };
+
+        const findActiveSlideIndex = element => {
+            const previousSlides = element.roarSlides;
+            const previousActiveSlide = element.roarActiveSlide;
+
+            if (!previousSlides || !previousActiveSlide) {
+                return -1;
+            }
+
+            const slides = element.getSlides();
+            const index = slides.indexOf(previousActiveSlide);
+
+            if (index >= 0) {
+                return index;
+            }
+
+            const previousIndex = previousSlides.indexOf(previousActiveSlide);
+            const nextSurvivor = previousSlides.slice(previousIndex + 1).find(slide => slides.includes(slide));
+            const previousSurvivor = previousSlides.slice(0, previousIndex).reverse().find(slide => slides.includes(slide));
+            const survivor = nextSurvivor ?? previousSurvivor;
+
+            return survivor ? slides.indexOf(survivor) : 0;
+        };
+
+        const initializeSlides = carousel.prototype.initializeSlides;
+        carousel.prototype.initializeSlides = function (...args) {
+            const index = findActiveSlideIndex(this);
+
+            if (index >= 0) {
+                this.activeSlide = index;
+            }
+
+            initializeSlides.apply(this, args);
+            rememberActiveSlide(this);
+        };
+
+        const handleSlideChange = carousel.prototype.handleSlideChange;
+        carousel.prototype.handleSlideChange = function (...args) {
+            handleSlideChange.apply(this, args);
+            rememberActiveSlide(this);
         };
     });
 }
@@ -133,7 +193,13 @@ function registerRoarEvents(blazor) {
             createEventArgs: event => {
                 switch (event.target?.localName) {
                     case "wa-split-panel":
-                        return { splitPanel: { position: event.target.position, positionInPixels: event.target.positionInPixels } };
+                        const { position, positionInPixels, size } = event.target;
+
+                        if (!(size > 0) || !Number.isFinite(position) || !Number.isFinite(positionInPixels)) {
+                            return {};
+                        }
+
+                        return { splitPanel: { position, positionInPixels } };
                     default:
                         return {};
                 }
