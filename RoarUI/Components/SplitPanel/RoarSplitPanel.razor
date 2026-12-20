@@ -94,7 +94,12 @@
 
     public async Task TriggerRepositionAsync(RoarRepositionEventArgs args)
     {
-        double position = args.SplitPanel!.Position;
+        if (args.SplitPanel is null)
+        {
+            return;
+        }
+
+        double position = args.SplitPanel.Position;
         _lastElementPosition = position;
         // Converting between pixels and percentages can introduce rounding error.
         if (Math.Abs(Position - position) > 1e-9)

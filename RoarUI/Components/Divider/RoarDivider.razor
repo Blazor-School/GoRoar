@@ -2,7 +2,9 @@
 
 <RoarDependency ComponentName="divider" />
 
-<wa-divider orientation="@Orientation" @attributes="InternalAttributes"></wa-divider>
+<wa-divider orientation="@Orientation" label-placement="@LabelPlacement" with-label="@WithLabel" @attributes="InternalAttributes">
+    @ChildContent
+</wa-divider>
 
 @code {
     /// <summary>
@@ -30,7 +32,7 @@
     public string? Color { get; set; }
 
     /// <summary>
-    /// Change the amount of space between the divider and it's neighboring elements. It can be any valid CSS value (e.g., "100px", "50%", "2em").
+    /// Change the amount of space between the divider and its neighboring elements. It can be any valid CSS value (e.g., "100px", "50%", "2em").
     /// </summary>
     [Parameter]
     public string? Spacing { get; set; }
@@ -40,6 +42,24 @@
     /// </summary>
     [Parameter]
     public DividerOrientation Orientation { get; set; }
+
+    /// <summary>
+    /// The optional label displayed between the divider's lines.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Sets the label's position along the divider. Defaults to <c>center</c>.
+    /// </summary>
+    [Parameter]
+    public DividerLabelPlacement LabelPlacement { get; set; }
+
+    /// <summary>
+    /// Set to <c>true</c> when rendering a label on the server to reserve its space before hydration.
+    /// </summary>
+    [Parameter]
+    public bool WithLabel { get; set; } = false;
 
     /// <summary>
     /// Additional attributes applied to the divider element.

@@ -12,7 +12,7 @@ namespace RoarUI.Definitions.Icon;
 [StringEnumMember("Shake")]
 [StringEnumMember("Spin")]
 [StringEnumMember("SpinPulse", "spin-pulse")]
-[StringEnumMember("SpinResverse", "spin-reverse")]
+[StringEnumMember("SpinReverse", "spin-reverse")]
 internal class IconAnimationDef
 {
 }

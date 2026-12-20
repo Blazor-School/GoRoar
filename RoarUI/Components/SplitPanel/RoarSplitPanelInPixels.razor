@@ -57,7 +57,7 @@
     public SplitPanelOrientation Orientation { get; set; }
 
     /// <summary>
-    /// The current position of the divider from the primary panel's edge as a percentage 0-100. Defaults to 50% of the container's initial size.
+    /// The current position of the divider from the primary panel's edge in pixels. Defaults to 50 pixels.
     /// </summary>
     [Parameter]
     public double Position { get; set; } = 50;
@@ -94,7 +94,12 @@
 
     public async Task TriggerRepositionAsync(RoarRepositionEventArgs args)
     {
-        double position = args.SplitPanel!.PositionInPixels;
+        if (args.SplitPanel is null)
+        {
+            return;
+        }
+
+        double position = args.SplitPanel.PositionInPixels;
         _lastElementPosition = position;
 
         // Converting between pixels and percentages can introduce rounding error.

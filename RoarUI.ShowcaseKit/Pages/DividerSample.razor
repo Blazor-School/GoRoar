@@ -1,7 +1,12 @@
 ﻿@page "/divider-sample"
 
 <h3>Width</h3>
-<RoarDivider LabelSpacing="0.75rem" LabelOffset="2rem" Thickness="4px" />
+<RoarDivider Thickness="4px" />
+
+<h3>Label Placement</h3>
+<RoarDivider LabelPlacement="DividerLabelPlacement.Start" LabelOffset="2rem" WithLabel>Start</RoarDivider>
+<RoarDivider LabelSpacing="0.75rem">Center</RoarDivider>
+<RoarDivider LabelPlacement="DividerLabelPlacement.End" LabelOffset="2rem" WithLabel><strong>End</strong></RoarDivider>
 
 <h3>Color</h3>
 <RoarDivider Color="tomato" />

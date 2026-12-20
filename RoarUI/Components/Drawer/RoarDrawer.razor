@@ -57,7 +57,7 @@
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
 
     /// <summary>
-    /// The drawer's label as displayed in the header. You should always include a relevant label, as it is required for proper accessibility. If you need to display HTML, use the label slot instead.
+    /// The drawer's label as displayed in the header. You should always include a relevant label, as it is required for proper accessibility. When <see cref="WithoutHeader"/> is set, only this parameter supplies the accessible name. Otherwise, use the label slot for HTML.
     /// </summary>
     [Parameter]
     public string Label { get; set; } = "";
@@ -117,7 +117,7 @@
     public EventCallback OnAfterHide { get; set; }
 
     /// <summary>
-    /// Emitted after the dialog opens and all animations are complete.
+    /// Emitted after the drawer opens and all animations are complete.
     /// </summary>
     [Parameter]
     public EventCallback OnAfterShow { get; set; }

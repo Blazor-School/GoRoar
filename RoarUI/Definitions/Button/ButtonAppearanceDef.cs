@@ -4,7 +4,7 @@ namespace RoarUI.Definitions.Button;
 
 [StringEnum("ButtonAppearance", "accent")]
 [StringEnumMember("Accent")]
-[StringEnumMember("FilledOutline", "filled-outlined")]
+[StringEnumMember("FilledOutlined")]
 [StringEnumMember("Filled")]
 [StringEnumMember("Outlined")]
 [StringEnumMember("Plain")]

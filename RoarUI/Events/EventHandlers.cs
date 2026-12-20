@@ -7,6 +7,7 @@ namespace RoarUI.Events;
 [EventHandler("onroarselect", typeof(RoarSelectEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarcomplete", typeof(global::RoarUI.Events.RoarCompleteEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarfinish", typeof(global::RoarUI.Events.RoarFinishEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
+[EventHandler("onroarcancel", typeof(global::RoarUI.Events.RoarCancelEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarafterhide", typeof(global::RoarUI.Events.RoarAfterHideEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroaraftershow", typeof(global::RoarUI.Events.RoarAfterShowEventArgs), enableStopPropagation: true, enablePreventDefault: true)]
 [EventHandler("onroarhide", typeof(RoarHideEventArgs), enableStopPropagation: true, enablePreventDefault: true)]

@@ -113,16 +113,6 @@
     /// </summary>
     public ValueTask GoToSlideAsync(int index, CarouselScrollBehavior behavior = default) => CallComponentVoidFunctionAsync("goToSlide", index, behavior.Value);
 
-    /// <summary>
-    /// Adds a carousel item as the last real slide.
-    /// </summary>
-    public ValueTask AddSlideAsync(RoarCarouselItem slide) => CallComponentVoidFunctionAsync("addSlide", slide.Element);
-
-    /// <summary>
-    /// Removes the real slide at the specified index.
-    /// </summary>
-    public ValueTask RemoveSlideAsync(int index) => CallComponentVoidFunctionAsync("removeSlide", index);
-
     public Task TriggerSlideChangeAsync(RoarSlideChangeEventArgs args) => OnSlideChange.InvokeAsync(args.Carousel);
 
     internal Dictionary<string, object> InternalAttributes = [];

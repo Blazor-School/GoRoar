@@ -2,7 +2,7 @@
 
 <RoarDependency ComponentName="tab-group" />
 
-<wa-tab-group activation="@Activation" active="@ActiveTabName" placement="@Placement" without-scroll-controls="@WithoutScrollControls" @onroartabhide="TriggerTabHide" @onroartabshow="TriggerTabShow" @attributes="InternalAttributes">
+<wa-tab-group activation="@Activation" active="@ActiveTabName" placement="@Placement" without-scroll-controls="@WithoutScrollControls" @onroartabhide="TriggerTabHide" @onroartabhide:stopPropagation @onroartabshow="TriggerTabShow" @onroartabshow:stopPropagation @attributes="InternalAttributes">
     @ChildContent
 </wa-tab-group>
 
@@ -79,17 +79,11 @@
     [Parameter]
     public EventCallback<TabGroupShowEventArgs> OnTabShow { get; set; }
 
-    public async Task TriggerTabHide(RoarTabHideEventArgs args)
-    {
-        ActiveTabName = args.TabGroup!.ActivatingTabName;
-        await ActiveTabNameChanged.InvokeAsync(args.TabGroup.ActivatingTabName);
-        await OnTabHide.InvokeAsync(args.TabGroup);
-    }
+    public Task TriggerTabHide(RoarTabHideEventArgs args) => OnTabHide.InvokeAsync(args.TabGroup);
 
     public async Task TriggerTabShow(RoarTabShowEventArgs args)
     {
-        ActiveTabName = args.TabGroup!.TabName;
-        await ActiveTabNameChanged.InvokeAsync(args.TabGroup.TabName);
+        await ActiveTabNameChanged.InvokeAsync(args.TabGroup!.TabName);
         await OnTabShow.InvokeAsync(args.TabGroup);
     }
 

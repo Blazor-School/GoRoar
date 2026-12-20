@@ -185,20 +185,20 @@
 </RoarAccordion>
 
 <h3>Expand & Collapse All</h3>
-<RoarAccordion>
-    <RoarAccordionItem Label="Section one" Expanded="ExpandedSample">
+<RoarAccordion @ref="BulkAccordion">
+    <RoarAccordionItem Label="Section one">
         Content for the first section.
     </RoarAccordionItem>
-    <RoarAccordionItem Label="Section two" Expanded="ExpandedSample">
+    <RoarAccordionItem Label="Section two">
         Content for the second section.
     </RoarAccordionItem>
-    <RoarAccordionItem Label="Section three" Expanded="ExpandedSample">
+    <RoarAccordionItem Label="Section three">
         Content for the third section.
     </RoarAccordionItem>
 </RoarAccordion>
 
-<RoarButton @onclick="() => ExpandedSample = true" Appearance="ButtonAppearance.Filled">Expand All</RoarButton>
-<RoarButton @onclick="() => ExpandedSample = false" Appearance="ButtonAppearance.Filled">Collapse All</RoarButton>
+<RoarButton @onclick="async () => await BulkAccordion.ExpandAllAsync()" Appearance="ButtonAppearance.Filled">Expand All</RoarButton>
+<RoarButton @onclick="async () => await BulkAccordion.CollapseAllAsync()" Appearance="ButtonAppearance.Filled">Collapse All</RoarButton>
 
 <h3>Nested Accordion</h3>
 <RoarAccordion>
@@ -228,5 +228,5 @@
 </RoarAccordion>
 
 @code {
-    public bool ExpandedSample { get; set; } = false;
+    private RoarAccordion BulkAccordion { get; set; } = default!;
 }

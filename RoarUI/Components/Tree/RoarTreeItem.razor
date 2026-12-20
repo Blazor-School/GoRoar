@@ -3,7 +3,7 @@
 
 <RoarDependency ComponentName="tree-item" />
 
-<wa-tree-item disabled="@Disabled" expanded="@Expanded" lazy="@Lazy" selected="@Selected" value="@Value" @onroaraftercollapse="TriggerAfterCollapse" @onroarafterexpand="TriggerAfterExpand" @onroarcollapse="TriggerCollapse" @onroarexpand="TriggerExpand" @onroarlazychange="TriggerLazyChange" @onroarlazyload="TriggerLazyLoad" @ref="Element" @attributes="InternalAttributes">
+<wa-tree-item disabled="@Disabled" expanded="@Expanded" lazy="@Lazy" selected="@Selected" value="@Value" @onroaraftercollapse="TriggerAfterCollapse" @onroaraftercollapse:stopPropagation @onroarafterexpand="TriggerAfterExpand" @onroarafterexpand:stopPropagation @onroarcollapse="TriggerCollapse" @onroarcollapse:stopPropagation @onroarexpand="TriggerExpand" @onroarexpand:stopPropagation @onroarlazychange="TriggerLazyChange" @onroarlazychange:stopPropagation @onroarlazyload="TriggerLazyLoad" @onroarlazyload:stopPropagation @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-tree-item>
 
@@ -137,22 +137,20 @@
 
     public async Task TriggerCollapse()
     {
-        Expanded = false;
-        await ExpandedChanged.InvokeAsync(Expanded);
+        await ExpandedChanged.InvokeAsync(false);
         await OnCollapse.InvokeAsync();
     }
 
     public async Task TriggerExpand()
     {
-        Expanded = true;
-        await ExpandedChanged.InvokeAsync(Expanded);
+        await ExpandedChanged.InvokeAsync(true);
         await OnExpand.InvokeAsync();
     }
 
     public async Task TriggerLazyChange()
     {
-        Lazy = await GetComponentPropertyAsync<bool>("lazy");
-        await LazyChanged.InvokeAsync(Lazy);
+        bool lazy = await GetComponentPropertyAsync<bool>("lazy");
+        await LazyChanged.InvokeAsync(lazy);
         await OnLazyChange.InvokeAsync();
     }
 

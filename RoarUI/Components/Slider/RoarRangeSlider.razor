@@ -221,6 +221,8 @@
     private double _lastElementMinValue;
     private double _lastElementMaxValue;
     private bool _hasRendered;
+    private int _pendingValueUpdates;
+    private int _maxValueRevision;
 
     private IReadOnlyDictionary<string, object> InternalAttributes => new AttributeBuilder(AdditionalAttributes)
         .AddStyle("--track-size", TrackSize)
@@ -257,7 +259,9 @@
         return base.SetParametersAsync(ParameterView.Empty);
     }
 
-    protected override async Task OnParametersSetAsync()
+    protected override Task OnParametersSetAsync() => _pendingValueUpdates == 0 ? SyncElementValuesAsync() : Task.CompletedTask;
+
+    private async Task SyncElementValuesAsync()
     {
         if (_initialMinValue is null || _initialMaxValue is null)
         {
@@ -313,29 +317,55 @@
 
     private async Task UpdateValuesAsync(RangeSliderChangeEventArgs args)
     {
-        _lastElementMinValue = args.MinValue;
-        _lastElementMaxValue = args.MaxValue;
-        bool minChanged = MinValue != args.MinValue;
-        bool maxChanged = MaxValue != args.MaxValue;
-        MinValue = args.MinValue;
-        MaxValue = args.MaxValue;
-
-        if (minChanged)
+        // A parent render can supply a partial range while a binding callback is awaiting.
+        bool minChanged = (_pendingValueUpdates == 0 ? MinValue : _lastElementMinValue) != args.MinValue;
+        bool maxChanged = (_pendingValueUpdates == 0 ? MaxValue : _lastElementMaxValue) != args.MaxValue;
+        if (!minChanged && !maxChanged)
         {
-            await MinValueChanged.InvokeAsync(MinValue);
-            if (MinValueExpression is not null)
-            {
-                _editContext?.NotifyFieldChanged(FieldIdentifier.Create(MinValueExpression));
-            }
+            return;
         }
 
         if (maxChanged)
         {
-            await MaxValueChanged.InvokeAsync(MaxValue);
-            if (MaxValueExpression is not null)
+            _maxValueRevision++;
+        }
+
+        int maxValueRevision = _maxValueRevision;
+        _lastElementMinValue = args.MinValue;
+        _lastElementMaxValue = args.MaxValue;
+        MinValue = args.MinValue;
+        MaxValue = args.MaxValue;
+
+        _pendingValueUpdates++;
+        try
+        {
+            if (minChanged)
             {
-                _editContext?.NotifyFieldChanged(FieldIdentifier.Create(MaxValueExpression));
+                await MinValueChanged.InvokeAsync(args.MinValue);
+                if (MinValueExpression is not null)
+                {
+                    _editContext?.NotifyFieldChanged(FieldIdentifier.Create(MinValueExpression));
+                }
             }
+
+            // A newer drag event may have already reported the maximum.
+            if (maxChanged && maxValueRevision == _maxValueRevision)
+            {
+                await MaxValueChanged.InvokeAsync(args.MaxValue);
+                if (MaxValueExpression is not null)
+                {
+                    _editContext?.NotifyFieldChanged(FieldIdentifier.Create(MaxValueExpression));
+                }
+            }
+        }
+        finally
+        {
+            _pendingValueUpdates--;
+        }
+
+        if (_pendingValueUpdates == 0 && (MinValue != _lastElementMinValue || MaxValue != _lastElementMaxValue))
+        {
+            await SyncElementValuesAsync();
         }
     }
 

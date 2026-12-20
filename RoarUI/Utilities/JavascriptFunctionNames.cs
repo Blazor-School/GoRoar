@@ -19,6 +19,11 @@ internal static class JavascriptFunctionNames
     public const string SetObjectPropertyWithJson = "setObjectPropertyWithJson";
 
     /// <summary>
+    /// Animation element, playback position in milliseconds.
+    /// </summary>
+    public const string AnimationSetCurrentTime = "animationSetCurrentTime";
+
+    /// <summary>
     /// Specific for RoarSelectMultiple
     /// </summary>
     public const string SelectSetGetTag = "selectSetGetTag";
