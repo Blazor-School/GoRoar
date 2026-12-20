@@ -125,7 +125,6 @@
 
     public async Task TriggerPageChangeAsync(RoarPageChangeEventArgs args)
     {
-        Page = args.Pagination!.Page;
-        await PageChanged.InvokeAsync(Page);
+        await PageChanged.InvokeAsync(args.Pagination!.Page);
     }
 }

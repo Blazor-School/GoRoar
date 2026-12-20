@@ -324,47 +324,19 @@ function registerRoarEvents(blazor) {
         },
         roaraftercollapse: {
             browserEventName: "wa-after-collapse",
-            createEventArgs: event => {
-                switch (event.target?.localName) {
-                    case "wa-accordion":
-                        return { accordion: { item: { id: item.id, label: item.label, expanded: item.expanded, disabled: item.disabled } } };
-                    default:
-                        return {};
-                }
-            }
+            createEventArgs: createRoarAccordionEventArgs
         },
         roarafterexpand: {
             browserEventName: "wa-after-expand",
-            createEventArgs: event => {
-                switch (event.target?.localName) {
-                    case "wa-accordion":
-                        return { accordion: { item: { id: item.id, label: item.label, expanded: item.expanded, disabled: item.disabled } } };
-                    default:
-                        return {};
-                }
-            }
+            createEventArgs: createRoarAccordionEventArgs
         },
         roarcollapse: {
             browserEventName: "wa-collapse",
-            createEventArgs: event => {
-                switch (event.target?.localName) {
-                    case "wa-accordion":
-                        return { accordion: { item: { id: item.id, label: item.label, expanded: item.expanded, disabled: item.disabled } } };
-                    default:
-                        return {};
-                }
-            }
+            createEventArgs: createRoarAccordionEventArgs
         },
         roarexpand: {
             browserEventName: "wa-expand",
-            createEventArgs: event => {
-                switch (event.target?.localName) {
-                    case "wa-accordion":
-                        return { accordion: { item: { id: item.id, label: item.label, expanded: item.expanded, disabled: item.disabled } } };
-                    default:
-                        return {};
-                }
-            }
+            createEventArgs: createRoarAccordionEventArgs
         },
         roarlazychange: {
             browserEventName: "wa-lazy-change",
@@ -420,6 +392,10 @@ function registerRoarEvents(blazor) {
         roarfinish: {
             browserEventName: "wa-finish",
             createEventArgs: () => ({})
+        },
+        roarcancel: {
+            browserEventName: "wa-cancel",
+            createEventArgs: () => ({})
         }
     };
 
@@ -439,6 +415,22 @@ function createRoarRect(rect) {
         bottom: rect.bottom,
         left: rect.left
     };
+}
+
+function createRoarAccordionEventArgs(event) {
+    switch (event.target?.localName) {
+        case "wa-accordion": {
+            const item = event.detail?.item;
+
+            if (!item) {
+                return {};
+            }
+
+            return { accordion: { item: { id: item.id, label: item.label, expanded: item.expanded, disabled: item.disabled } } };
+        }
+        default:
+            return {};
+    }
 }
 
 function createRoarStepperEventArgs(event) {
@@ -557,6 +549,27 @@ function roarGeneralFunction() {
         await element.updateComplete;
         element[propertyName] = value;
     }
+
+    window.animationSetCurrentTime = async function (element, currentTime) {
+        element.roarPendingSeek?.observer?.disconnect();
+        const request = element.roarPendingSeek = {};
+        await customElements.whenDefined(element.localName);
+        await element.updateComplete;
+        await new Promise(requestAnimationFrame);
+
+        if (element.roarPendingSeek !== request || !element.isConnected) {
+            return;
+        }
+
+        if (element.name === "none" || !element.firstElementChild) {
+            request.observer = new MutationObserver(() => window.animationSetCurrentTime(element, currentTime));
+            request.observer.observe(element, { childList: true, attributeFilter: ["name"] });
+            return;
+        }
+
+        delete element.roarPendingSeek;
+        element.currentTime = currentTime;
+    };
 
     window.selectSetGetTag = async function (element, htmlByValue) {
         await window.setObjectProperty(element, "getTag", item => Object.hasOwn(htmlByValue, item.value) ? htmlByValue[item.value] : "");

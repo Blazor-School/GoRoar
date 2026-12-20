@@ -2,11 +2,11 @@
 
 namespace RoarUI.Definitions.Otp;
 
-[StringEnum("InputOtpApperance", "outlined")]
+[StringEnum("InputOtpAppearance", "outlined")]
 [StringEnumMember("Filled")]
 [StringEnumMember("Outlined")]
 [StringEnumMember("FilledOutlined")]
 [StringEnumMember("Contained")]
-internal class InputOtpApperanceDef
+internal class InputOtpAppearanceDef
 {
 }

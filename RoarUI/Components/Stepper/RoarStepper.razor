@@ -114,8 +114,7 @@
 
     public async Task TriggerStepChangeAsync(RoarStepChangeEventArgs args)
     {
-        Active = args.Stepper!.Name;
-        await ActiveChanged.InvokeAsync(Active);
+        await ActiveChanged.InvokeAsync(args.Stepper!.Name);
         await OnStepChange.InvokeAsync(args.Stepper);
     }
 

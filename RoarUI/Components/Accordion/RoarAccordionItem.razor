@@ -79,11 +79,7 @@
     [JSInvokable]
     public async Task TriggerExpandedChangeAsync(bool expanded)
     {
-        if (Expanded != expanded)
-        {
-            Expanded = expanded;
-            await ExpandedChanged.InvokeAsync(Expanded);
-        }
+        await ExpandedChanged.InvokeAsync(expanded);
     }
 
     /// <summary>

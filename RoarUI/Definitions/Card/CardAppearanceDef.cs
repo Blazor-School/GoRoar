@@ -2,7 +2,7 @@
 
 namespace RoarUI.Definitions.Card;
 
-[StringEnum("CardAppreance", "outlined")]
+[StringEnum("CardAppearance", "outlined")]
 [StringEnumMember("Accent")]
 [StringEnumMember("Filled")]
 [StringEnumMember("Outlined")]

@@ -169,27 +169,55 @@
         await OnClear.InvokeAsync();
     }
 
+    private bool? _pendingOpen;
+
+    protected override void OnParametersSet()
+    {
+        if (_pendingOpen == Open)
+        {
+            _pendingOpen = null;
+        }
+    }
+
+    private async Task SyncOpenAsync()
+    {
+        if (!OpenChanged.HasDelegate)
+        {
+            return;
+        }
+
+        bool open = await GetComponentPropertyAsync<bool>("open");
+
+        if (open == (_pendingOpen ?? Open))
+        {
+            return;
+        }
+
+        _pendingOpen = open == Open ? null : open;
+        await OpenChanged.InvokeAsync(open);
+    }
+
     public async Task TriggerShowAsync()
     {
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
         await OnShow.InvokeAsync();
     }
 
     public async Task TriggerAfterShowAsync()
     {
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
         await OnAfterShow.InvokeAsync();
     }
 
     public async Task TriggerHideAsync()
     {
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
         await OnHide.InvokeAsync();
     }
 
     public async Task TriggerAfterHideAsync()
     {
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
         await OnAfterHide.InvokeAsync();
     }
 
@@ -199,7 +227,7 @@
     public async ValueTask ShowAsync()
     {
         await CallComponentVoidFunctionAsync("show");
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
     }
 
     /// <summary>
@@ -208,7 +236,7 @@
     public async ValueTask HideAsync()
     {
         await CallComponentVoidFunctionAsync("hide");
-        await SyncComponentPropertyAsync(nameof(Open), "open", OpenChanged);
+        await SyncOpenAsync();
     }
 
     /// <summary>

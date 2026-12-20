@@ -3,13 +3,13 @@
 
 <RoarDependency ComponentName="animation" />
 
-<wa-animation currentTime="@CurrentTime.ToString(CultureInfo.InvariantCulture)" delay="@Delay" direction="@Direction" duration="@Duration" easing="@Easing" end-delay="@EndDelay" fill="@Fill" iterations="@Iterations" iteration-start="@IterationStart" name="@AnimationName" play="@Play" playback-rate="@PlaybackRate.ToString(CultureInfo.InvariantCulture)" @ref="Element" @attributes="AdditionalAttributes">
+<wa-animation delay="@Delay" direction="@Direction" duration="@Duration" easing="@Easing" end-delay="@EndDelay" fill="@Fill" iterations="@Iterations" iteration-start="@IterationStart.ToString(CultureInfo.InvariantCulture)" name="@AnimationName" play="@Play" playback-rate="@PlaybackRate.ToString(CultureInfo.InvariantCulture)" @onroarfinish="HandlePlaybackStoppedAsync" @onroarfinish:stopPropagation @onroarcancel="HandlePlaybackStoppedAsync" @onroarcancel:stopPropagation @ref="Element" @attributes="AdditionalAttributes">
     @ChildContent
 </wa-animation>
 
 @code {
     /// <summary>
-    /// Gets and sets the current animation time.
+    /// Sets the playback position in milliseconds when the value changes.
     /// </summary>
     [Parameter]
     public double CurrentTime { get; set; }
@@ -60,7 +60,7 @@
     /// The offset at which to start the animation, usually between 0 (start) and 1 (end).
     /// </summary>
     [Parameter]
-    public long IterationStart { get; set; }
+    public double IterationStart { get; set; }
 
     /// <summary>
     /// Sets the animation's playback rate. The default is 1, which plays the animation at a normal speed. Setting this to 2, for example, will double the animation's speed. A negative value can be used to reverse the animation. This value can be changed without causing the animation to restart.
@@ -69,7 +69,7 @@
     public double PlaybackRate { get; set; } = 1;
 
     /// <summary>
-    /// The name of the built-in animation to use.
+    /// The name of the built-in animation to use. Defaults to <c>none</c>.
     /// </summary>
     [Parameter]
     public AnimationName AnimationName { get; set; }
@@ -78,7 +78,13 @@
     /// Plays the animation. When omitted, the animation will be paused.
     /// </summary>
     [Parameter]
-    public bool Play { get; set; } = true;
+    public bool Play { get; set; } = false;
+
+    /// <summary>
+    /// Gets or sets a callback that updates the bound play state when the animation finishes or is canceled.
+    /// </summary>
+    [Parameter]
+    public EventCallback<bool> PlayChanged { get; set; }
 
     /// <summary>
     /// The content rendered inside the animation.
@@ -91,6 +97,28 @@
     /// </summary>
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private double? _requestedTime = 0;
+
+    private Task HandlePlaybackStoppedAsync() => PlayChanged.InvokeAsync(false);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_requestedTime == CurrentTime)
+        {
+            return;
+        }
+
+        _requestedTime = CurrentTime;
+        try
+        {
+            await JSRuntime.InvokeVoidAsync(JavascriptFunctionNames.AnimationSetCurrentTime, Element, CurrentTime);
+        }
+        catch (JSDisconnectedException)
+        {
+            _requestedTime = null;
+        }
+    }
 
     /// <summary>
     /// Clears all keyframe effects caused by this animation and aborts its playback.

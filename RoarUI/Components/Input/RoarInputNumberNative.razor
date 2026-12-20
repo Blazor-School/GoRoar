@@ -4,7 +4,7 @@
 
 <RoarDependency ComponentName="input" />
 
-<wa-input appearance="@Appearance" autocomplete="@Autocomplete" autofocus="@Autofocus" value="@CurrentValueAsString" disabled="@Disabled" enterkeyhint="@EnterKeyHint" hint="@Hint" inputmode="text" label="@Label" pill="@Pill" placeholder="@Placeholder" readonly="@ReadOnly" size="@Size" type="number" with-clear="@WithClear" with-hint="@WithHint" with-label="@WithLabel" without-spin-buttons="@WithoutSpinButtons" @onroarchange="TriggerChangeAsync" @onroarinput="TriggerInputAsync" @onroarclear="TriggerClearAsync" @ref="Element" @attributes="InternalAttributes">
+<wa-input appearance="@Appearance" autocomplete="@Autocomplete" autofocus="@Autofocus" value="@CurrentValueAsString" disabled="@Disabled" enterkeyhint="@EnterKeyHint" hint="@Hint" label="@Label" pill="@Pill" placeholder="@Placeholder" readonly="@ReadOnly" size="@Size" type="number" with-clear="@WithClear" with-hint="@WithHint" with-label="@WithLabel" without-spin-buttons="@WithoutSpinButtons" @onroarchange="TriggerChangeAsync" @onroarinput="TriggerInputAsync" @onroarclear="TriggerClearAsync" @ref="Element" @attributes="InternalAttributes">
     @ChildContent
 </wa-input>
 
@@ -100,7 +100,7 @@
     public bool WithoutSpinButtons { get; set; } = false;
 
     /// <summary>
-    /// Gets or sets the error message used when displaying an a parsing error.
+    /// Gets or sets the error message used when displaying a parsing error.
     /// </summary>
     [Parameter]
     public string ParsingErrorMessage { get; set; } = "The {0} field must be a number.";

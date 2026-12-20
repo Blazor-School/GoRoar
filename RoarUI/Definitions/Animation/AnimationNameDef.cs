@@ -2,7 +2,7 @@
 
 namespace RoarUI.Definitions.Animation;
 
-[StringEnum("AnimationName", "bounce")]
+[StringEnum("AnimationName", "none")]
 [StringEnumMember("BackInDown", "backInDown")]
 [StringEnumMember("BackInLeft", "backInLeft")]
 [StringEnumMember("BackInRight", "backInRight")]
@@ -101,6 +101,7 @@ namespace RoarUI.Definitions.Animation;
 [StringEnumMember("ZoomOutLeft", "zoomOutLeft")]
 [StringEnumMember("ZoomOutRight", "zoomOutRight")]
 [StringEnumMember("ZoomOutUp", "zoomOutUp")]
+[StringEnumMember("None")]
 internal class AnimationNameDef
 {
 }

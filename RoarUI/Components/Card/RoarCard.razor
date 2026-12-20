@@ -2,7 +2,7 @@
 
 <RoarDependency ComponentName="card" />
 
-<wa-card appearance="@Appreance" orientation="@Orientation" @attributes="InternalAttributes">
+<wa-card appearance="@Appearance" orientation="@Orientation" @attributes="InternalAttributes">
     @ChildContent
 </wa-card>
 
@@ -29,7 +29,7 @@
     /// The card's visual appearance.
     /// </summary>
     [Parameter]
-    public CardAppreance Appreance { get; set; }
+    public CardAppearance Appearance { get; set; }
 
     /// <summary>
     /// Renders the card's orientation
