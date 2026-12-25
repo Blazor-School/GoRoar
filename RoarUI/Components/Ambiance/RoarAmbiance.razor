@@ -1,0 +1,43 @@
+@namespace RoarUI
+
+<RoarDependency ComponentName="ambiance" />
+
+<wa-ambiance recolor="@Recolor?.Value" @onroarambianceload="TriggerLoadAsync" @onroarambianceload:stopPropagation @onroarambianceerror="TriggerErrorAsync" @onroarambianceerror:stopPropagation @attributes="AdditionalAttributes">
+    @ChildContent
+</wa-ambiance>
+
+@code {
+    /// <summary>
+    /// Set to <c>brand</c> to recolor brand components, focus rings, links, and form controls inside with the image's accent color. Leave unset to keep the theme's colors.
+    /// </summary>
+    [Parameter]
+    public AmbianceRecolor? Recolor { get; set; }
+
+    /// <summary>
+    /// The content to color. The first <c>img</c> inside, at any depth, with the <c>data-ambiance-source</c> attribute is the color source. Without one, the first <c>img</c> is. Images from another origin need the <c>crossorigin</c> attribute and matching CORS headers.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Emitted each time colors are extracted from the image.
+    /// </summary>
+    [Parameter]
+    public EventCallback<AmbianceLoadEventArgs> OnLoad { get; set; }
+
+    /// <summary>
+    /// Emitted when the image fails to load or its pixels can't be read.
+    /// </summary>
+    [Parameter]
+    public EventCallback OnError { get; set; }
+
+    /// <summary>
+    /// Additional attributes applied to the ambiance element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private Task TriggerLoadAsync(RoarLoadEventArgs args) => OnLoad.InvokeAsync(args.Ambiance);
+
+    private Task TriggerErrorAsync() => OnError.InvokeAsync();
+}

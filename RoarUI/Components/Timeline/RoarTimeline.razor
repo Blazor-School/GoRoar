@@ -1,0 +1,95 @@
+@namespace RoarUI
+
+<RoarDependency ComponentName="timeline" />
+
+<wa-timeline label="@Label" marker-alignment="@MarkerAlignment" marker-placement="@MarkerPlacement" orientation="@Orientation" @attributes="InternalAttributes">
+    @ChildContent
+</wa-timeline>
+
+@code {
+    /// <summary>
+    /// The space between items. Use a length such as <c>0px</c>, not a bare <c>0</c>, to remove it. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? Gap { get; set; }
+
+    /// <summary>
+    /// The size of a marker without an icon. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? MarkerSize { get; set; }
+
+    /// <summary>
+    /// The size of a marker whose item has content in its icon slot. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? IconMarkerSize { get; set; }
+
+    /// <summary>
+    /// The color of the connector line. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? ConnectorColor { get; set; }
+
+    /// <summary>
+    /// The thickness of the connector line, in either orientation. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? ConnectorWidth { get; set; }
+
+    /// <summary>
+    /// The gap between a marker's edge and the connector line. Use a length such as <c>0px</c>, not a bare <c>0</c>, to remove it. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? ConnectorGap { get; set; }
+
+    /// <summary>
+    /// A label that describes the timeline to assistive devices. Especially useful when the page has more than one timeline.
+    /// </summary>
+    [Parameter]
+    public string Label { get; set; } = "";
+
+    /// <summary>
+    /// Where the marker sits along its item. <c>start</c> lines it up with the first line of text, and <c>center</c> centers it on the item's full height. Only applies while the timeline is laid out as a column.
+    /// </summary>
+    [Parameter]
+    public TimelineMarkerAlignment MarkerAlignment { get; set; }
+
+    /// <summary>
+    /// The side of each item's content the marker sits on. <c>alternate</c> switches sides on every other item when the timeline is wide enough. Only applies while the timeline is laid out as a column.
+    /// </summary>
+    [Parameter]
+    public TimelineMarkerPlacement MarkerPlacement { get; set; }
+
+    /// <summary>
+    /// The timeline's layout direction. <c>auto</c> uses a row when there is room and a column when the timeline is too narrow.
+    /// </summary>
+    [Parameter]
+    public TimelineOrientation Orientation { get; set; }
+
+    /// <summary>
+    /// The timeline items rendered inside the timeline.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Additional attributes applied to the timeline element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    internal Dictionary<string, object> InternalAttributes = [];
+
+    protected override void OnParametersSet()
+    {
+        InternalAttributes = new AttributeBuilder(AdditionalAttributes)
+            .AddStyle("--gap", Gap)
+            .AddStyle("--marker-size", MarkerSize)
+            .AddStyle("--icon-marker-size", IconMarkerSize)
+            .AddStyle("--connector-color", ConnectorColor)
+            .AddStyle("--connector-width", ConnectorWidth)
+            .AddStyle("--connector-gap", ConnectorGap)
+            .Build();
+    }
+}

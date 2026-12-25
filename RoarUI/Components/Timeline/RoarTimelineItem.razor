@@ -1,0 +1,68 @@
+@namespace RoarUI
+
+<RoarDependency ComponentName="timeline-item" />
+
+<wa-timeline-item variant="@Variant" with-icon="@WithIcon" with-opposite="@WithOpposite" @attributes="InternalAttributes">
+    @ChildContent
+</wa-timeline-item>
+
+@code {
+    /// <summary>
+    /// The size of this item's marker when its icon slot is empty. Inherited from the timeline by default. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? MarkerSize { get; set; }
+
+    /// <summary>
+    /// The size of this item's marker when its icon slot has content. Inherited from the timeline by default. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? IconMarkerSize { get; set; }
+
+    /// <summary>
+    /// The gap between this item's marker and its connector. Inherited from the timeline by default. Use a length such as <c>0px</c>, not a bare <c>0</c>, to remove it. Accepts CSS values, including var().
+    /// </summary>
+    [Parameter]
+    public string? ConnectorGap { get; set; }
+
+    /// <summary>
+    /// Colors the item's marker. Pair semantic colors with an icon and a clear label to communicate status accessibly.
+    /// </summary>
+    [Parameter]
+    public TimelineItemVariant Variant { get; set; }
+
+    /// <summary>
+    /// Sizes the marker for an icon in server-rendered markup when content is provided in the icon slot.
+    /// </summary>
+    [Parameter]
+    public bool WithIcon { get; set; } = false;
+
+    /// <summary>
+    /// Includes the opposite column in server-rendered markup when content is provided in the opposite slot.
+    /// </summary>
+    [Parameter]
+    public bool WithOpposite { get; set; } = false;
+
+    /// <summary>
+    /// The content rendered inside the timeline item.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Additional attributes applied to the timeline item element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    internal Dictionary<string, object> InternalAttributes = [];
+
+    protected override void OnParametersSet()
+    {
+        InternalAttributes = new AttributeBuilder(AdditionalAttributes)
+            .AddStyle("--marker-size", MarkerSize)
+            .AddStyle("--icon-marker-size", IconMarkerSize)
+            .AddStyle("--connector-gap", ConnectorGap)
+            .Build();
+    }
+}

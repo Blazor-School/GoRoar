@@ -1,6 +1,7 @@
 ﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
     bubbleNonBubblingEvents();
+    separateAmbianceEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
     keepCarouselActiveSlideOnChildChange();
@@ -9,6 +10,7 @@
 export function afterStarted(blazor) {
     roarGeneralFunction();
     bubbleNonBubblingEvents();
+    separateAmbianceEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
     keepCarouselActiveSlideOnChildChange();
@@ -26,6 +28,24 @@ function bubbleNonBubblingEvents() {
     document.addEventListener("wa-intersect", event => {
         event.target.dispatchEvent(new CustomEvent("roar-intersect", { bubbles: true, detail: event.detail }));
     }, true);
+}
+
+let ambianceEventsPatched = false;
+
+function separateAmbianceEvents() {
+    if (ambianceEventsPatched) {
+        return;
+    }
+
+    ambianceEventsPatched = true;
+
+    for (const name of ["load", "error"]) {
+        document.addEventListener(`wa-${name}`, event => {
+            if (event.target.localName === "wa-ambiance") {
+                event.target.dispatchEvent(new CustomEvent(`roar-ambiance-${name}`, { bubbles: true }));
+            }
+        }, true);
+    }
 }
 
 let toastItemsPatched = false;
@@ -387,6 +407,18 @@ function registerRoarEvents(blazor) {
         },
         roarload: {
             browserEventName: "wa-load",
+            createEventArgs: () => ({})
+        },
+        roarambianceload: {
+            browserEventName: "roar-ambiance-load",
+            createEventArgs: event => {
+                const { palette, accent, lightest, darkest } = event.target;
+
+                return { ambiance: { palette, accent, lightest, darkest } };
+            }
+        },
+        roarambianceerror: {
+            browserEventName: "roar-ambiance-error",
             createEventArgs: () => ({})
         },
         roarfinish: {

@@ -23,14 +23,18 @@ public static class RoarExtensions
         configure?.Invoke(options);
         services.AddSingleton(options);
         services.AddScoped<RoarDependencyService>();
-        services.AddScoped<ThemeService>();
         services.AddScoped<CodeGrammarService>();
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, SharedVariantCssRenderer>());
         services.TryAddEnumerable(ServiceDescriptor.Scoped<IVariantCssRenderer, DropdownItemCssRenderer>());
 
-        if (!OperatingSystem.IsBrowser())
+        if (OperatingSystem.IsBrowser())
         {
-            RegisterPersistentComponentStateServiceCollectionExtensions.AddPersistentServiceRegistration<ThemeService>(services, RenderMode.InteractiveServer);
+            services.AddSingleton<ThemeService>();
+        }
+        else
+        {
+            services.AddScoped<ThemeService>();
+            RegisterPersistentComponentStateServiceCollectionExtensions.AddPersistentServiceRegistration<ThemeService>(services, RenderMode.InteractiveAuto);
         }
 
         return services;

@@ -1,0 +1,93 @@
+@page "/timeline-sample"
+
+<h3>Timeline</h3>
+<RoarTimeline Label="Order history">
+    <RoarTimelineItem>Order placed</RoarTimelineItem>
+    <RoarTimelineItem>Payment confirmed</RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">Out for delivery</RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Icons and Variants</h3>
+<RoarTimeline Label="Deployment log">
+    <RoarTimelineItem Variant="TimelineItemVariant.Neutral" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="code" />
+        Build started
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="flask" />
+        Tests running
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="check" />
+        Tests passed
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Warning" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="triangle-exclamation" />
+        Slow response detected
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Danger" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="xmark" />
+        Rolled back
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Opposite Content</h3>
+<RoarTimeline Label="Schedule">
+    <RoarTimelineItem WithOpposite>
+        <span slot="@TimelineItemSlot.Opposite">9:00</span>
+        Doors open
+    </RoarTimelineItem>
+    <RoarTimelineItem WithOpposite>
+        <span slot="@TimelineItemSlot.Opposite">10:00</span>
+        Keynote
+    </RoarTimelineItem>
+    <RoarTimelineItem WithOpposite>
+        <span slot="@TimelineItemSlot.Opposite">12:00</span>
+        Lunch
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Orientation</h3>
+<RoarSelect Label="Orientation" @bind-Value="Orientation">
+    <RoarOption Value='"vertical"'>Vertical</RoarOption>
+    <RoarOption Value='"horizontal"'>Horizontal</RoarOption>
+    <RoarOption Value='"auto"'>Auto</RoarOption>
+</RoarSelect>
+<br />
+<RoarTimeline id="timeline-orientation" Label="Orientation" Orientation="@Orientation">
+    <RoarTimelineItem>Mix</RoarTimelineItem>
+    <RoarTimelineItem>Knead</RoarTimelineItem>
+    <RoarTimelineItem>Bake</RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Marker Placement</h3>
+<RoarTimeline Label="Markers at the end" MarkerPlacement="TimelineMarkerPlacement.End">
+    <RoarTimelineItem>First</RoarTimelineItem>
+    <RoarTimelineItem>Second</RoarTimelineItem>
+</RoarTimeline>
+<br />
+<RoarTimeline Label="Alternating markers" MarkerPlacement="TimelineMarkerPlacement.Alternate">
+    <RoarTimelineItem>First</RoarTimelineItem>
+    <RoarTimelineItem>Second</RoarTimelineItem>
+    <RoarTimelineItem>Third</RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Marker Alignment</h3>
+<RoarTimeline Label="Centered markers" MarkerAlignment="TimelineMarkerAlignment.Center">
+    <RoarTimelineItem><RoarCard>Version 1.0</RoarCard></RoarTimelineItem>
+    <RoarTimelineItem><RoarCard>Version 2.0</RoarCard></RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Customization</h3>
+<RoarTimeline id="timeline-custom" Label="Custom timeline" Gap="var(--wa-space-2xl)" MarkerSize="1.5em" IconMarkerSize="3em" ConnectorColor="var(--wa-color-brand-fill-loud)" ConnectorWidth="4px" ConnectorGap="0px">
+    <RoarTimelineItem>Inherits the timeline's sizes</RoarTimelineItem>
+    <RoarTimelineItem MarkerSize="2.5em" ConnectorGap="0.5em" Variant="TimelineItemVariant.Success">Larger marker</RoarTimelineItem>
+    <RoarTimelineItem IconMarkerSize="4em" WithIcon>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="star" />
+        Larger icon marker
+    </RoarTimelineItem>
+</RoarTimeline>
+
+@code {
+    public string Orientation { get; set; } = "horizontal";
+}
