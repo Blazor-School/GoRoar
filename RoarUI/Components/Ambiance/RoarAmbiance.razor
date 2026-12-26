@@ -2,13 +2,13 @@
 
 <RoarDependency ComponentName="ambiance" />
 
-<wa-ambiance recolor="@Recolor?.Value" @onroarambianceload="TriggerLoadAsync" @onroarambianceload:stopPropagation @onroarambianceerror="TriggerErrorAsync" @onroarambianceerror:stopPropagation @attributes="AdditionalAttributes">
+<wa-ambiance recolor="@Recolor?.Value" @onroarload="TriggerLoadAsync" @onroarload:stopPropagation @onroarerror="TriggerErrorAsync" @onroarerror:stopPropagation @attributes="AdditionalAttributes">
     @ChildContent
 </wa-ambiance>
 
 @code {
     /// <summary>
-    /// Set to <c>brand</c> to recolor brand components, focus rings, links, and form controls inside with the image's accent color. Leave unset to keep the theme's colors.
+    /// Set to <c>brand</c> to recolor brand components, focus rings, links, and form controls inside with the image's accent color. Takes effect once colors are available. Leave unset to keep the theme's colors.
     /// </summary>
     [Parameter]
     public AmbianceRecolor? Recolor { get; set; }

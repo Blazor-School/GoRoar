@@ -1,19 +1,84 @@
 ﻿export function afterWebStarted(blazor) {
     roarGeneralFunction();
     bubbleNonBubblingEvents();
-    separateAmbianceEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
     keepCarouselActiveSlideOnChildChange();
+    loadComponentScripts();
 }
 
 export function afterStarted(blazor) {
     roarGeneralFunction();
     bubbleNonBubblingEvents();
-    separateAmbianceEvents();
     registerRoarEvents(blazor);
     keepBlazorToastItemsAttached();
     keepCarouselActiveSlideOnChildChange();
+    loadComponentScripts();
+}
+
+let componentLoaderStarted = false;
+
+function loadComponentScripts() {
+    if (componentLoaderStarted) {
+        return;
+    }
+
+    componentLoaderStarted = true;
+
+    const requested = new Set();
+
+    const getScriptPath = localName => {
+        const assetLink = document.querySelector("link[data-webawesome]");
+
+        if (!assetLink) {
+            return null;
+        }
+
+        const webAwesomePath = new URL(assetLink.dataset.webawesome, document.baseURI).pathname;
+
+        if (localName === "roar-avatar-group") {
+            return `${webAwesomePath}/../components/avatar-group/avatar-group.js`;
+        }
+
+        const name = localName.slice("wa-".length);
+        return `${webAwesomePath}/components/${name}/${name}.js`;
+    };
+
+    const loadFrom = root => {
+        for (const { localName } of [root, ...root.querySelectorAll(":not(:defined)")]) {
+            if (!localName?.startsWith("wa-") && localName !== "roar-avatar-group") {
+                continue;
+            }
+
+            if (requested.has(localName) || customElements.get(localName)) {
+                continue;
+            }
+
+            const path = getScriptPath(localName);
+
+            if (!path) {
+                return;
+            }
+
+            requested.add(localName);
+            import(path).catch(error => {
+                requested.delete(localName);
+                console.warn(`RoarUI could not load the script for <${localName}>.`, error);
+            });
+        }
+    };
+
+    new MutationObserver(mutations => {
+        for (const { addedNodes } of mutations) {
+            for (const node of addedNodes) {
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    loadFrom(node.matches("link[data-webawesome]") ? document : node);
+                }
+            }
+        }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+
+    loadFrom(document);
 }
 
 let nonBubblingEventsPatched = false;
@@ -30,108 +95,41 @@ function bubbleNonBubblingEvents() {
     }, true);
 }
 
-let ambianceEventsPatched = false;
-
-function separateAmbianceEvents() {
-    if (ambianceEventsPatched) {
-        return;
-    }
-
-    ambianceEventsPatched = true;
-
-    for (const name of ["load", "error"]) {
-        document.addEventListener(`wa-${name}`, event => {
-            if (event.target.localName === "wa-ambiance") {
-                event.target.dispatchEvent(new CustomEvent(`roar-ambiance-${name}`, { bubbles: true }));
-            }
-        }, true);
-    }
-}
-
-let toastItemsPatched = false;
-
 function keepBlazorToastItemsAttached() {
-    if (toastItemsPatched) {
-        return;
-    }
-
-    toastItemsPatched = true;
-
-    customElements.whenDefined("wa-toast-item").then(toastItem => {
-        const remove = toastItem.prototype.remove;
-        toastItem.prototype.remove = function () {
-            if (!this.hasAttribute("data-roar-toast-item")) {
+    customElements.whenDefined("wa-toast-item").then(({ prototype }) => {
+        const remove = prototype.remove;
+        prototype.remove = function () {
+            if (this.hasAttribute("data-roar-toast-item")) {
+                this.hidden = true;
+            } else {
                 remove.call(this);
-                return;
             }
-
-            this.roarDismissed = true;
-            this.style.display = "none";
         };
     });
 
-    customElements.whenDefined("wa-toast").then(toast => {
-        const getToastItems = toast.prototype.getToastItems;
-        toast.prototype.getToastItems = function () {
-            return getToastItems.call(this).filter(item => !item.roarDismissed);
+    customElements.whenDefined("wa-toast").then(({ prototype }) => {
+        const getToastItems = prototype.getToastItems;
+        prototype.getToastItems = function () {
+            return getToastItems.call(this).filter(item => !item.hidden);
         };
     });
 }
-
-let carouselActiveSlidePatched = false;
 
 function keepCarouselActiveSlideOnChildChange() {
-    if (carouselActiveSlidePatched) {
-        return;
-    }
+    customElements.whenDefined("wa-carousel").then(({ prototype }) => {
+        const { initializeSlides, handleSlideChange } = prototype;
 
-    carouselActiveSlidePatched = true;
-
-    customElements.whenDefined("wa-carousel").then(carousel => {
-        const rememberActiveSlide = element => {
-            element.roarSlides = element.getSlides();
-            element.roarActiveSlide = element.roarSlides[element.activeSlide] ?? null;
+        prototype.initializeSlides = function () {
+            const slides = this.getSlides();
+            const index = slides.indexOf(this.roarActiveSlide);
+            this.activeSlide = index >= 0 ? index : Math.max(0, Math.min(this.activeSlide, slides.length - 1));
+            initializeSlides.call(this);
+            this.roarActiveSlide = slides[this.activeSlide];
         };
 
-        const findActiveSlideIndex = element => {
-            const previousSlides = element.roarSlides;
-            const previousActiveSlide = element.roarActiveSlide;
-
-            if (!previousSlides || !previousActiveSlide) {
-                return -1;
-            }
-
-            const slides = element.getSlides();
-            const index = slides.indexOf(previousActiveSlide);
-
-            if (index >= 0) {
-                return index;
-            }
-
-            const previousIndex = previousSlides.indexOf(previousActiveSlide);
-            const nextSurvivor = previousSlides.slice(previousIndex + 1).find(slide => slides.includes(slide));
-            const previousSurvivor = previousSlides.slice(0, previousIndex).reverse().find(slide => slides.includes(slide));
-            const survivor = nextSurvivor ?? previousSurvivor;
-
-            return survivor ? slides.indexOf(survivor) : 0;
-        };
-
-        const initializeSlides = carousel.prototype.initializeSlides;
-        carousel.prototype.initializeSlides = function (...args) {
-            const index = findActiveSlideIndex(this);
-
-            if (index >= 0) {
-                this.activeSlide = index;
-            }
-
-            initializeSlides.apply(this, args);
-            rememberActiveSlide(this);
-        };
-
-        const handleSlideChange = carousel.prototype.handleSlideChange;
-        carousel.prototype.handleSlideChange = function (...args) {
-            handleSlideChange.apply(this, args);
-            rememberActiveSlide(this);
+        prototype.handleSlideChange = function () {
+            handleSlideChange.call(this);
+            this.roarActiveSlide = this.getSlides()[this.activeSlide];
         };
     });
 }
@@ -407,19 +405,16 @@ function registerRoarEvents(blazor) {
         },
         roarload: {
             browserEventName: "wa-load",
-            createEventArgs: () => ({})
-        },
-        roarambianceload: {
-            browserEventName: "roar-ambiance-load",
             createEventArgs: event => {
-                const { palette, accent, lightest, darkest } = event.target;
+                switch (event.target?.localName) {
+                    case "wa-ambiance":
+                        const { palette, accent, lightest, darkest } = event.target;
 
-                return { ambiance: { palette, accent, lightest, darkest } };
+                        return { ambiance: { palette, accent, lightest, darkest } };
+                    default:
+                        return {};
+                }
             }
-        },
-        roarambianceerror: {
-            browserEventName: "roar-ambiance-error",
-            createEventArgs: () => ({})
         },
         roarfinish: {
             browserEventName: "wa-finish",

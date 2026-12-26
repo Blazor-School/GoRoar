@@ -8,19 +8,19 @@
 
 @code {
     /// <summary>
-    /// The space between items. Use a length such as <c>0px</c>, not a bare <c>0</c>, to remove it. Accepts CSS values, including var().
+    /// The space between items. Connectors are sized from this value, so set it here instead of setting <c>gap</c> on the <c>timeline</c> part. Use a length such as <c>0px</c>, not a bare <c>0</c>, to remove it. Accepts CSS values, including var().
     /// </summary>
     [Parameter]
     public string? Gap { get; set; }
 
     /// <summary>
-    /// The size of a marker without an icon. Accepts CSS values, including var().
+    /// The size of a marker without an icon. Defaults to <c>1em</c>. Accepts CSS values, including var().
     /// </summary>
     [Parameter]
     public string? MarkerSize { get; set; }
 
     /// <summary>
-    /// The size of a marker whose item has content in its icon slot. Accepts CSS values, including var().
+    /// The size of a marker whose item has content in its icon slot, such as an icon or avatar. Defaults to <c>2em</c>. Accepts CSS values, including var().
     /// </summary>
     [Parameter]
     public string? IconMarkerSize { get; set; }
@@ -50,19 +50,19 @@
     public string Label { get; set; } = "";
 
     /// <summary>
-    /// Where the marker sits along its item. <c>start</c> lines it up with the first line of text, and <c>center</c> centers it on the item's full height. Only applies while the timeline is laid out as a column.
+    /// Where the marker sits along its item. <c>start</c> lines it up with the first line of text. <c>center</c> centers it on the item's full height and runs the connector behind it as one line, which suits cards. Only applies while the timeline is laid out as a column.
     /// </summary>
     [Parameter]
     public TimelineMarkerAlignment MarkerAlignment { get; set; }
 
     /// <summary>
-    /// The side of each item's content the marker sits on. <c>alternate</c> switches sides on every other item when the timeline is wide enough. Only applies while the timeline is laid out as a column.
+    /// The side of each item's content the marker sits on. <c>start</c> puts the marker before the content, and <c>end</c> puts it after. <c>alternate</c> switches sides on every other item, but lays every item out like <c>start</c> while the timeline is narrower than 30em. Only applies while the timeline is laid out as a column.
     /// </summary>
     [Parameter]
     public TimelineMarkerPlacement MarkerPlacement { get; set; }
 
     /// <summary>
-    /// The timeline's layout direction. <c>auto</c> uses a row when there is room and a column when the timeline is too narrow.
+    /// The timeline's layout direction. <c>auto</c> uses a row when there is room and a column when the timeline is too narrow. It measures in the browser, so a server-rendered <c>auto</c> timeline starts as a column.
     /// </summary>
     [Parameter]
     public TimelineOrientation Orientation { get; set; }

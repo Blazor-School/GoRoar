@@ -7,19 +7,14 @@
 		<Title>RoarUI</Title>
 		<Authors>Blazor School</Authors>
 		<PackageId>RoarUI</PackageId>
-		<VersionPrefix>11.2.0</VersionPrefix>
+		<VersionPrefix>11.2.1</VersionPrefix>
 		<VersionSuffix></VersionSuffix>
 		<Company>Blazor Innovations</Company>
 		<Description>RoarUI is a Blazor component library for .NET 11 built on WebAwesome, with strongly typed C# APIs, flexible string values, custom theming, and Blazor form validation. Supports Interactive Server and standalone WebAssembly.</Description>
 		<Copyright>Copyright (c) 2026 Blazor Innovations</Copyright>
 		<PackageProjectUrl>https://github.com/Blazor-School/GoRoar</PackageProjectUrl>
 		<PackageTags>blazor;razor;components;ui;webawesome;web-components;dotnet</PackageTags>
-		<PackageReleaseNotes>- Fix Blazor Web Apps with interactive WebAssembly components crashing at startup in Development because ThemeService was resolved from the root provider.
-			- Fix the theme and theme mode set on the server not reaching interactive WebAssembly components.
-			- Update Web Awesome to 3.16.0.
-			- Add RoarTimeline and RoarTimelineItem for showing events in chronological order (experimental in Web Awesome).
-			- Add RoarAmbiance for coloring content to match an image (experimental in Web Awesome).
-			- Web Awesome moved the text input's inline padding from the base part to the input part. If you set custom padding on RoarInputText with ::part(base), set it on ::part(input) instead.</PackageReleaseNotes>
+		<PackageReleaseNotes>- Fix components on interactive WebAssembly pages of a Blazor Web App not rendering when the page is reached through enhanced navigation, because their scripts were never loaded.</PackageReleaseNotes>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>

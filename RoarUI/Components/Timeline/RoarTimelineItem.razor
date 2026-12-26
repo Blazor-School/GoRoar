@@ -8,13 +8,13 @@
 
 @code {
     /// <summary>
-    /// The size of this item's marker when its icon slot is empty. Inherited from the timeline by default. Accepts CSS values, including var().
+    /// The size of this item's marker when its icon slot is empty. Inherited from the timeline, where it defaults to <c>1em</c>. Accepts CSS values, including var().
     /// </summary>
     [Parameter]
     public string? MarkerSize { get; set; }
 
     /// <summary>
-    /// The size of this item's marker when its icon slot has content. Inherited from the timeline by default. Accepts CSS values, including var().
+    /// The size of this item's marker when its icon slot has content, such as an icon or avatar. Inherited from the timeline, where it defaults to <c>2em</c>. Accepts CSS values, including var().
     /// </summary>
     [Parameter]
     public string? IconMarkerSize { get; set; }
@@ -26,19 +26,19 @@
     public string? ConnectorGap { get; set; }
 
     /// <summary>
-    /// Colors the item's marker. Pair semantic colors with an icon and a clear label to communicate status accessibly.
+    /// Colors the item's marker. Neutral items keep a quiet marker, so the other variants stand out against them. Pair semantic colors with an icon and a clear label to communicate status accessibly.
     /// </summary>
     [Parameter]
     public TimelineItemVariant Variant { get; set; }
 
     /// <summary>
-    /// Sizes the marker for an icon in server-rendered markup when content is provided in the icon slot.
+    /// Only required for SSR. Set to true if you're slotting in an icon element so the server-rendered markup sizes the marker for it before the component hydrates on the client.
     /// </summary>
     [Parameter]
     public bool WithIcon { get; set; } = false;
 
     /// <summary>
-    /// Includes the opposite column in server-rendered markup when content is provided in the opposite slot.
+    /// Only required for SSR. Set to true if you're slotting in an opposite element so the server-rendered markup includes it before the component hydrates on the client.
     /// </summary>
     [Parameter]
     public bool WithOpposite { get; set; } = false;
