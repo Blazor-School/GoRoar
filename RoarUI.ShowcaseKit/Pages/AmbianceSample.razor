@@ -1,0 +1,725 @@
+@page "/ambiance-sample"
+
+<h3>Overview</h3>
+<RoarAmbiance class="ambiance-overview wa-stack">
+    <div class="ambiance-overview-player wa-flank">
+        <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=400&h=400&q=80" alt="Rows of purple lavender under an orange sunset" crossorigin="anonymous" />
+        <div class="wa-stack wa-gap-s">
+            <div class="wa-stack wa-gap-2xs">
+                <span class="wa-body-s">Now Playing</span>
+                <span class="wa-heading-2xl">Golden Hour</span>
+                <span class="wa-body-m">Lavender Fields</span>
+            </div>
+            <RoarProgressBar Value="42" Label="Playback progress" />
+            <div class="wa-split wa-body-xs">
+                <span>1:38</span>
+                <span>3:54</span>
+            </div>
+        </div>
+    </div>
+    <div class="ambiance-overview-swatches">
+        <div style="background: var(--ambiance-1)"></div>
+        <div style="background: var(--ambiance-2)"></div>
+        <div style="background: var(--ambiance-3)"></div>
+        <div style="background: var(--ambiance-4)"></div>
+        <div style="background: var(--ambiance-5)"></div>
+        <div style="background: var(--ambiance-accent)"></div>
+    </div>
+</RoarAmbiance>
+
+<h3>Palette Colors</h3>
+<RoarAmbiance class="ambiance-palette">
+    <img src="https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?auto=format&fit=crop&w=600&q=80" alt="Wild grass seed heads in a blurred field" crossorigin="anonymous" />
+    <div class="ambiance-palette-swatches">
+        <div style="background: var(--ambiance-1); color: var(--ambiance-on-1)">1</div>
+        <div style="background: var(--ambiance-2); color: var(--ambiance-on-2)">2</div>
+        <div style="background: var(--ambiance-3); color: var(--ambiance-on-3)">3</div>
+        <div style="background: var(--ambiance-4); color: var(--ambiance-on-4)">4</div>
+        <div style="background: var(--ambiance-5); color: var(--ambiance-on-5)">5</div>
+    </div>
+</RoarAmbiance>
+
+<h3>Accent, Lightest &amp; Darkest</h3>
+<RoarAmbiance class="ambiance-roles">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&h=400&q=80" alt="A sprig of green leaves against a white background" crossorigin="anonymous" />
+    <div class="wa-stack wa-gap-xs">
+        <div style="background: var(--ambiance-accent); color: var(--ambiance-on-accent)">Accent</div>
+        <div style="background: var(--ambiance-lightest); color: var(--ambiance-on-lightest)">Lightest</div>
+        <div style="background: var(--ambiance-darkest); color: var(--ambiance-on-darkest)">Darkest</div>
+    </div>
+</RoarAmbiance>
+
+<h3>Recoloring Components</h3>
+<div class="wa-grid ambiance-recolor">
+    <RoarAmbiance Recolor="AmbianceRecolor.Brand">
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="https://images.unsplash.com/photo-1590872000386-4348c6393115?auto=format&fit=crop&w=600&q=80" alt="An orange poppy against a blue sky" crossorigin="anonymous" />
+            </div>
+            <div class="wa-stack">
+                <div class="wa-cluster wa-gap-xs">
+                    <span class="wa-heading-m">Poppy Seeds</span>
+                    <RoarBadge Appearance="BadgeAppearance.FilledOutlined" Pill="true">New</RoarBadge>
+                </div>
+                <RoarCallout>Blooms by summer.</RoarCallout>
+                <RoarSwitch Value="true">Restock alerts</RoarSwitch>
+            </div>
+            <div slot="@CardSlot.Footer" class="wa-stack wa-align-items-start">
+                <RoarButton Variant="ButtonVariant.Brand">Add to Cart</RoarButton>
+                <a href="https://example.com/">Growing guide</a>
+            </div>
+        </RoarCard>
+    </RoarAmbiance>
+
+    <RoarAmbiance Recolor="AmbianceRecolor.Brand">
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="https://images.unsplash.com/photo-1563601841845-74a0a8ab7c8a?auto=format&fit=crop&w=600&q=80" alt="A white daisy against a magenta background" crossorigin="anonymous" />
+            </div>
+            <div class="wa-stack">
+                <div class="wa-cluster wa-gap-xs">
+                    <span class="wa-heading-m">Daisy Seeds</span>
+                    <RoarBadge Appearance="BadgeAppearance.FilledOutlined" Pill="true">New</RoarBadge>
+                </div>
+                <RoarCallout>Blooms by summer.</RoarCallout>
+                <RoarSwitch Value="true">Restock alerts</RoarSwitch>
+            </div>
+            <div slot="@CardSlot.Footer" class="wa-stack wa-align-items-start">
+                <RoarButton Variant="ButtonVariant.Brand">Add to Cart</RoarButton>
+                <a href="https://example.com/">Growing guide</a>
+            </div>
+        </RoarCard>
+    </RoarAmbiance>
+</div>
+
+<h3>Deriving Colors</h3>
+<RoarAmbiance class="ambiance-derived">
+    <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=400&h=400&q=80" alt="A pink tulip against a pale pink background" crossorigin="anonymous" />
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-heading-m">Pink Tulip Bulbs</span>
+        <span class="wa-body-s">Ships in the fall, ready to plant before the first frost.</span>
+    </div>
+</RoarAmbiance>
+
+<h3>Glow</h3>
+<RoarAmbiance class="ambiance-glow">
+    <div class="ambiance-glow-art">
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&h=400&q=80" alt="Oil bubbles on water over swirls of orange, purple, pink, blue, and yellow" crossorigin="anonymous" />
+    </div>
+</RoarAmbiance>
+
+<h3>Colored Surface</h3>
+<RoarAmbiance Recolor="AmbianceRecolor.Brand" class="ambiance-surface">
+    <RoarCard>
+        <div slot="@CardSlot.Media" class="wa-frame:landscape">
+            <img src="https://images.unsplash.com/photo-1544648720-132573cb590d?auto=format&fit=crop&crop=top&w=600&h=338&q=80" alt="An owl in profile with a bright orange eye" crossorigin="anonymous" />
+        </div>
+        <div class="wa-stack wa-gap-xs">
+            <span class="wa-heading-m">Owl Prowl</span>
+            <span>An evening walk through the old woods, listening for who's still awake.</span>
+        </div>
+        <RoarButton slot="@CardSlot.Footer" Variant="ButtonVariant.Brand">Start Route</RoarButton>
+    </RoarCard>
+</RoarAmbiance>
+
+<h3>Text Over an Image</h3>
+<RoarAmbiance class="ambiance-overlay">
+    <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1200&h=800&q=80" alt="Rows of purple lavender under an orange sunset" crossorigin="anonymous" />
+    <div class="ambiance-overlay-caption wa-stack wa-gap-2xs">
+        <span class="wa-heading-xl">Lavender Season</span>
+        <span>Open at sunrise, June to August</span>
+    </div>
+</RoarAmbiance>
+
+<h3>Grid of Images</h3>
+<div class="ambiance-grid wa-grid">
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=400&h=400&q=80" alt="Rows of purple lavender under an orange sunset" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Lavender</span>
+            <span class="ambiance-grid-meta">Fields at dusk</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1544648720-132573cb590d?auto=format&fit=crop&w=400&h=400&q=80" alt="An owl with bright orange eyes and striped brown feathers" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Owl</span>
+            <span class="ambiance-grid-meta">Night watch</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1590872000386-4348c6393115?auto=format&fit=crop&w=600&q=80" alt="An orange poppy against a blue sky" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Poppy</span>
+            <span class="ambiance-grid-meta">Summer bloom</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1563601841845-74a0a8ab7c8a?auto=format&fit=crop&w=600&q=80" alt="A white daisy against a magenta background" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Daisy</span>
+            <span class="ambiance-grid-meta">Single stem</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&h=400&q=80" alt="A starry sky over snowy mountains" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Mountains</span>
+            <span class="ambiance-grid-meta">Clear skies</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&h=400&q=80" alt="Oil bubbles on water over swirls of orange, purple, pink, blue, and yellow" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Bubbles</span>
+            <span class="ambiance-grid-meta">Oil and water</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&h=400&q=80" alt="A sprig of green leaves against a white background" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Greenery</span>
+            <span class="ambiance-grid-meta">New leaves</span>
+        </div>
+    </RoarAmbiance>
+    <RoarAmbiance>
+        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=400&h=400&q=80" alt="A bunch of roses dyed in rainbow colors" crossorigin="anonymous" />
+        <div class="ambiance-grid-caption">
+            <span class="ambiance-grid-title">Roses</span>
+            <span class="ambiance-grid-meta">Dyed petals</span>
+        </div>
+    </RoarAmbiance>
+</div>
+
+<h3>Choosing the Source Image</h3>
+<RoarAmbiance class="ambiance-source">
+    <RoarCard>
+        <div class="wa-stack">
+            <div class="wa-cluster wa-gap-xs">
+                <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=256&h=256&q=80" alt="Avatar of a red fox" crossorigin="anonymous" class="ambiance-source-avatar" />
+                <span>Quick Brown Fox</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&h=400&q=80" alt="A starry sky over snowy mountains" crossorigin="anonymous" data-ambiance-source />
+        </div>
+    </RoarCard>
+</RoarAmbiance>
+
+<h3>Using a Hidden Image</h3>
+<RoarAmbiance class="ambiance-profile">
+    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=256&h=256&q=80" alt="" crossorigin="anonymous" hidden />
+    <RoarCard>
+        <div slot="@CardSlot.Media" class="ambiance-profile-banner"></div>
+        <div class="wa-stack wa-gap-xs">
+            <RoarImageAvatar ImageUrl="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=256&h=256&q=80" Label="Avatar of a red fox" />
+            <span class="wa-heading-m">Quick Brown Fox</span>
+            <span class="wa-caption-s">Jumping over lazy dogs since 2019</span>
+        </div>
+    </RoarCard>
+</RoarAmbiance>
+
+<h3>Fallback Colors</h3>
+<RoarAmbiance class="ambiance-fallback">
+    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=300&h=300&q=80" alt="A starry sky over snowy mountains" />
+    <div class="wa-stack wa-gap-2xs">
+        <span class="wa-heading-m">Night Drive</span>
+        <span class="ambiance-fallback-error wa-body-s">Showing the fallback colors</span>
+    </div>
+</RoarAmbiance>
+
+<h3>Reading the Palette</h3>
+<div id="ambiance-javascript" class="wa-flank wa-align-items-center">
+    <RoarAmbiance OnLoad="args => Palette = args.Palette">
+        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=400&h=400&q=80" alt="Oil bubbles on water over swirls of orange, purple, pink, blue, and yellow" crossorigin="anonymous" />
+    </RoarAmbiance>
+    <ul class="ambiance-javascript-list wa-list-plain wa-stack wa-gap-xs">
+        @foreach (AmbianceColor color in Palette)
+        {
+            <li>
+                <span style="background: @color.Color; color: @color.On">Aa</span>
+                @color.Color
+                <span>@((color.Proportion * 100).ToString("F1"))%</span>
+            </li>
+        }
+    </ul>
+</div>
+
+<h3>Changing the Image</h3>
+<RoarAmbiance Recolor="AmbianceRecolor.Brand" id="ambiance-changing" class="wa-stack">
+    <div class="ambiance-changing-preview">
+        <img src="@Plants[SelectedPlant].Source" alt="@Plants[SelectedPlant].Description" crossorigin="anonymous" />
+        <div class="wa-stack wa-gap-s">
+            <span class="wa-heading-m">Today's Plant</span>
+            <RoarProgressBar Value="60" Label="Watering progress" />
+            <div><RoarButton Variant="ButtonVariant.Brand">Water It</RoarButton></div>
+        </div>
+    </div>
+
+    <RoarDivider />
+
+    <RoarRadioGroup Label="Plant" Orientation="RadioGroupOrientation.Horizontal" @bind-Value="SelectedPlant">
+        @foreach (string plant in Plants.Keys)
+        {
+            <RoarRadio Appearance="RadioAppearance.Button" Value="plant">@plant</RoarRadio>
+        }
+    </RoarRadioGroup>
+</RoarAmbiance>
+
+<h3>Uploading an Image</h3>
+<div id="ambiance-upload" class="wa-stack">
+    <RoarAmbiance Recolor="AmbianceRecolor.Brand">
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="@Cover.Source" alt="@Cover.Description" crossorigin="anonymous" />
+            </div>
+            <div class="wa-stack wa-gap-2xs">
+                <span class="wa-heading-m">Spring Seed Swap</span>
+                <span>Saturday, April 18 at 10 AM</span>
+            </div>
+            <RoarButton slot="@CardSlot.Footer" Variant="ButtonVariant.Brand">RSVP</RoarButton>
+        </RoarCard>
+    </RoarAmbiance>
+
+    <RoarDivider />
+
+    <div class="wa-stack wa-gap-2xs">
+        <label for="ambiance-upload-file">Cover image</label>
+        <InputFile id="ambiance-upload-file" accept="image/*" OnChange="UploadCoverAsync" />
+    </div>
+</div>
+
+<h3>Following a Carousel</h3>
+<RoarAmbiance Recolor="AmbianceRecolor.Brand" id="ambiance-carousel">
+    <img src="@Slides[SlideIndex].Source" alt="" crossorigin="anonymous" hidden />
+    <RoarCarousel Loop="true" Navigation="true" Pagination="true" OnSlideChange="args => SlideIndex = args.Index">
+        @foreach (AmbianceImage slide in Slides)
+        {
+            <RoarCarouselItem>
+                <img src="@slide.Source" alt="@slide.Description" crossorigin="anonymous" />
+            </RoarCarouselItem>
+        }
+    </RoarCarousel>
+</RoarAmbiance>
+
+<style>
+    .ambiance-overview {
+        .ambiance-overview-player {
+            --flank-size: 10rem;
+            gap: var(--wa-space-xl);
+            padding: var(--wa-space-xl);
+            border: var(--wa-border-width-s) var(--wa-border-style) color-mix(in oklab, var(--ambiance-on-2) 15%, transparent);
+            border-radius: var(--wa-border-radius-l);
+            background:
+                radial-gradient(
+                    circle at 100% 0% in oklab,
+                    color-mix(in oklab, var(--ambiance-1) 25%, var(--ambiance-2)),
+                    transparent 65%
+                ),
+                radial-gradient(
+                    circle at 0% 100% in oklab,
+                    color-mix(in oklab, var(--ambiance-accent) 55%, var(--ambiance-2)),
+                    transparent 60%
+                ),
+                var(--ambiance-2);
+            color: var(--ambiance-on-2);
+            box-shadow: var(--wa-shadow-l);
+        }
+
+        img {
+            min-inline-size: 0;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-m);
+            box-shadow: 0 var(--wa-space-xs) var(--wa-space-2xl) color-mix(in oklab, var(--ambiance-accent) 50%, transparent);
+        }
+
+        wa-progress-bar {
+            --track-height: var(--wa-space-2xs);
+            --track-color: color-mix(in oklab, var(--ambiance-on-2) 20%, transparent);
+            --indicator-color: var(--ambiance-accent);
+        }
+
+        .ambiance-overview-swatches {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--wa-space-xs);
+
+            div {
+                block-size: var(--wa-space-3xl);
+                border-radius: var(--wa-border-radius-m);
+                box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--wa-color-surface-border);
+            }
+        }
+    }
+
+    .ambiance-palette {
+        img {
+            display: block;
+            inline-size: 100%;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-l) var(--wa-border-radius-l) 0 0;
+        }
+
+        .ambiance-palette-swatches {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            overflow: hidden;
+            border-radius: 0 0 var(--wa-border-radius-l) var(--wa-border-radius-l);
+
+            div {
+                padding: var(--wa-space-m);
+                font-weight: var(--wa-font-weight-semibold);
+                text-align: center;
+            }
+        }
+    }
+
+    .ambiance-roles {
+        display: grid;
+        grid-template-columns: 10rem 1fr;
+        gap: var(--wa-space-m);
+        align-items: center;
+
+        img {
+            inline-size: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-l);
+        }
+
+        .wa-stack > div {
+            padding: var(--wa-space-s) var(--wa-space-m);
+            border-radius: var(--wa-border-radius-m);
+            box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--wa-color-surface-border);
+            font-weight: var(--wa-font-weight-semibold);
+        }
+    }
+
+    .ambiance-recolor {
+        --min-column-size: 14rem;
+
+        wa-card {
+            block-size: 100%;
+        }
+
+        wa-card::part(body) {
+            flex-grow: 1;
+        }
+    }
+
+    .ambiance-derived {
+        display: flex;
+        align-items: center;
+        gap: var(--wa-space-m);
+        padding: var(--wa-space-m);
+        border: var(--wa-border-width-m) var(--wa-border-style) oklch(from var(--ambiance-accent) l c h / 50%);
+        border-radius: var(--wa-border-radius-l);
+        background: color-mix(in oklab, var(--ambiance-accent) 10%, var(--wa-color-surface-default));
+        color: var(--wa-color-text-normal);
+
+        img {
+            inline-size: 5rem;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-m);
+        }
+    }
+
+    .ambiance-glow {
+        display: grid;
+        place-items: center;
+        padding: var(--wa-space-3xl);
+
+        .ambiance-glow-art {
+            position: relative;
+            isolation: isolate;
+            inline-size: min(100%, 14rem);
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: var(--wa-border-radius-l);
+                background: conic-gradient(
+                    in oklab,
+                    var(--ambiance-1),
+                    var(--ambiance-2),
+                    var(--ambiance-3),
+                    var(--ambiance-4),
+                    var(--ambiance-5),
+                    var(--ambiance-1)
+                );
+                filter: blur(var(--wa-space-xl));
+                scale: 1.1;
+            }
+        }
+
+        img {
+            display: block;
+            inline-size: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-l);
+        }
+    }
+
+    .ambiance-surface {
+        --wa-color-surface-default: var(--ambiance-darkest);
+        --wa-color-text-normal: var(--ambiance-on-darkest);
+        --wa-color-surface-border: color-mix(in oklab, var(--ambiance-on-darkest) 20%, transparent);
+
+        wa-card {
+            max-inline-size: 24rem;
+        }
+    }
+
+    .ambiance-overlay {
+        display: grid;
+        overflow: hidden;
+        border-radius: var(--wa-border-radius-l);
+
+        > * {
+            grid-area: 1 / 1;
+        }
+
+        img {
+            inline-size: 100%;
+            min-block-size: 16rem;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+        }
+
+        .ambiance-overlay-caption {
+            align-self: end;
+            padding: var(--wa-space-2xl) var(--wa-space-l) var(--wa-space-m);
+            background: linear-gradient(to top, var(--ambiance-darkest) calc(100% - var(--wa-space-2xl)), transparent);
+            color: var(--ambiance-on-darkest);
+        }
+    }
+
+    .ambiance-grid {
+        --min-column-size: 8rem;
+
+        wa-ambiance {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
+            border-radius: var(--wa-border-radius-l);
+        }
+
+        img {
+            display: block;
+            inline-size: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        .ambiance-grid-caption {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: var(--wa-space-3xs);
+            padding: var(--wa-space-s) var(--wa-space-m);
+            background: var(--ambiance-darkest);
+            color: var(--ambiance-on-darkest);
+        }
+
+        .ambiance-grid-title {
+            font-weight: var(--wa-font-weight-semibold);
+        }
+
+        .ambiance-grid-meta {
+            font-size: var(--wa-font-size-s);
+            color: color-mix(in oklab, var(--ambiance-on-darkest) 75%, var(--ambiance-darkest));
+        }
+    }
+
+    .ambiance-source {
+        --wa-color-surface-default: var(--ambiance-darkest);
+        --wa-color-text-normal: var(--ambiance-on-darkest);
+
+        wa-card {
+            max-inline-size: 24rem;
+        }
+
+        .ambiance-source-avatar {
+            inline-size: 2rem;
+            border-radius: var(--wa-border-radius-circle);
+        }
+    }
+
+    .ambiance-profile {
+        wa-card {
+            max-inline-size: 24rem;
+        }
+
+        .ambiance-profile-banner {
+            block-size: 6rem;
+            background: linear-gradient(135deg in oklab, var(--ambiance-darkest), var(--ambiance-3), var(--ambiance-accent));
+        }
+
+        wa-avatar {
+            --size: 5rem;
+            margin-block-start: calc(-1 * (var(--size) / 2 + var(--spacing)));
+            border: var(--wa-border-width-l) var(--wa-border-style) var(--wa-color-surface-default);
+            border-radius: var(--wa-border-radius-circle);
+        }
+    }
+
+    .ambiance-fallback {
+        --ambiance-1: var(--wa-color-brand-fill-loud);
+        --ambiance-on-1: var(--wa-color-brand-on-loud);
+
+        display: flex;
+        align-items: center;
+        gap: var(--wa-space-l);
+        padding: var(--wa-space-l);
+        border-radius: var(--wa-border-radius-l);
+        background: var(--ambiance-1);
+        color: var(--ambiance-on-1);
+
+        img {
+            inline-size: 6rem;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-m);
+        }
+
+        &:not(:state(error)) .ambiance-fallback-error {
+            display: none;
+        }
+    }
+
+    #ambiance-javascript {
+        img {
+            display: block;
+            inline-size: 10rem;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-l);
+        }
+
+        .ambiance-javascript-list {
+            margin: 0;
+            font-family: var(--wa-font-family-code);
+            font-size: var(--wa-font-size-s);
+
+            li {
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                align-items: center;
+                gap: var(--wa-space-s);
+                max-inline-size: 13rem;
+                margin: 0;
+            }
+
+            span:first-child {
+                display: grid;
+                place-items: center;
+                inline-size: 1.75rem;
+                aspect-ratio: 1;
+                border-radius: var(--wa-border-radius-s);
+                font-family: var(--wa-font-family-body);
+                font-size: var(--wa-font-size-xs);
+                font-weight: var(--wa-font-weight-semibold);
+            }
+
+            span:last-child {
+                color: var(--wa-color-text-quiet);
+            }
+        }
+    }
+
+    @@property --ambiance-accent {
+        syntax: '\3c color\3e';
+        inherits: true;
+        initial-value: transparent;
+    }
+
+    @@media (prefers-reduced-motion: no-preference) {
+        #ambiance-changing {
+            transition: --ambiance-accent var(--wa-transition-slow) var(--wa-transition-easing);
+        }
+    }
+
+    #ambiance-changing wa-button::part(base) {
+        transition: none;
+    }
+
+    #ambiance-changing .ambiance-changing-preview {
+        display: grid;
+        grid-template-columns: clamp(5rem, 25%, 8rem) 1fr;
+        gap: var(--wa-space-l);
+        align-items: center;
+        padding: var(--wa-space-m);
+        border: var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-surface-border);
+        border-radius: var(--wa-border-radius-l);
+
+        img {
+            inline-size: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-m);
+        }
+    }
+
+    #ambiance-upload wa-card {
+        max-inline-size: 24rem;
+    }
+
+    @@media (prefers-reduced-motion: no-preference) {
+        #ambiance-carousel {
+            transition: --ambiance-accent var(--wa-transition-slow) var(--wa-transition-easing);
+        }
+    }
+
+    #ambiance-carousel {
+        wa-carousel-item {
+            padding: var(--wa-space-m);
+            border-radius: var(--wa-border-radius-l);
+            background: color-mix(in oklab, var(--wa-color-brand-fill-loud) 30%, var(--wa-color-surface-default));
+        }
+
+        wa-carousel-item img {
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            border-radius: var(--wa-border-radius-m);
+        }
+    }
+</style>
+
+@code {
+    private static readonly Dictionary<string, AmbianceImage> Plants = new()
+    {
+        ["Tulip"] = new("https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=400&h=400&q=80", "A pink tulip against a pale pink background"),
+        ["Greenery"] = new("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&h=400&q=80", "A sprig of green leaves against a white background"),
+        ["Roses"] = new("https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=400&h=400&q=80", "A bunch of roses dyed in rainbow colors")
+    };
+
+    private static readonly AmbianceImage[] Slides =
+    [
+        new("https://images.unsplash.com/photo-1590872000386-4348c6393115?auto=format&fit=crop&w=600&q=80", "An orange poppy against a blue sky"),
+        new("https://images.unsplash.com/photo-1544648720-132573cb590d?auto=format&fit=crop&w=400&h=400&q=80", "An owl with bright orange eyes and striped brown feathers"),
+        new("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&h=400&q=80", "A sprig of green leaves against a white background"),
+        new("https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=400&h=400&q=80", "A bunch of roses dyed in rainbow colors")
+    ];
+
+    public AmbianceColor[] Palette { get; set; } = [];
+    public string SelectedPlant { get; set; } = "Tulip";
+    public AmbianceImage Cover { get; set; } = Slides[0];
+    public int SlideIndex { get; set; }
+
+    private async Task UploadCoverAsync(InputFileChangeEventArgs args)
+    {
+        IBrowserFile image = await args.File.RequestImageFileAsync("image/jpeg", 1200, 1200);
+        using MemoryStream content = new();
+        await image.OpenReadStream(5 * 1024 * 1024).CopyToAsync(content);
+        Cover = new($"data:{image.ContentType};base64,{Convert.ToBase64String(content.ToArray())}", "Uploaded cover photo");
+    }
+
+    public record AmbianceImage(string Source, string Description);
+}

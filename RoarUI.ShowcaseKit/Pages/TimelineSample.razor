@@ -1,0 +1,495 @@
+@page "/timeline-sample"
+
+<h3>Overview</h3>
+<RoarTimeline Label="Order history">
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 7, 22, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Order placed</span>
+        <p>We received your order and will begin processing it shortly.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 7, 23, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Order shipped</span>
+        <p>Your package left the warehouse and is on its way.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 7, 24, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Out for delivery</span>
+        <p>Your package is on the truck and should arrive today.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Opposite Content</h3>
+<RoarTimeline>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 16, 13, 32, 0, DateTimeKind.Utc)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Launch</span>
+        <p>Saturn V lifts off from Kennedy Space Center.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 16, 16, 22, 0, DateTimeKind.Utc)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Translunar injection</span>
+        <p>The third stage fires again and Apollo 11 leaves Earth orbit.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 20, 20, 17, 0, DateTimeKind.Utc)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Lunar landing</span>
+        <p>Eagle touches down in the Sea of Tranquility.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 21, 2, 56, 0, DateTimeKind.Utc)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">First step</span>
+        <p>One small step.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 24, 16, 50, 0, DateTimeKind.Utc)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Splashdown</span>
+        <p>Columbia lands in the Pacific, southwest of Hawaii.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Custom Icon</h3>
+<RoarTimeline>
+    <RoarTimelineItem Variant="TimelineItemVariant.Warning">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="hat-wizard" />
+        <span class="wa-heading-m">The call</span>
+        <p>A stranger arrives with a map and a warning.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Danger">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="dragon" />
+        <span class="wa-heading-m">The ordeal</span>
+        <p>The mountain is not as empty as promised.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="crown" />
+        <span class="wa-heading-m">The return</span>
+        <p>Home again, with a story nobody believes.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Variant</h3>
+<RoarTimeline>
+    <RoarTimelineItem Variant="TimelineItemVariant.Neutral">
+        <span class="wa-heading-m">Neutral</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">
+        <span class="wa-heading-m">Brand</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <span class="wa-heading-m">Success</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Warning">
+        <span class="wa-heading-m">Warning</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Danger">
+        <span class="wa-heading-m">Danger</span>
+    </RoarTimelineItem>
+</RoarTimeline>
+<br />
+<RoarTimeline>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="check" />
+        <span class="wa-heading-m">Build passed</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="check" />
+        <span class="wa-heading-m">Tests passed</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Danger">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="xmark" />
+        <span class="wa-heading-m">Deploy failed</span>
+        <p>Health check timed out after 30 seconds.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Size</h3>
+<div class="wa-stack wa-gap-l">
+    <RoarTimeline style="font-size: var(--wa-font-size-xs);">
+        <RoarTimelineItem>Extra Small</RoarTimelineItem>
+        <RoarTimelineItem>Shipped</RoarTimelineItem>
+    </RoarTimeline>
+    <RoarTimeline style="font-size: var(--wa-font-size-s);">
+        <RoarTimelineItem>Small</RoarTimelineItem>
+        <RoarTimelineItem>Shipped</RoarTimelineItem>
+    </RoarTimeline>
+    <RoarTimeline style="font-size: var(--wa-font-size-m);">
+        <RoarTimelineItem>Medium</RoarTimelineItem>
+        <RoarTimelineItem>Shipped</RoarTimelineItem>
+    </RoarTimeline>
+    <RoarTimeline style="font-size: var(--wa-font-size-l);">
+        <RoarTimelineItem>Large</RoarTimelineItem>
+        <RoarTimelineItem>Shipped</RoarTimelineItem>
+    </RoarTimeline>
+    <RoarTimeline style="font-size: var(--wa-font-size-xl);">
+        <RoarTimelineItem>Extra Large</RoarTimelineItem>
+        <RoarTimelineItem>Shipped</RoarTimelineItem>
+    </RoarTimeline>
+</div>
+
+<h3>Orientation</h3>
+<RoarTimeline Orientation="TimelineOrientation.Horizontal">
+    <RoarTimelineItem>Ordered</RoarTimelineItem>
+    <RoarTimelineItem>Shipped</RoarTimelineItem>
+    <RoarTimelineItem>Delivered</RoarTimelineItem>
+</RoarTimeline>
+<br />
+<RoarScroller>
+    <RoarTimeline class="timeline-space-race" Orientation="TimelineOrientation.Horizontal">
+        <RoarTimelineItem>
+            <RoarIcon slot="@TimelineItemSlot.Icon" Name="satellite-dish" />
+            <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1957, 10, 4)" Year="FormatDateNumeric.Numeric" />
+            <span class="wa-heading-m">Sputnik 1</span>
+            <p>First artificial satellite.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <RoarIcon slot="@TimelineItemSlot.Icon" Name="user-astronaut" />
+            <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1961, 4, 12)" Year="FormatDateNumeric.Numeric" />
+            <span class="wa-heading-m">Vostok 1</span>
+            <p>First human in orbit.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <RoarIcon slot="@TimelineItemSlot.Icon" Name="moon" />
+            <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1969, 7, 20)" Year="FormatDateNumeric.Numeric" />
+            <span class="wa-heading-m">Apollo 11</span>
+            <p>First crewed lunar landing.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <RoarIcon slot="@TimelineItemSlot.Icon" Name="shuttle-space" />
+            <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1981, 4, 12)" Year="FormatDateNumeric.Numeric" />
+            <span class="wa-heading-m">Columbia</span>
+            <p>First reusable orbiter flies.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <RoarIcon slot="@TimelineItemSlot.Icon" Name="satellite" />
+            <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(1998, 11, 20)" Year="FormatDateNumeric.Numeric" />
+            <span class="wa-heading-m">Zarya</span>
+            <p>First ISS module.</p>
+        </RoarTimelineItem>
+    </RoarTimeline>
+</RoarScroller>
+<br />
+<RoarTimeline Orientation="TimelineOrientation.Auto">
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 5, 4, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Kickoff</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 6, 8, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Beta</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 6, 29, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Launch</span>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Marker Placement</h3>
+<RoarTimeline MarkerPlacement="TimelineMarkerPlacement.End">
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 3, 2, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Draft written</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 3, 9, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Edits returned</span>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 3, 16, 9, 0, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" />
+        <span class="wa-heading-m">Published</span>
+    </RoarTimelineItem>
+</RoarTimeline>
+<br />
+<RoarTimeline MarkerPlacement="TimelineMarkerPlacement.Alternate">
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Variant="BadgeVariant.Success" Pill="true">Shipped</RoarBadge>
+        <span class="wa-heading-m">Bulk actions in the data grid</span>
+        <p>Select rows across pages and act on them all at once.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Variant="BadgeVariant.Brand" Pill="true">In progress</RoarBadge>
+        <span class="wa-heading-m">Real-time collaboration</span>
+        <p>See where teammates are editing as they type.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Pill="true">Planned</RoarBadge>
+        <span class="wa-heading-m">Offline mode</span>
+        <p>Keep working on a flight; sync once you land.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Marker Alignment</h3>
+<RoarTimeline MarkerAlignment="TimelineMarkerAlignment.Center">
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="campground" />
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=640&h=360&q=60" alt="" />
+            </div>
+            <span class="wa-heading-m">Base camp</span>
+            <p>Three days of acclimatizing, card games, and weather reports.</p>
+        </RoarCard>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Success">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="mountain" />
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=640&h=360&q=60" alt="" />
+            </div>
+            <span class="wa-heading-m">Summit push</span>
+            <p>Left at 2 AM by headlamp. Reached the top as the sun came up.</p>
+        </RoarCard>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="person-hiking" />
+        <RoarCard>
+            <div slot="@CardSlot.Media" class="wa-frame:landscape">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=640&h=360&q=60" alt="" />
+            </div>
+            <span class="wa-heading-m">Descent</span>
+            <p>Knees complaining, spirits high. Back to the trailhead by dusk.</p>
+        </RoarCard>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Providing Content</h3>
+<RoarTimeline class="timeline-activity" IconMarkerSize="2.5em">
+    <RoarTimelineItem>
+        <RoarInitialAvatar slot="@TimelineItemSlot.Icon" Initials="JK" Label="Jamie Kim" />
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 9, 14, 9, 12, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <div class="wa-stack wa-gap-xs">
+            <div class="wa-cluster wa-gap-2xs">
+                <span class="wa-heading-m">Jamie Kim</span>
+                opened the pull request
+                <RoarBadge Appearance="BadgeAppearance.Outlined" Pill="true">#2905</RoarBadge>
+            </div>
+            <p>Adds the timeline component and its docs.</p>
+            <div class="wa-cluster">
+                <RoarButton Size="ButtonSize.S" Appearance="ButtonAppearance.Outlined">View Changes</RoarButton>
+            </div>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarInitialAvatar slot="@TimelineItemSlot.Icon" Initials="RP" Label="Riley Park" />
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 9, 14, 11, 3, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <div class="wa-stack wa-gap-xs">
+            <div class="wa-cluster wa-gap-2xs">
+                <span class="wa-heading-m">Riley Park</span>
+                requested changes
+                <RoarBadge Variant="BadgeVariant.Warning" Appearance="BadgeAppearance.Outlined" Pill="true">Changes requested</RoarBadge>
+            </div>
+            <p>Can we add a test for an empty <code>opposite</code> slot before merging this?</p>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarInitialAvatar slot="@TimelineItemSlot.Icon" Initials="JK" Label="Jamie Kim" />
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 9, 15, 8, 20, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <div class="wa-stack wa-gap-xs">
+            <div class="wa-cluster wa-gap-2xs">
+                <span class="wa-heading-m">Jamie Kim</span>
+                pushed 2 commits
+            </div>
+            <ul class="wa-body-s">
+                <li><code>a1f3c9e</code> Test the empty opposite slot</li>
+                <li><code>7b2d410</code> Tidy the docs examples</li>
+            </ul>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarInitialAvatar slot="@TimelineItemSlot.Icon" Initials="RP" Label="Riley Park" />
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 9, 15, 8, 47, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <div class="wa-stack wa-gap-xs">
+            <div class="wa-cluster wa-gap-2xs">
+                <span class="wa-heading-m">Riley Park</span>
+                approved these changes
+                <RoarBadge Variant="BadgeVariant.Success" Appearance="BadgeAppearance.Outlined" Pill="true">Approved</RoarBadge>
+            </div>
+            <p>Looks great. The new tests are a nice touch.</p>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">
+        <RoarIcon slot="@TimelineItemSlot.Icon" Name="code-merge" />
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 9, 15, 9, 2, 0)" Month="FormatDateMonth.Short" Day="FormatDateNumeric.Numeric" Hour="FormatDateNumeric.Numeric" Minute="FormatDateNumeric.Numeric" />
+        <div class="wa-cluster wa-gap-2xs">
+            <span class="wa-heading-m">Merged</span>
+            into <code>next</code>
+        </div>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<h3>Grouping Entries</h3>
+<div class="wa-stack">
+    <h4>Today</h4>
+    <RoarTimeline Label="Today">
+        <RoarTimelineItem Variant="TimelineItemVariant.Success">
+            <span class="wa-heading-m">Payment received</span>
+            <p>Paid in full by bank transfer.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <span class="wa-heading-m">Reminder sent</span>
+            <p>A second notice went to the billing contact.</p>
+        </RoarTimelineItem>
+    </RoarTimeline>
+
+    <h4>Yesterday</h4>
+    <RoarTimeline Label="Yesterday">
+        <RoarTimelineItem>
+            <span class="wa-heading-m">Invoice sent</span>
+            <p>Due in 30 days.</p>
+        </RoarTimelineItem>
+        <RoarTimelineItem>
+            <span class="wa-heading-m">Quote approved</span>
+            <p>The client signed off on the estimate.</p>
+        </RoarTimelineItem>
+    </RoarTimeline>
+</div>
+
+<h3>Adding Entries</h3>
+<div class="wa-stack">
+    <RoarTimeline id="timeline-newest">
+        @foreach (Play play in Plays)
+        {
+            <RoarTimelineItem @key="play" Variant="play.Variant">
+                <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Pill="true">@play.Score</RoarBadge>
+                <span class="wa-heading-m">@play.Title</span>
+                <p>@play.Description</p>
+            </RoarTimelineItem>
+        }
+    </RoarTimeline>
+
+    <RoarDivider />
+
+    <RoarButton Disabled="PendingPlays.Count == 0" @onclick="AddPlay" Appearance="ButtonAppearance.Filled">Add Play</RoarButton>
+</div>
+
+<h3>Customizing</h3>
+<RoarTimeline class="timeline-mittens" Gap="var(--wa-space-2xl)" MarkerSize="0.75em" ConnectorWidth="0.15em" MarkerPlacement="TimelineMarkerPlacement.Alternate">
+    <RoarTimelineItem MarkerSize="1.5em">
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2025, 6, 14)" Month="FormatDateMonth.Long" Year="FormatDateNumeric.Numeric" />
+        <div class="wa-flank:end wa-gap-s">
+            <div>
+                <span class="wa-heading-m">Adopted</span>
+                <p>Eight weeks old and already in charge.</p>
+            </div>
+            <div class="wa-frame wa-border-radius-m">
+                <img src="https://images.unsplash.com/photo-1547191783-94d5f8f6d8b1?auto=format&fit=crop&w=160&h=160&q=60" alt="" />
+            </div>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2025, 7, 2)" Month="FormatDateMonth.Long" Year="FormatDateNumeric.Numeric" />
+        <div class="wa-flank wa-gap-s">
+            <div class="wa-frame wa-border-radius-m">
+                <img src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?auto=format&fit=crop&w=160&h=160&q=60" alt="" />
+            </div>
+            <div>
+                <span class="wa-heading-m">First vet visit</span>
+                <p>A clean bill of health.</p>
+            </div>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2025, 9, 8)" Month="FormatDateMonth.Long" Year="FormatDateNumeric.Numeric" />
+        <div class="wa-flank:end wa-gap-s">
+            <div>
+                <span class="wa-heading-m">Learned the word "dinner"</span>
+                <p>Responds to it from three rooms away.</p>
+            </div>
+            <div class="wa-frame wa-border-radius-m">
+                <img src="https://images.unsplash.com/photo-1591871937573-74dbba515c4c?auto=format&fit=crop&w=160&h=160&q=60" alt="" />
+            </div>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2025, 11, 19)" Month="FormatDateMonth.Long" Year="FormatDateNumeric.Numeric" />
+        <div class="wa-flank wa-gap-s">
+            <div class="wa-frame wa-border-radius-m">
+                <img src="https://images.unsplash.com/photo-1559209172-0ff8f6d49ff7?auto=format&fit=crop&w=160&h=160&q=60" alt="" />
+            </div>
+            <div>
+                <span class="wa-heading-m">Claimed the window sill</span>
+                <p>The sunny end is hers now. Negotiations are closed.</p>
+            </div>
+        </div>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarFormatDate slot="@TimelineItemSlot.Opposite" Date="new(2026, 6, 14)" Month="FormatDateMonth.Long" Year="FormatDateNumeric.Numeric" />
+        <div class="wa-flank:end wa-gap-s">
+            <div>
+                <span class="wa-heading-m">Turned one</span>
+                <p>Celebrated with a new basket and two friends.</p>
+            </div>
+            <div class="wa-frame wa-border-radius-m">
+                <img src="https://images.unsplash.com/photo-1517331156700-3c241d2b4d83?auto=format&fit=crop&w=160&h=160&q=60" alt="" />
+            </div>
+        </div>
+    </RoarTimelineItem>
+</RoarTimeline>
+<br />
+<RoarTimeline class="release-timeline" MarkerSize="0.875em" ConnectorGap="0px" ConnectorColor="var(--wa-color-neutral-fill-quiet)">
+    <RoarTimelineItem>
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Pill="true">v3.14</RoarBadge>
+        <span class="wa-heading-m">Added the stepper component</span>
+        <p>Guides users through a process one step at a time.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem>
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Pill="true">v3.15</RoarBadge>
+        <span class="wa-heading-m">Added the lightbox component</span>
+        <p>Shows images and videos in a full-screen viewer that opens from their thumbnails.</p>
+    </RoarTimelineItem>
+    <RoarTimelineItem Variant="TimelineItemVariant.Brand">
+        <RoarBadge slot="@TimelineItemSlot.Opposite" Appearance="BadgeAppearance.Outlined" Variant="BadgeVariant.Brand" Pill="true">v3.16</RoarBadge>
+        <span class="wa-heading-m">Added the timeline component</span>
+        <p>Lays out a chronological list of events, like this one.</p>
+    </RoarTimelineItem>
+</RoarTimeline>
+
+<style>
+    .timeline-space-race {
+        min-inline-size: 56rem;
+    }
+
+    .timeline-activity ul {
+        margin: 0;
+        padding-inline-start: 1.25em;
+    }
+
+    .timeline-mittens .wa-frame {
+        inline-size: 4rem;
+        flex: none;
+    }
+
+    .release-timeline wa-timeline-item::part(marker) {
+        rotate: 45deg;
+        border-radius: var(--wa-border-radius-s);
+        background-color: var(--wa-color-neutral-fill-loud);
+    }
+
+    .release-timeline wa-timeline-item[variant='brand']::part(marker) {
+        background-color: var(--wa-color-brand-fill-loud);
+    }
+</style>
+
+@code {
+    private readonly List<Play> Plays =
+    [
+        new("1–0", TimelineItemVariant.Success, "Goal, Rovers", "A low cross from the left, tapped in at the far post."),
+        new("0–0", TimelineItemVariant.Neutral, "Kickoff", "Rovers get us under way, playing left to right.")
+    ];
+
+    private readonly Queue<Play> PendingPlays = new(
+    [
+        new("1–0", TimelineItemVariant.Warning, "Yellow card", "A late tackle in midfield. The referee has a word."),
+        new("1–1", TimelineItemVariant.Brand, "Goal, City", "A free kick curled over the wall and into the corner."),
+        new("1–1", TimelineItemVariant.Neutral, "Full time", "Honors even. Both sides will take the point.")
+    ]);
+
+    private void AddPlay()
+    {
+        if (PendingPlays.TryDequeue(out Play? play))
+        {
+            Plays.Insert(0, play);
+        }
+    }
+
+    private record Play(string Score, TimelineItemVariant Variant, string Title, string Description);
+}

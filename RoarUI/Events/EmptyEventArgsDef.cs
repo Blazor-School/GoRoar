@@ -12,7 +12,6 @@ namespace RoarUI.Events;
 [EmptyEventArgs("RoarShowEventArgs")]
 [EmptyEventArgs("RoarCompleteEventArgs")]
 [EmptyEventArgs("RoarErrorEventArgs")]
-[EmptyEventArgs("RoarLoadEventArgs")]
 [EmptyEventArgs("RoarFinishEventArgs")]
 [EmptyEventArgs("RoarCancelEventArgs")]
 internal class EmptyEventArgsDef
